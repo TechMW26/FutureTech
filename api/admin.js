@@ -5,6 +5,9 @@ import { siteDb, siteDbConfigured, takeQuota } from '../server/site-db.js'
 import { getSiteSettings, updateSiteSettings } from '../server/site-settings.js'
 import { handleError, HttpError, rateKey, readJson, requireSameOrigin, sendJson } from '../server/site-http.js'
 
+import { publicPost, savePost } from '../server/posts.js'
+import { trafficReport } from '../server/analytics.js'
+
 const COOKIE = 'mwft_admin'
 const SESSION_AGE = 8 * 60 * 60
 const PAGE_SIZE = 30
@@ -66,12 +69,25 @@ export default async function handler(req, res) {
     const session = await requireSession(req, db)
     if (method === 'GET') {
       const { searchParams } = new URL(req.url, 'http://localhost')
+      if (searchParams.get('section') === 'posts') {
+        const result = await db.execute('SELECT * FROM posts ORDER BY updated_at DESC LIMIT 100')
+        return sendJson(res, 200, { posts: result.rows.map(publicPost) })
+      }
+      if (searchParams.get('section') === 'traffic') {
+        const days = [7, 30, 90].includes(Number(searchParams.get('days'))) ? Number(searchParams.get('days')) : 30
+        return sendJson(res, 200, await trafficReport(db, days))
+      }
       const source = searchParams.get('source')
       const status = searchParams.get('status')
       const args = []
       const conditions = []
       if (source === 'contact' || source === 'summit') { conditions.push('source = ?'); args.push(source) }
       if (statuses.includes(status)) { conditions.push('status = ?'); args.push(status) }
+      const search = (searchParams.get('search') ?? '').trim().slice(0, 120)
+      if (search) {
+        conditions.push('(name LIKE ? OR email LIKE ? OR company LIKE ? OR message LIKE ?)')
+        args.push(...Array(4).fill('%' + search + '%'))
+      }
       const page = Math.min(100000, Math.max(0, Math.floor(Number(searchParams.get('page')) || 0)))
       const [leads, settings] = await Promise.all([
         db.execute({
@@ -83,6 +99,7 @@ export default async function handler(req, res) {
       ])
       return sendJson(res, 200, { leads: leads.rows.slice(0, PAGE_SIZE), more: leads.rows.length > PAGE_SIZE, settings })
     }
+    if (input.action === 'save-post') return sendJson(res, 200, { post: await savePost(db, input) })
     if (input.action === 'logout') {
       await db.execute({ sql: 'DELETE FROM admin_sessions WHERE id = ?', args: [session] })
       cookie(res, '', 0)

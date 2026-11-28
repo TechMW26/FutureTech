@@ -26,6 +26,21 @@ export async function siteDb() {
     'CREATE TABLE IF NOT EXISTS limits (id TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL)',
     'CREATE INDEX IF NOT EXISTS limits_expiry ON limits (expires)',
     'CREATE TABLE IF NOT EXISTS admin_sessions (id TEXT PRIMARY KEY, expires INTEGER NOT NULL)',
+    `CREATE TABLE IF NOT EXISTS posts (
+      id TEXT PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+      summary TEXT NOT NULL, body TEXT NOT NULL, category TEXT NOT NULL,
+      image TEXT NOT NULL DEFAULT '', image_alt TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'draft', published_at TEXT,
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1
+    )`,
+    'CREATE INDEX IF NOT EXISTS posts_published ON posts(status, published_at DESC)',
+    'CREATE TABLE IF NOT EXISTS faq_cache (id TEXT PRIMARY KEY, answer TEXT NOT NULL, expires INTEGER NOT NULL)',
+    `CREATE TABLE IF NOT EXISTS traffic_events (
+      id TEXT PRIMARY KEY, day TEXT NOT NULL, visitor TEXT NOT NULL, path TEXT NOT NULL,
+      country TEXT NOT NULL, region TEXT NOT NULL, city TEXT NOT NULL,
+      latitude REAL, longitude REAL, referrer TEXT NOT NULL, device TEXT NOT NULL
+    )`,
+    'CREATE INDEX IF NOT EXISTS traffic_day ON traffic_events(day)',
   ], 'write').catch(error => {
     setup = undefined
     throw error

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { filterJournal, journalStories } from './NewsJournalData'
+import { siteRequest } from '../lib/siteApi.js'
 import './NewsJournal.css'
 import useNewsDeck from './useNewsDeck'
 import { groupNews } from './NewsDeckMotion'
@@ -25,6 +25,14 @@ function StoryCover({ story }) {
 }
 
 export default function NewsJournal() {
+  const [journalStories, setStories] = useState([])
+  const [loadState, setLoadState] = useState('loading')
+  useEffect(() => {
+    const controller = new AbortController()
+    siteRequest('/api/posts', undefined, { signal: controller.signal }).then(data => { setStories(data.posts); setLoadState('ready') }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
+    return () => controller.abort()
+  }, [])
+  const filterJournal = category => journalStories.filter(story => category === 'All' || story.category === category)
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState(null)
   const root = useRef(null)
@@ -49,7 +57,7 @@ export default function NewsJournal() {
     const reduce = () => { if (motion.matches) { elements.forEach(element => element.classList.add('is-visible')); observer.disconnect() } }
     motion.addEventListener('change', reduce)
     return () => { observer.disconnect(); motion.removeEventListener('change', reduce) }
-  }, [filter, pageSize])
+  }, [filter, pageSize, journalStories])
 
   useEffect(() => {
     const modal = dialog.current
@@ -99,7 +107,7 @@ export default function NewsJournal() {
             </button>
           ))}
         </div>
-        <p className="organisation-result-count" role="status">{stories.length} {stories.length === 1 ? 'update' : 'updates'}</p>
+        <p className="organisation-result-count" role="status">{loadState === 'loading' ? 'Loading updates…' : loadState === 'error' ? 'Updates are temporarily unavailable. Please try again shortly.' : !stories.length ? 'New stories are on their way. Check back soon.' : `${stories.length} updates`}</p>
         <div className="organisation-news-deck">
           <div ref={stage} className="organisation-deck-stage">
             {storyGroups.map((group, groupIndex) => (
@@ -162,7 +170,6 @@ export default function NewsJournal() {
               <h2 id="organisation-story-title">{selected.title}</h2>
               {selected.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               <a href={selected.link}>{selected.action}<ArrowUpRight size={16} aria-hidden="true" /></a>
-              <small>Sample content for MW Futuretech.</small>
             </div>
           </>
         )}

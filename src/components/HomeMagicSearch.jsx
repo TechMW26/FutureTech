@@ -4,15 +4,8 @@ import { Link } from 'react-router-dom'
 import { DIRECTOR_PROFILES } from '../data/directors'
 import { EXPERTISE_CARDS } from '../data/expertise'
 import { TEAM } from '../data/team'
+import { FAQ_PROMPTS as MAGIC_SEARCH_PROMPTS, knownFaqAnswer } from '../data/faq.js'
 import './HomeMagicSearch.css'
-
-const MAGIC_SEARCH_PROMPTS = [
-  'What does MW Futuretech actually build?',
-  'How does Algae Tree help clean the air?',
-  'What can MIRA AI help me with?',
-  'What can I explore with Mayalogy?',
-  'How can we start a project together?',
-]
 
 const AUTO_ADVANCE_MS = 3400
 const WHEEL_STEP_PX = 42
@@ -325,6 +318,15 @@ export default function HomeMagicSearch() {
       return
     }
 
+    const publishedAnswer = knownFaqAnswer(rawQuery)
+    if (publishedAnswer) {
+      setAnswerSource('site')
+      setAnswer(publishedAnswer)
+      setErrorMessage('')
+      setStatus('success')
+      return
+    }
+
     submittingRef.current = true
     setStatus('loading')
     setAnswer('')
@@ -334,7 +336,7 @@ export default function HomeMagicSearch() {
       const response = await fetch('/api/ai-search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: rawQuery }),
+        body: JSON.stringify({ query: rawQuery, manual: mode === 'input' }),
       })
       const data = await response.json().catch(() => ({}))
 

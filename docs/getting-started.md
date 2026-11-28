@@ -46,7 +46,7 @@ GROQ_API_KEY=your_groq_key_here
 npm run dev
 ```
 
-- Dev server boots with a **local API middleware** that proxies `/api/ai-search` (and the site-context endpoint) so the search works locally.
+- Dev server boots with a **local API middleware** that proxies `/api/ai-search` so the search works locally.
 - Hot Module Replacement (HMR) is enabled — edits to `.jsx` / `.css` reflect instantly.
 - Without `GROQ_API_KEY`, the site runs but the AI search endpoint will return an error until you add the key.
 

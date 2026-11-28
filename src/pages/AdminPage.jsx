@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { portraitNames } from '../data/siteSettings.js'
 import { projects } from '../data/workProjects.js'
 import { siteRequest } from '../lib/siteApi.js'
+import AdminPosts from '../components/AdminPosts'
+import AdminTraffic from '../components/AdminTraffic'
 import './SitePages.css'
 import './AdminPage.css'
 import { FormSkeleton } from '../components/RouteSkeleton'
@@ -62,7 +64,7 @@ export default function AdminPage() {
   const [phase, setPhase] = useState('loading')
   const [data, setData] = useState(null)
   const [tab, setTab] = useState('inbox')
-  const [filters, setFilters] = useState({ source: '', status: '', page: 0 })
+  const [filters, setFilters] = useState({ source: '', status: '', search: '', page: 0 })
   const [refresh, setRefresh] = useState(0)
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
@@ -133,12 +135,15 @@ export default function AdminPage() {
       {phase === 'ready' && data && <>
         <nav className="admin-tabs" aria-label="Admin sections">
           <button type="button" aria-pressed={tab === 'inbox'} onClick={() => setTab('inbox')}>Inbox</button>
+          <button type="button" aria-pressed={tab === 'posts'} onClick={() => setTab('posts')}>Blog posts</button>
+          <button type="button" aria-pressed={tab === 'traffic'} onClick={() => setTab('traffic')}>Traffic & geography</button>
           <button type="button" aria-pressed={tab === 'content'} onClick={() => setTab('content')}>Website settings</button>
         </nav>
-        {tab === 'content'
+        {tab === 'posts' ? <AdminPosts /> : tab === 'traffic' ? <AdminTraffic /> : tab === 'content'
           ? <ContentEditor initial={data.settings} pending={pending} save={settings => action({ action: 'settings', settings }, 'Website settings saved.')} />
           : <section aria-label="Lead inbox">
             <div className="site-form admin-filters">
+              <label>Search submissions<input type="search" value={filters.search} onChange={event => filter('search', event.target.value)} placeholder="Name, email, company or message" /></label>
               <label>Source<select value={filters.source} onChange={event => filter('source', event.target.value)}><option value="">All sources</option><option value="contact">Contact</option><option value="summit">Summit</option></select></label>
               <label>Status<select value={filters.status} onChange={event => filter('status', event.target.value)}><option value="">All statuses</option>{Object.entries(leadStatuses).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
               <button type="button" className="site-button site-button--quiet" onClick={() => setRefresh(value => value + 1)}>Refresh</button>

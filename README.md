@@ -14,7 +14,7 @@ The site combines a liquid-glass design system, full 3D hero sections rendered w
 - **Liquid Glass design system** — a single shared glass/refraction surface used for all buttons, cards, headers, FABs and floating panels.
 - **Light / dark themes** — toggled via a floating sun↔moon FAB (bottom-left), driven by `data-theme` on `<html>`.
 - **Route-scoped page transitions** — cross-fade between routes with a dedicated route-switch overlay.
-- **Serverless AI search** — `/api/ai-search` (Vercel serverless function) with a site context endpoint.
+- **Serverless AI search** — `/api/ai-search` (Vercel serverless function) with local preset answers and a tightly limited, opt-in Gemini fallback.
 - **Strict responsiveness** — every component is responsive across desktop, tablet, mobile and small-phone breakpoints.
 - **Performance-first** — code-split vendor chunks, image preloading + decoding, model caching, and disabled shadows on all 3D meshes.
 
@@ -42,7 +42,7 @@ npm run lint
 npm run optimize:images
 ```
 
-> **Note:** `npm run dev` requires a local `.env` with `GROQ_API_KEY` (and optionally `GROQ_ENDPOINT`) if you want the AI search endpoint to work locally. See [API & Deployment](./docs/api-and-deployment.md).
+> **FAQ:** Preset questions work without any API key. See [Website management](./docs/website-admin.md) to configure the database, admin, and optional free-tier Gemini custom answers.
 
 ---
 

@@ -29,7 +29,8 @@ A high-level overview of how the MW Futuretech site is organized and how data fl
 FutureTech/
 ├── api/                    # Vercel serverless functions
 │   ├── ai-search.js        #   AI-powered site search
-│   └── site-context.js     #   Searchable site content/context
+│   ├── posts.js            #   Published blog posts
+│   └── traffic.js          #   Pageviews and hosting geography
 ├── public/                 # Static assets (served at site root "/")
 │   ├── images/             #   Hero backgrounds, illustrations, media
 │   ├── team/               #   Team member photos

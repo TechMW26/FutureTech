@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Header from './components/Header'
+import TrafficTracker from './components/TrafficTracker'
 import Footer from './components/Footer'
 import SummitBanner from './components/SummitBanner'
 import SiteSettingsProvider from './components/SiteSettingsProvider'
@@ -12,6 +13,7 @@ import './styles/liquid-glass.css'
 import './App.css'
 import './animations/animations.css'
 
+const ArticlePage = lazy(() => import('./pages/ArticlePage'))
 const SummitPage = lazy(() => import('./pages/SummitPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const InformationPage = lazy(() => import('./pages/InformationPage'))
@@ -51,6 +53,7 @@ export default function App() {
 
   return (
     <SiteSettingsProvider>
+      <TrafficTracker />
       {showsPublicChrome && <LiquidGlassDefs />}
       {showsPublicChrome && <Header staticPosition={usesAnimationPage} />}
 
@@ -60,6 +63,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/work" element={<OurWorks />} />
             <Route path="/work/:projectSlug" element={<ProjectPage />} />
+            <Route path="/news-events/:slug" element={<ArticlePage />} />
             <Route path="/news-events" element={<NewsEventsPage />} />
             <Route path="/services" element={<InformationPage page="services" />} />
             <Route path="/about" element={<AboutPage />} />

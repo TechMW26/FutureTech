@@ -27,7 +27,9 @@ export default function InformationPage({ page }) {
         <h2>Enquiries and event follow-ups</h2>
         <p>The contact form asks for your name, email and message. The summit form asks for your name, company, phone number and what interests you. We store these details so our team can review your submission and respond.</p>
         <h2>FAQ and third-party services</h2>
-        <p>When the AI service is available, questions submitted to the homepage FAQ are sent to DeepSeek to generate an answer. Share general questions and keep private information out of the FAQ. The office map uses OpenStreetMap. External links take you to services with their own privacy practices.</p>
+        <p>When the AI service is available, only manually entered custom questions may be sent to Google Gemini to generate an answer. Preset questions use published answers without an AI call. Share general questions and keep private information out of the FAQ. The office map uses OpenStreetMap. External links take you to services with their own privacy practices.</p>
+        <h2>Website traffic</h2>
+        <p>We record page paths, referring domains, device categories and approximate country, region and city from our hosting provider. We use a temporary browser-tab identifier to count sessions. We do not store raw IP addresses or request precise device location. Traffic records are kept for 90 days. Tracking excludes admin pages and respects Do Not Track and Global Privacy Control.</p>
         <h2>Cookies and access</h2>
         <p>The site uses cookies to limit FAQ requests and support administrator sign-in. Hosting and database services process the information needed to operate the site. Authorised staff use the admin inbox to handle submissions.</p>
         <h2>Questions about your data</h2>

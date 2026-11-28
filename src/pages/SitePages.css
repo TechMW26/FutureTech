@@ -35,3 +35,4 @@
 .summit-page__intro { padding: clamp(24px, 6vw, 66px); background: linear-gradient(135deg, #eff7fe, #eaf2f9 55%, #d9ebfb); border: 1px solid #d9e6ef; border-radius: clamp(14px, 3vw, 28px); }
 .summit-page__intro > p { max-width: 54ch; }
 .summit-page__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: clamp(18px, 4vw, 44px); scroll-margin-top: 130px; padding: clamp(18px, 5vw, 40px); border: 1px solid #dde6ee; border-radius: 18px; }
+.article-cover { display: block; width: 100%; aspect-ratio: 16/9; max-height: 520px; object-fit: cover; border-radius: 14px; margin-block: 24px; }

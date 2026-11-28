@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  // Load .env so that server-side variables like DEEPSEEK_API_KEY are available
+  // Load .env so that server-side variables like GEMINI_API_KEY are available
   // to the API handlers during local development and preview.
   // (In production these are provided by Vercel's environment.)
   const env = loadEnv(mode, process.cwd(), '')
@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => {
 })
 
 function localApiPlugin() {
-  const endpoints = new Set(['/api/ai-search', '/api/enquiries', '/api/admin', '/api/site-settings'])
+  const endpoints = new Set(['/api/ai-search', '/api/enquiries', '/api/admin', '/api/site-settings', '/api/posts', '/api/traffic'])
   function configure(server) {
     server.middlewares.use(async (req, res, next) => {
       const endpoint = req.url?.split('?')[0]
