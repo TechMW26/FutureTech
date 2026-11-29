@@ -69,6 +69,12 @@ export default async function handler(req, res) {
     const session = await requireSession(req, db)
     if (method === 'GET') {
       const { searchParams } = new URL(req.url, 'http://localhost')
+      if (searchParams.get('section') === 'faq') {
+        const rows = await db.execute({ sql: "SELECT id,attempts,expires FROM limits WHERE id IN (?,?)", args: ['faq:provider:cooldown', `faq:global:day:${new Date().toISOString().slice(0, 10)}`] })
+        const cooldown = rows.rows.find(row => row.id === 'faq:provider:cooldown' && row.expires > now)
+        const settings = await getSiteSettings()
+        return sendJson(res, 200, { enabled: process.env.FAQ_AI_ENABLED?.trim() === 'true' && settings.faqAiEnabled !== false, keyConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()), dailyRequests: rows.rows.find(row => row.id.startsWith('faq:global:day:'))?.attempts ?? 0, dailyLimit: 30, cooldownUntil: cooldown?.expires ?? null, providerStatus: cooldown?.attempts ?? null })
+      }
       if (searchParams.get('section') === 'posts') {
         const result = await db.execute('SELECT * FROM posts ORDER BY updated_at DESC LIMIT 100')
         return sendJson(res, 200, { posts: result.rows.map(publicPost) })
@@ -98,6 +104,10 @@ export default async function handler(req, res) {
         getSiteSettings(),
       ])
       return sendJson(res, 200, { leads: leads.rows.slice(0, PAGE_SIZE), more: leads.rows.length > PAGE_SIZE, settings })
+    }
+    if (input.action === 'faq-reset') {
+      await db.execute("DELETE FROM limits WHERE id='faq:provider:cooldown'")
+      return sendJson(res, 200, { ok: true })
     }
     if (input.action === 'save-post') return sendJson(res, 200, { post: await savePost(db, input) })
     if (input.action === 'logout') {

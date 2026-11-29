@@ -16,6 +16,7 @@ export const defaultSiteSettings = {
   officeAddress: OFFICE_ADDRESS,
   bannerText: 'Meet us at Bengaluru Tech Summit.',
   bannerEnabled: true,
+  faqAiEnabled: true,
   summitIntro: 'We build software, AI systems, and connected products that solve problems in the real world.',
   stallProducts: ['algae', 'talio', 'mira'],
   photos: {},

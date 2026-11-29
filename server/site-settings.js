@@ -30,6 +30,7 @@ export function validateSettings(input) {
       !link(settings.linkedin, 'linkedin.com') || !link(settings.instagram, 'instagram.com')) {
     throw new HttpError(400, 'Check the address, banner, summit intro and contact details.')
   }
+  settings.faqAiEnabled = input.faqAiEnabled === true
   settings.bannerEnabled = input.bannerEnabled === true
   settings.stallProducts = [...new Set(Array.isArray(input.stallProducts) ? input.stallProducts : [])]
   if (settings.stallProducts.some(id => !projects.some(project => project.id === id))) {

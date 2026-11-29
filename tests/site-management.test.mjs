@@ -125,6 +125,18 @@ try {
     process.env.FAQ_AI_ENABLED = 'false'
     assert.equal((await call(faq, { body: { query: 'Is MW Futuretech SOC8 certified?', manual: true } })).body.source, 'site')
   })
+  await test('admin can pause custom AI and inspect costs without exposing secrets', async () => {
+    const { defaultSiteSettings } = await import('../src/data/siteSettings.js')
+    const settings = { ...defaultSiteSettings, faqAiEnabled: false }
+    assert.equal((await call(admin, { cookie, body: { action: 'settings', settings } })).status, 200)
+    process.env.FAQ_AI_ENABLED = 'true'
+    global.fetch = () => { throw Error('Paused AI must not be called') }
+    assert.equal((await call(faq, { body: { query: 'Is MW Futuretech SOC9 certified?', manual: true } })).body.source, 'site')
+    const usage = await call(admin, { cookie, method: 'GET', url: '/?section=faq' })
+    assert.equal(usage.body.enabled, false)
+    assert(!JSON.stringify(usage.body).includes(process.env.GEMINI_API_KEY))
+    assert.equal((await call(admin, { cookie, body: { action: 'faq-reset' } })).status, 200)
+  })
   await test('logout revokes the server-side admin session', async () => {
     assert.equal((await call(admin, { cookie, body: { action: 'logout' } })).status, 200)
     assert.equal((await call(admin, { cookie, method: 'GET' })).status, 401)

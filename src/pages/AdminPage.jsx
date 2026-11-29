@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { portraitNames } from '../data/siteSettings.js'
 import { projects } from '../data/workProjects.js'
 import { siteRequest } from '../lib/siteApi.js'
+import AdminFaq from '../components/AdminFaq'
 import AdminPosts from '../components/AdminPosts'
 import AdminTraffic from '../components/AdminTraffic'
 import './SitePages.css'
@@ -30,6 +31,7 @@ function ContentEditor({ initial, save, pending }) {
               : <input value={settings[key]} onChange={event => update(key, event.target.value)} />}
           </label>)}
         </div>
+        <label className="admin-checkbox"><input type="checkbox" checked={settings.faqAiEnabled} onChange={event => update('faqAiEnabled', event.target.checked)} /> Enable Gemini for limited custom FAQ questions</label>
         <label className="admin-checkbox">
           <input type="checkbox" checked={settings.bannerEnabled} onChange={event => update('bannerEnabled', event.target.checked)} /> Show summit banner until the event ends
         </label>
@@ -137,9 +139,10 @@ export default function AdminPage() {
           <button type="button" aria-pressed={tab === 'inbox'} onClick={() => setTab('inbox')}>Inbox</button>
           <button type="button" aria-pressed={tab === 'posts'} onClick={() => setTab('posts')}>Blog posts</button>
           <button type="button" aria-pressed={tab === 'traffic'} onClick={() => setTab('traffic')}>Traffic & geography</button>
+          <button type="button" aria-pressed={tab === 'faq'} onClick={() => setTab('faq')}>FAQ usage</button>
           <button type="button" aria-pressed={tab === 'content'} onClick={() => setTab('content')}>Website settings</button>
         </nav>
-        {tab === 'posts' ? <AdminPosts /> : tab === 'traffic' ? <AdminTraffic /> : tab === 'content'
+        {tab === 'faq' ? <AdminFaq /> : tab === 'posts' ? <AdminPosts /> : tab === 'traffic' ? <AdminTraffic /> : tab === 'content'
           ? <ContentEditor initial={data.settings} pending={pending} save={settings => action({ action: 'settings', settings }, 'Website settings saved.')} />
           : <section aria-label="Lead inbox">
             <div className="site-form admin-filters">

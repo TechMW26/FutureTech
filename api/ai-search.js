@@ -1,6 +1,7 @@
 import process from 'node:process'
 import { createHash } from 'node:crypto'
 import { knownFaqAnswer, siteFaqAnswer } from '../server/faq-answer.js'
+import { getSiteSettings } from '../server/site-settings.js'
 import { projects } from '../src/data/workProjects.js'
 import { getFaqRetryAfter } from '../server/faq-rate-limit.js'
 import { siteDb, siteDbConfigured } from '../server/site-db.js'
@@ -19,9 +20,10 @@ export default async function handler(req, res) {
     const fallback = () => reply(siteFaqAnswer(query))
     // Explicit opt-in only after confirming a Google project has no billing account.
     // Old paid-provider credentials are never read or used, even if still configured.
-    const key = process.env.GEMINI_API_KEY
-    if (body.manual !== true || process.env.FAQ_AI_ENABLED !== 'true' || !key || !siteDbConfigured()) return fallback()
+    const key = process.env.GEMINI_API_KEY?.trim()
+    if (body.manual !== true || process.env.FAQ_AI_ENABLED?.trim() !== 'true' || !key || !siteDbConfigured()) return fallback()
     if (!/futuretech|mushroom world|mira|algae|canact|dtps|mayalogy|talio|your (company|product|team|service)/i.test(query)) return fallback()
+    if ((await getSiteSettings()).faqAiEnabled === false) return fallback()
     const db = await siteDb()
     const now = Math.floor(Date.now() / 1000)
     const cacheId = createHash('sha256').update(query.toLowerCase().replace(/\s+/g, ' ')).digest('hex')
@@ -47,8 +49,9 @@ export default async function handler(req, res) {
         }),
       })
       if (!result.ok) {
+        console.warn('FAQ Gemini request rejected', result.status)
         // One failed request pauses the provider for an hour. No automatic retries.
-        await db.execute({ sql: 'INSERT INTO limits(id,attempts,expires) VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET expires=excluded.expires', args: ['faq:provider:cooldown', now + 3600] })
+        await db.execute({ sql: 'INSERT INTO limits(id,attempts,expires) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET attempts=excluded.attempts,expires=excluded.expires', args: ['faq:provider:cooldown', result.status, now + 3600] })
         return fallback()
       }
       const data = await result.json()
@@ -59,6 +62,6 @@ export default async function handler(req, res) {
         { sql: 'INSERT INTO faq_cache(id,answer,expires) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET answer=excluded.answer,expires=excluded.expires', args: [cacheId, text.slice(0, 2000), now + 86400] },
       ], 'write')
       return reply(text.slice(0, 2000), 'ai')
-    } catch { return fallback() }
+    } catch (error) { console.warn('FAQ Gemini unavailable', error.name); return fallback() }
   } catch (error) { return handleError(res, error) }
 }
