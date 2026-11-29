@@ -26,7 +26,7 @@ Create a draft with title, unique URL slug, category, summary, plain-text articl
 
 ## FAQ cost controls
 
-Preset and recognized website questions answer locally in the browser, with matching server-side behavior for direct API requests. Only explicitly manual, relevant, unrecognized questions can call Gemini 2.5 Flash-Lite. No tools, search grounding, chat history, paid-provider fallback, or automatic retries are used.
+Preset and recognized website questions answer locally in the browser, with matching server-side behavior for direct API requests. Only explicitly manual, relevant, unrecognized questions can call Gemini 3.5 Flash-Lite. No tools, search grounding, chat history, paid-provider fallback, or automatic retries are used.
 
 Shared database quotas enforce 3 custom requests per signed session per 24 hours, 10 per IP per 24 hours, 2 globally per minute, and 30 globally per UTC day. Limits reserve quota before dispatch. Answers cache for 24 hours. A non-successful provider response opens an hour-long shared cooldown. Missing secrets/database or exhausted provider quota returns a website answer. Application quota exhaustion returns 429 and Retry-After. Free tier status must remain unchanged in Google; app limits cannot prevent billing if an administrator later enables a paid Google tier.
 
@@ -41,3 +41,5 @@ No raw IP addresses, full referrer URLs, query strings, GPS location or enquiry 
 Use `.env.local` with `TURSO_DATABASE_URL=file:/absolute/path/outside/repository/site.db` and a test admin password, then `npm run dev`.
 
 Run `node --test tests/site-management.test.mjs`, focused ESLint, `npm run build`, and responsive browser checks. Before release verify the target domain's project ownership, configuration names without displaying values, successful deployment SHA, unauthenticated admin rejection, a real persisted test enquiry, blog draft/public lifecycle, traffic arrival and a custom Gemini answer. Keep production QA leads clearly labelled.
+
+The FAQ usage tab shows the server gate, configured-key presence, daily request reservations and provider HTTP failures, without exposing secrets. Custom AI can be paused in Website settings. After fixing configuration, an administrator can clear a failed-provider cooldown; this never resets visitor or global quotas.

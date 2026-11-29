@@ -96,9 +96,10 @@ try {
   await test('custom Gemini answers cache and shared session limits enforce a hard stop', async () => {
     let calls = 0, sessionCookie = ''
     global.fetch = async (url, options) => {
-      assert.match(url, /^https:\/\/generativelanguage.googleapis.com\//)
+      assert.match(url, /^https:\/\/generativelanguage.googleapis.com\/v1beta\/models\/gemini-3.5-flash-lite:generateContent$/)
       assert.equal(options.headers['x-goog-api-key'], process.env.GEMINI_API_KEY)
       assert.equal(JSON.parse(options.body).generationConfig.maxOutputTokens, 220)
+      assert.equal(JSON.parse(options.body).generationConfig.thinkingConfig.thinkingLevel, 'minimal')
       calls++; return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'Please contact the team for certification details. [Contact](/contact)' }] } }] }) }
     }
     for (let i = 0; i < 3; i++) {
