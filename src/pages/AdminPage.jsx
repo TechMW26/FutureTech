@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { portraitNames } from '../data/siteSettings.js'
 import { projects } from '../data/workProjects.js'
 import { siteRequest } from '../lib/siteApi.js'
 import AdminFaq from '../components/AdminFaq'
+import AdminLeads from '../components/AdminLeads'
 import AdminPosts from '../components/AdminPosts'
 import AdminTraffic from '../components/AdminTraffic'
 import './SitePages.css'
 import './AdminPage.css'
 import { FormSkeleton } from '../components/RouteSkeleton'
 
-const leadStatuses = { new: 'New', 'in-progress': 'In progress', closed: 'Closed' }
 const contentFields = {
   email: 'Contact email', phone: 'Call number', whatsapp: 'WhatsApp number',
   linkedin: 'LinkedIn profile URL', instagram: 'Instagram profile URL',
@@ -113,7 +113,7 @@ export default function AdminPage() {
     }
   }
 
-  const filter = (key, value) => setFilters(previous => ({ ...previous, page: 0, [key]: value }))
+  const filter = useCallback((key, value) => setFilters(previous => ({ ...previous, page: 0, [key]: value })), [])
 
   return (
     <div className="site-page admin-page">
@@ -136,7 +136,7 @@ export default function AdminPage() {
 
       {phase === 'ready' && data && <>
         <nav className="admin-tabs" aria-label="Admin sections">
-          <button type="button" aria-pressed={tab === 'inbox'} onClick={() => setTab('inbox')}>Inbox</button>
+          <button type="button" aria-pressed={tab === 'inbox'} onClick={() => setTab('inbox')}>Leads</button>
           <button type="button" aria-pressed={tab === 'posts'} onClick={() => setTab('posts')}>Blog posts</button>
           <button type="button" aria-pressed={tab === 'traffic'} onClick={() => setTab('traffic')}>Traffic & geography</button>
           <button type="button" aria-pressed={tab === 'faq'} onClick={() => setTab('faq')}>FAQ usage</button>
@@ -144,38 +144,16 @@ export default function AdminPage() {
         </nav>
         {tab === 'faq' ? <AdminFaq /> : tab === 'posts' ? <AdminPosts /> : tab === 'traffic' ? <AdminTraffic /> : tab === 'content'
           ? <ContentEditor initial={data.settings} pending={pending} save={settings => action({ action: 'settings', settings }, 'Website settings saved.')} />
-          : <section aria-label="Lead inbox">
-            <div className="site-form admin-filters">
-              <label>Search submissions<input type="search" value={filters.search} onChange={event => filter('search', event.target.value)} placeholder="Name, email, company or message" /></label>
-              <label>Source<select value={filters.source} onChange={event => filter('source', event.target.value)}><option value="">All sources</option><option value="contact">Contact</option><option value="summit">Summit</option></select></label>
-              <label>Status<select value={filters.status} onChange={event => filter('status', event.target.value)}><option value="">All statuses</option>{Object.entries(leadStatuses).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
-              <button type="button" className="site-button site-button--quiet" onClick={() => setRefresh(value => value + 1)}>Refresh</button>
-            </div>
-            {!data.leads.length && <p>No submissions match these filters.</p>}
-            <ul className="admin-leads">
-              {data.leads.map(lead => <li key={lead.id}>
-                <div className="admin-lead__top">
-                  <div>
-                    <h2>{lead.name}</h2>
-                    <p>{lead.source === 'summit' ? 'Summit lead' : 'Contact enquiry'} · <time dateTime={lead.created_at}>{new Date(lead.created_at).toLocaleString('en-IN')}</time></p>
-                  </div>
-                  <label className="site-form admin-status">Status for {lead.name}
-                    <select value={lead.status} disabled={pending} onChange={event => action({ action: 'status', id: lead.id, status: event.target.value }, 'Status updated.')}>
-                      {Object.entries(leadStatuses).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-                    </select>
-                  </label>
-                </div>
-                {lead.company && <p>{lead.company}</p>}
-                {lead.email && <p><a href={`mailto:${lead.email}`}>{lead.email}</a></p>}
-                {lead.phone && <p><a href={`tel:${lead.phone.replace(/[^+\d]/g, '')}`}>{lead.phone}</a></p>}
-                <p className="admin-lead__message">{lead.message}</p>
-              </li>)}
-            </ul>
-            <div className="site-page__actions">
-              {filters.page > 0 && <button type="button" className="site-button site-button--quiet" onClick={() => setFilters(value => ({ ...value, page: value.page - 1 }))}>Previous page</button>}
-              {data.more && <button type="button" className="site-button site-button--quiet" onClick={() => setFilters(value => ({ ...value, page: value.page + 1 }))}>Next page</button>}
-            </div>
-          </section>}
+          : <AdminLeads
+            data={data}
+            filters={filters}
+            onFilter={filter}
+            onPage={page => setFilters(value => ({ ...value, page }))}
+            pending={pending}
+            onStatus={(id, status) => action({ action: 'status', id, status }, 'Status updated.')}
+            onRefresh={() => setRefresh(value => value + 1)}
+            refreshKey={refresh}
+          />}
       </>}
     </div>
   )

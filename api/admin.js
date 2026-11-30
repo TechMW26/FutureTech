@@ -19,6 +19,45 @@ function cookie(res, token, age) {
   res.setHeader('Set-Cookie', `${COOKIE}=${token}; Max-Age=${age}; Path=/api/admin; HttpOnly; SameSite=Strict${secure}`)
 }
 
+// Lead summary for the dashboard. Days follow India time (UTC+05:30).
+const IST_OFFSET = 330 * 60 * 1000
+const DAY = 24 * 60 * 60 * 1000
+
+async function leadStats(db) {
+  const shifted = Date.now() + IST_OFFSET
+  const todayStart = Math.floor(shifted / DAY) * DAY - IST_OFFSET
+  const weekStart = new Date(todayStart - 6 * DAY).toISOString()
+  const chartStart = new Date(todayStart - 13 * DAY).toISOString()
+  const [summary, daily] = await Promise.all([
+    db.execute({
+      sql: `SELECT COUNT(*) AS total,
+        SUM(status = 'new') AS waiting, SUM(status = 'in-progress') AS working, SUM(status = 'closed') AS closed,
+        SUM(source = 'contact') AS contact, SUM(source = 'summit') AS summit,
+        SUM(created_at >= ?) AS today, SUM(created_at >= ?) AS week,
+        MIN(CASE WHEN status = 'new' THEN created_at END) AS oldest_waiting
+        FROM leads`,
+      args: [new Date(todayStart).toISOString(), weekStart],
+    }),
+    db.execute({
+      sql: `SELECT substr(datetime(created_at, '+330 minutes'), 1, 10) AS day, COUNT(*) AS leads
+        FROM leads WHERE created_at >= ? GROUP BY day ORDER BY day`,
+      args: [chartStart],
+    }),
+  ])
+  const row = summary.rows[0] ?? {}
+  const count = key => Number(row[key] ?? 0)
+  const perDay = new Map(daily.rows.map(item => [item.day, Number(item.leads)]))
+  const days = Array.from({ length: 14 }, (_, index) => {
+    const day = new Date(todayStart + IST_OFFSET - (13 - index) * DAY).toISOString().slice(0, 10)
+    return { day, leads: perDay.get(day) ?? 0 }
+  })
+  return {
+    total: count('total'), waiting: count('waiting'), working: count('working'), closed: count('closed'),
+    contact: count('contact'), summit: count('summit'), today: count('today'), week: count('week'),
+    oldestWaiting: row.oldest_waiting ?? null, days,
+  }
+}
+
 async function requireSession(req, db) {
   const token = req.headers.cookie?.match(/(?:^|;\s*)mwft_admin=([a-f\d]{64})(?:;|$)/)?.[1]
   if (!token) throw new HttpError(401, 'Sign in to continue.')
@@ -83,6 +122,7 @@ export default async function handler(req, res) {
         const days = [7, 30, 90].includes(Number(searchParams.get('days'))) ? Number(searchParams.get('days')) : 30
         return sendJson(res, 200, await trafficReport(db, days))
       }
+      if (searchParams.get('section') === 'lead-stats') return sendJson(res, 200, await leadStats(db))
       const source = searchParams.get('source')
       const status = searchParams.get('status')
       const args = []
