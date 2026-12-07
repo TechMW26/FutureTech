@@ -2,34 +2,57 @@
 import './IntelligenceSection.css';
 import { INTELLIGENCE_START_SCREEN, INTELLIGENCE_SCROLL_SCREENS, worksHandoff } from './scrollTimeline';
 
-const technologies = [
-  ['React', 'react', '#53c8e9'], ['Python', 'python', '#3979ae'],
-  ['TypeScript', 'typescript', '#3178c6'], ['Figma', 'figma', '#ed6256'],
-  ['Node.js', 'nodedotjs', '#68a34f'], ['Docker', 'docker', '#2496ed'],
-  ['Next.js', 'nextdotjs', '#182c38'], ['GitHub', 'github', '#263342'],
-  ['Blender', 'blender', '#e78729'], ['PostgreSQL', 'postgresql', '#4169a1'],
-  ['TensorFlow', 'tensorflow', '#f79a40'], ['VS Code', 'vscodium', '#328fca'],
-  ['JavaScript', 'javascript', '#dcc32e'], ['Git', 'git', '#ee674b'],
-  ['HTML5', 'html5', '#e76d42'], ['CSS', 'css', '#7559be'],
-  ['Redis', 'redis', '#dc4b46'], ['Go', 'go', '#21b4ca'],
-  ['Rust', 'rust', '#845743'], ['Linux', 'linux', '#253543'],
-  ['Vercel', 'vercel', '#263342'], ['Supabase', 'supabase', '#3eb983'],
+// Centers and diameters in the 1600 x 740 reference composition.
+const bubbles = [
+  ['React', 'react', 800, 341, 336],
+  ['Python', 'python', 354, 222, 260],
+  ['Figma', 'figma', 141, 367, 126],
+  ['Docker', 'docker', 581, 588, 195],
+  ['Blender', 'blender', 151, 609, 128],
+  ['GitHub', 'github', 979, 594, 194],
+  ['TypeScript', 'typescript', 1222, 173, 224],
+  ['Supabase', 'supabase', 1408, 609, 134],
+  ['Vue.js', 'vuejs', 142, 129, 108],
+  ['Angular', 'angularjs', 432, 71, 78],
+  ['HTML5', 'html5', 588, 123, 136],
+  ['Svelte', 'svelte', 725, 120, 83],
+  ['GraphQL', 'graphql', 859, 122, 82],
+  ['CSS3', 'css3', 986, 130, 129],
+  ['Redux', 'redux', 1102, 80, 76],
+  ['Git', 'git', 1458, 186, 124],
+  ['VS Code', 'vscode', 163, 242, 88],
+  ['Kubernetes', 'kubernetes', 547, 242, 88],
+  ['AWS', 'amazonwebservices', 1060, 226, 85],
+  ['Google Cloud', 'googlecloud', 1376, 285, 92],
+  ['GitLab', 'gitlab', 261, 376, 74],
+  ['Tailwind CSS', 'tailwindcss', 532, 362, 121],
+  ['MongoDB', 'mongodb', 1061, 333, 120],
+  ['Azure', 'azure', 1178, 322, 72],
+  ['Firebase', 'firebase', 1446, 373, 124],
+  ['JavaScript', 'javascript', 330, 500, 200],
+  ['Slack', 'slack', 603, 457, 77],
+  ['Next.js', 'nextjs', 994, 446, 78],
+  ['Node.js', 'nodejs', 1235, 460, 220],
+  ['Vercel', 'vercel', 1082, 504, 77],
+  ['Webpack', 'webpack', 740, 558, 89],
+  ['Photoshop', 'photoshop', 275, 647, 92],
+  ['Illustrator', 'illustrator', 431, 646, 97],
+  ['After Effects', 'aftereffects', 813, 645, 99],
+  ['Grafana', 'grafana', 1160, 624, 98],
+].map(([name, icon, x, y, size], i) => ({ name, icon, x: x / 1600, y: y / 740, size, phase: i * 1.78 }));
+
+// Statement bubbles alternate left and right. Each slot gives its normalized
+// center and its diameter before responsive scaling.
+const statementBubbleSlots = [
+  [.125, .83, 110], [.89, .81, 108],
+  [.20, .69, 76], [.79, .70, 70],
+  [.085, .60, 95], [.93, .59, 88],
+  [.085, .37, 72], [.91, .39, 100],
+  [.205, .265, 88], [.805, .26, 76],
+  [.105, .18, 98], [.92, .16, 84],
+  [.218, .115, 57], [.81, .105, 58],
 ];
-const bubbleLayout = [
-  { tech: 0, x: .16, y: .84, size: 132 },
-  { tech: 1, x: .85, y: .84, size: 140 },
-  { tech: 3, x: .10, y: .61, size: 122 },
-  { tech: 5, x: .91, y: .61, size: 128 },
-  { tech: 8, x: .18, y: .38, size: 136 },
-  { tech: 7, x: .82, y: .38, size: 124 },
-  { tech: 2, x: .12, y: .15, size: 118 },
-  { tech: 21, x: .88, y: .15, size: 130 },
-];
-const bubbles = bubbleLayout.map((slot, i) => {
-  const tech = technologies[slot.tech];
-  return { name: tech[0], icon: tech[1], color: tech[2],
-    x: slot.x, y: slot.y, size: slot.size, phase: i * 1.78 };
-});
+
 const applications = [
   { title: 'Spatial Planning', text: 'Accelerating blue sky design by surfacing power, zoning, regulation, and community sentiment in minutes.' },
   { title: 'Entrepreneurship', text: 'Guiding founders from first hunch to first customers with a persistent thinking partner that remembers their venture and challenges their assumptions.' },
@@ -194,61 +217,52 @@ export default function IntelligenceSection({ scrollTrack }) {
       s.setProperty('--cursor-y', `${pointer.current.y}px`);
       const falling = p > .86;
       if (!falling) released.clear();
-      const sizeScale = Math.min(1, width / 1250, height / 800);
+      const innerWidth = width - 2 * gutter, innerHeight = height - 2 * gutter;
+      const portrait = innerWidth < innerHeight;
+      const sizeScale = portrait
+        ? Math.min(innerWidth / 740, innerHeight / 1600)
+        : Math.min(innerWidth / 1600, innerHeight / 740);
+      const statementScale = Math.min(1.18, innerWidth / 980, innerHeight / 560);
       const bodiesNow = bodies.current;
       bubbles.forEach((bubble, i) => {
         const body = bodiesNow[i];
-        const size = Math.max(52, bubble.size * sizeScale);
+        const slot = statementBubbleSlots[i];
+        if (!falling && !slot) {
+          body.y = -body.radius * 3;
+          return;
+        }
+        const size = falling ? bubble.size * sizeScale : slot[2] * statementScale;
         body.radius = size / 2;
         if (!falling) {
-          const flow = smooth(range(p, .525, .58));
-          // Keep the reading column empty. Only the later playground fills the panel.
-          const side = i % 2 ? 1 : -1;
-          const edgeX = side < 0 ? .075 : .925;
-          const x = width < 700 ? (side < 0 ? .10 : .90) : bubble.x;
-          const y = bubble.y;
-          const entry = range(p, .355 + i * .0048, .425 + i * .0048);
-          const descent = smooth(entry);
-          const startY = -size * (1.5 + (i % 3) * .8);
-          body.x = width * (x + (edgeX - x) * flow) + (reduced ? 0 : Math.sin(now / 4000 + bubble.phase) * 4);
-          body.y = startY + (height * y - startY) * descent + flow * height * 1.4;
-          // Each side enters as an evenly spaced cascade; following bubbles cannot stack on the preceding one.
-          if (i >= 2) {
-            const preceding = bodiesNow[i - 2];
-            const gap = Math.max(20, width * .022);
-            body.y = Math.min(body.y, preceding.y - preceding.radius - body.radius - gap);
-          }
-          // During the reading passage only a few bubbles drift down the outer edges.
-          if (p > .585) {
-            const pass = range(p, .586 + i * .031, .67 + i * .031);
-            body.x = width * edgeX;
-            body.y = i < 6 ? -size * 2 + pass * (height + size * 4) : -size * 4;
-          }
-          body.vx = Math.sin(bubble.phase) * 18;
-          body.vy = 30;
+          const [x, y] = slot;
+          const delay = Math.floor(i / 2) * .004;
+          const descent = smooth(range(p, .35 + delay, .399 + delay));
+          const startY = -size - (1 - y) * innerHeight * .36;
+          const driftX = reduced ? 0 : Math.sin(now / 1800 + bubble.phase) * 12 * statementScale;
+          const driftY = reduced ? 0 : Math.cos(now / 2300 + bubble.phase) * 8 * statementScale;
+          body.x = gutter + innerWidth * x + driftX;
+          body.y = startY + (gutter + innerHeight * y - startY) * descent + driftY * descent;
         } else {
-          const releaseAt = .86 + i * .003;
-          if (p < releaseAt) {
-            body.x = width * (.09 + i / (bubbles.length - 1) * .82);
-            body.y = -size * (2 + i % 3);
-            return;
-          }
+          const homeX = gutter + innerWidth * (portrait ? bubble.y : bubble.x);
+          const homeY = gutter + innerHeight * (portrait ? bubble.x : bubble.y);
           if (!released.has(i)) {
-            body.x = width * (.09 + i / (bubbles.length - 1) * .82);
-            body.y = -size * (1.5 + i % 3);
-            body.vx = Math.sin(bubble.phase) * 22;
-            body.vy = 24;
+            body.x = homeX;
+            body.y = reduced ? homeY : -size;
+            body.vx = 0;
+            body.vy = 0;
             released.add(i);
           }
-          body.vy += 170 * dt;
-          body.vx *= Math.pow(.985, dt * 60);
+          // Restore the floating layout after a kick, pointer push or collision.
+          const damping = Math.exp(-3 * dt);
+          body.vx = (body.vx + (homeX - body.x) * 6 * dt) * damping;
+          body.vy = (body.vy + (homeY - body.y) * 6 * dt) * damping;
           if (pointer.current.active) {
             const dx = body.x - pointer.current.x, dy = body.y - pointer.current.y;
             const distance = Math.hypot(dx, dy);
             if (distance < body.radius + 80 && distance > 0) {
               const strength = (1 - distance / (body.radius + 80)) * 2100 * dt;
               body.vx += dx / distance * strength;
-              body.vy += dy / distance * strength - 18;
+              body.vy += dy / distance * strength;
             }
           }
           body.x += body.vx * dt; body.y += body.vy * dt;
@@ -263,7 +277,7 @@ export default function IntelligenceSection({ scrollTrack }) {
             const a = bodiesNow[i], b = bodiesNow[j];
             if (!released.has(i) || !released.has(j) || a.y < 0 || b.y < 0) continue;
             const dx = b.x - a.x, dy = b.y - a.y;
-            const distance = Math.hypot(dx, dy), min = a.radius + b.radius + 14;
+            const distance = Math.hypot(dx, dy), min = a.radius + b.radius + 2 * sizeScale;
             if (distance >= min || distance < .01) continue;
             const nx = dx / distance, ny = dy / distance, overlap = (min - distance) / 2;
             a.x -= nx * overlap; a.y -= ny * overlap; b.x += nx * overlap; b.y += ny * overlap;
@@ -281,7 +295,8 @@ export default function IntelligenceSection({ scrollTrack }) {
         }
         const size = b.radius * 2;
         el.style.width = `${size}px`; el.style.height = `${size}px`;
-        el.style.transform = `translate3d(${b.x - b.radius}px,${b.y - b.radius}px,0) rotate(${falling ? b.vx * .025 : Math.sin(now / 3000 + bubble.phase) * 6}deg)`;
+        const rotation = falling ? b.vx * .025 : reduced ? 0 : Math.sin(now / 3000 + bubble.phase) * 6;
+        el.style.transform = `translate3d(${b.x - b.radius}px,${b.y - b.radius}px,0) rotate(${rotation}deg)`;
         const visibleOpacity = b.y + b.radius > 0 && b.y - b.radius < height ? bubbleOpacity : 0;
         el.style.opacity = String(visibleOpacity);
         el.style.visibility = visibleOpacity > .001 ? 'visible' : 'hidden';
@@ -320,8 +335,8 @@ export default function IntelligenceSection({ scrollTrack }) {
           {applications.map(app => <article key={app.title}><h3>{app.title}</h3><p>{app.text.match(/.{1,38}(?:\s|$)|\S+$/g)?.map((line, i) => <RevealLine text={line} key={i} />)}</p><span className="application-divider" aria-hidden="true" /></article>)}
         </div>
         <div className="technology-bubbles" aria-label="Interactive technology bubbles">
-          {bubbles.map((bubble, i) => <button key={i} ref={el => { bubbleRefs.current[i] = el; }} className="technology-bubble" style={{ '--brand': bubble.color, '--static-x': `${bubble.x * 100}%`, '--static-y': `${bubble.y * 100}%` } } aria-label={`Bounce ${bubble.name} bubble`} title={bubble.name} onClick={() => kick(i)}>
-            <span className="technology-icon" style={{ maskImage: `url(/icons/${bubble.icon}.svg)`, WebkitMaskImage: `url(/icons/${bubble.icon}.svg)` }} />
+          {bubbles.map((bubble, i) => <button key={bubble.icon} ref={el => { bubbleRefs.current[i] = el; }} className="technology-bubble" aria-label={`Bounce ${bubble.name} bubble`} title={bubble.name} onClick={() => kick(i)}>
+            <img className="technology-icon" src={`/icons/work/${bubble.icon}.svg`} alt="" draggable={false} />
             <span className="bubble-label">{bubble.name}</span>
           </button>)}
         </div>
