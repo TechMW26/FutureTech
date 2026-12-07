@@ -1,5 +1,6 @@
 ﻿import { useEffect, useRef } from 'react';
 import './IntelligenceSection.css';
+import talioLogo from '../assets/brand-logos/talio.webp';
 import { INTELLIGENCE_START_SCREEN, INTELLIGENCE_SCROLL_SCREENS, worksHandoff } from './scrollTimeline';
 
 // Centers and diameters in the 1600 x 740 reference composition.
@@ -30,7 +31,7 @@ const bubbles = [
   ['Azure', 'azure', 1178, 322, 72],
   ['Firebase', 'firebase', 1446, 373, 124],
   ['JavaScript', 'javascript', 330, 500, 200],
-  ['Slack', 'slack', 603, 457, 77],
+  ['Talio', 'talio', 603, 457, 154, talioLogo],
   ['Next.js', 'nextjs', 994, 446, 78],
   ['Node.js', 'nodejs', 1235, 460, 220],
   ['Vercel', 'vercel', 1082, 504, 77],
@@ -39,7 +40,9 @@ const bubbles = [
   ['Illustrator', 'illustrator', 431, 646, 97],
   ['After Effects', 'aftereffects', 813, 645, 99],
   ['Grafana', 'grafana', 1160, 624, 98],
-].map(([name, icon, x, y, size], i) => ({ name, icon, x: x / 1600, y: y / 740, size, phase: i * 1.78 }));
+].map(([name, icon, x, y, size, src = `/icons/work/${icon}.svg`], i) => ({
+  name, icon, src, x: x / 1600, y: y / 740, size, phase: i * 1.78,
+}));
 
 // Statement bubbles alternate left and right. Each slot gives its normalized
 // center and its diameter before responsive scaling.
@@ -336,7 +339,7 @@ export default function IntelligenceSection({ scrollTrack }) {
         </div>
         <div className="technology-bubbles" aria-label="Interactive technology bubbles">
           {bubbles.map((bubble, i) => <button key={bubble.icon} ref={el => { bubbleRefs.current[i] = el; }} className="technology-bubble" aria-label={`Bounce ${bubble.name} bubble`} title={bubble.name} onClick={() => kick(i)}>
-            <img className="technology-icon" src={`/icons/work/${bubble.icon}.svg`} alt="" draggable={false} />
+            <img className="technology-icon" data-icon={bubble.icon} src={bubble.src} alt="" draggable={false} />
             <span className="bubble-label">{bubble.name}</span>
           </button>)}
         </div>
