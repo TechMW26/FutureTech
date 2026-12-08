@@ -3,7 +3,6 @@ import { createServer } from 'vite'
 import { staticPaths, metadata, withPage, SITE_URL } from '../src/seo/metadata.js'
 import { projects } from '../src/data/workProjects.js'
 import { searchTopics } from '../src/data/searchTopics.js'
-import { publicPost } from '../server/posts.js'
 import { defaultSiteSettings } from '../src/data/siteSettings.js'
 
 const template = await readFile('dist/index.html', 'utf8')
@@ -38,32 +37,26 @@ function routeModule(path) {
   return 'src/pages/InformationPage.jsx'
 }
 await writeFile('dist/seo-shell.html', styledShell('src/pages/ArticlePage.jsx'))
-let editorialRelease
 const initial = { settings: { ...defaultSiteSettings, isSettingsLoading: false }, posts: [] }
 try {
   const response = await fetch('https://mwfuturetech.vercel.app/api/posts?limit=100', { signal: AbortSignal.timeout(8000) })
   if (!response.ok) throw new Error('Published posts unavailable')
   const result = await response.json()
   initial.posts = result.posts ?? []
-  editorialRelease = result.editorialRelease
 } catch { throw new Error('Published editorial snapshot unavailable. Retry the build; do not publish stale archived content.') }
-// Include reviewed release content before the first production migration runs.
-if (!initial.posts.length && !editorialRelease) {
-  const batch = JSON.parse(await readFile('content/editorial/2026-12-08.json', 'utf8'))
-  initial.posts = batch.map(post => publicPost({ ...post, id: `editorial:${post.slug}`, image_alt: post.imageAlt, published_at: '2026-12-08T00:00:00.000Z', created_at: '2026-12-08T00:00:00.000Z', updated_at: '2026-12-08T00:00:00.000Z', version: 1 }))
-}
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
   const { render } = await server.ssrLoadModule('/src/seo/render.jsx')
   await mkdir('dist/seo-pages', { recursive: true })
   for (const path of staticPaths) {
-    const content = await render(path, initial)
+    const pageInitial = { settings: initial.settings, posts: ['/insights', '/news-events'].includes(path) ? initial.posts : [] }
+    const content = await render(path, pageInitial)
     if (!/<h1[\s>]/.test(content)) throw new Error(`Missing primary heading: ${path}`)
-    const html = withPage(styledShell(routeModule(path)), metadata(path, initial.posts), content, initial)
+    const html = withPage(styledShell(routeModule(path)), metadata(path, initial.posts), content, pageInitial)
     await writeFile(path === '/' ? 'dist/index.html' : `dist/seo-pages/${path.slice(1).replaceAll('/', '--')}.html`, html)
     console.log(`Prerendered ${path}`)
   }
-  const notFound = withPage(styledShell('src/pages/NotFoundPage.jsx'), metadata('/404'), await render('/404', initial), initial)
+  const notFound = withPage(styledShell('src/pages/NotFoundPage.jsx'), metadata('/404'), await render('/404', { settings: initial.settings }), { settings: initial.settings })
   await writeFile('dist/404.html', notFound)
 } finally { await server.close() }
 await writeFile('dist/sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticPaths.map(path => `<url><loc>${SITE_URL}${path}</loc></url>`).join('')}</urlset>`)
