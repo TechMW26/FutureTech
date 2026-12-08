@@ -1,17 +1,17 @@
 ﻿import { useEffect, useRef } from 'react';
 import './IntelligenceSection.css';
 import talioLogo from '../assets/brand-logos/talio.webp';
-import { INTELLIGENCE_START_SCREEN, INTELLIGENCE_SCROLL_SCREENS, worksHandoff } from './scrollTimeline';
+import { applicationReadingProgress, applicationTravel, intelligenceProgress, worksHandoff } from './scrollTimeline';
 
 // Centers and diameters in the 1600 x 740 reference composition.
 const bubbles = [
   ['React', 'react', 800, 341, 336],
-  ['Python', 'python', 354, 222, 260],
+  ['Python', 'python', 1222, 173, 224],
   ['Figma', 'figma', 141, 367, 126],
   ['Docker', 'docker', 581, 588, 195],
   ['Blender', 'blender', 151, 609, 128],
   ['GitHub', 'github', 979, 594, 194],
-  ['TypeScript', 'typescript', 1222, 173, 224],
+  ['TypeScript', 'typescript', 603, 457, 154],
   ['Supabase', 'supabase', 1408, 609, 134],
   ['Vue.js', 'vuejs', 142, 129, 108],
   ['Angular', 'angularjs', 432, 71, 78],
@@ -31,7 +31,7 @@ const bubbles = [
   ['Azure', 'azure', 1178, 322, 72],
   ['Firebase', 'firebase', 1446, 373, 124],
   ['JavaScript', 'javascript', 330, 500, 200],
-  ['Talio', 'talio', 603, 457, 154, talioLogo],
+  ['Talio', 'talio', 354, 222, 260, talioLogo],
   ['Next.js', 'nextjs', 994, 446, 78],
   ['Node.js', 'nodejs', 1235, 460, 220],
   ['Vercel', 'vercel', 1082, 504, 77],
@@ -68,6 +68,39 @@ const range = (v, a, b) => clamp((v - a) / (b - a));
 const smooth = (v) => v * v * (3 - 2 * v);
 const windowOpacity = (p, a, b, c, d) => range(p, a, b) * (1 - range(p, c, d));
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const LOGO_ENTRANCE_START = -.024;
+
+function containBubble(body, { left, top, right, bottom, radius }, ceilingClosed) {
+  const r = body.radius;
+  if (body.x < left + r) { body.x = left + r; body.vx = Math.abs(body.vx) * .78; }
+  if (body.x > right - r) { body.x = right - r; body.vx = -Math.abs(body.vx) * .78; }
+  if (ceilingClosed && body.y < top + r) { body.y = top + r; body.vy = Math.abs(body.vy) * .78; }
+  if (body.y > bottom - r) {
+    body.y = bottom - r;
+    body.vy = Math.abs(body.vy) < 75 ? 0 : -Math.abs(body.vy) * .24;
+  }
+
+  if (radius <= r) return;
+  // The bubble's center follows an inset of the panel's rounded corners.
+  const cornerX = Math.max(left + radius, Math.min(right - radius, body.x));
+  const cornerY = ceilingClosed
+    ? Math.max(top + radius, Math.min(bottom - radius, body.y))
+    : Math.min(bottom - radius, body.y);
+  const dx = body.x - cornerX, dy = body.y - cornerY;
+  const distance = Math.hypot(dx, dy);
+  const limit = radius - r;
+  if (distance <= limit) return;
+
+  const nx = dx / distance, ny = dy / distance;
+  body.x = cornerX + nx * limit;
+  body.y = cornerY + ny * limit;
+  const outwardSpeed = body.vx * nx + body.vy * ny;
+  if (outwardSpeed > 0) {
+    body.vx -= 1.78 * outwardSpeed * nx;
+    body.vy -= 1.78 * outwardSpeed * ny;
+  }
+}
+
 function logoScale(p) {
   const t = range(p, .035, .195);
   const ease = t * t * t * (t * (t * 6 - 15) + 10);
@@ -90,7 +123,7 @@ export default function IntelligenceSection({ scrollTrack }) {
   const panel = useRef(null);
   const bubbleRefs = useRef([]);
   const pointer = useRef({ x: -1000, y: -1000, active: false });
-  const bodies = useRef(bubbles.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, radius: 35 })));
+  const bodies = useRef(bubbles.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, radius: 35, entered: false })));
   const kick = (i) => { bodies.current[i].vy = -280; bodies.current[i].vx += (i % 2 ? 1 : -1) * 90; };
 
   useEffect(() => {
@@ -132,12 +165,11 @@ export default function IntelligenceSection({ scrollTrack }) {
       host.style.visibility = entrance > 0 ? 'visible' : 'hidden';
       host.style.pointerEvents = entrance > .99 ? 'auto' : 'none';
       host.inert = entrance <= .99;
-      // Give the opening rotation and zoom twice the scroll distance, preserving the reading pace.
-      const scroll = clamp((position / height - INTELLIGENCE_START_SCREEN) / INTELLIGENCE_SCROLL_SCREENS) * 1.295;
-      const sequence = scroll <= .45 ? scroll / 2 : scroll - .225;
-      target = sequence <= .49 ? sequence : sequence <= .635
-        ? .49 + (sequence - .49) * (.075 / .145)
-        : sequence - .07;
+      // Use the same easing for the entrance and the opening so a fast scroll
+      // still brings the logo to center before the existing zoom starts.
+      target = entrance < 1
+        ? LOGO_ENTRANCE_START * (1 - entrance)
+        : intelligenceProgress(position, height);
     };
     const animate = (now) => {
       frame = 0;
@@ -145,13 +177,16 @@ export default function IntelligenceSection({ scrollTrack }) {
       const dt = Math.min(.032, (now - (last || now - 16)) / 1000);
       last = now;
       progress = reduced ? target : progress + (target - progress) * (1 - Math.exp(-dt * 14));
-      const p = progress;
+      const p = Math.max(0, progress);
+      const logoArrival = reduced ? 1 : smooth(range(progress, LOGO_ENTRANCE_START, 0));
       const s = surface.style;
-      const gutter = smooth(range(p, .15, .225)) * (window.innerWidth < 760 ? 10 : 20);
+      const panelInset = smooth(range(p, .15, .225));
+      const gutter = panelInset * (window.innerWidth < 760 ? 10 : 20);
+      const panelRadius = panelInset * Math.min(100, Math.max(38, width * .052));
       s.setProperty('--panel-gutter', `${gutter}px`);
-      s.setProperty('--panel-radius', `${smooth(range(p, .15, .225)) * Math.min(100, Math.max(38, width * .052))}px`);
+      s.setProperty('--panel-radius', `${panelRadius}px`);
       s.setProperty('--logo-reveal', '1');
-      s.setProperty('--logo-rise', `${(1 - smooth(range(p, 0, .02))) * 24}px`);
+      s.setProperty('--logo-rise', String(1 - logoArrival));
       width = surface.clientWidth;
       height = surface.clientHeight;
       const opening = 1 - smooth(range(p, .18, .225));
@@ -173,7 +208,7 @@ export default function IntelligenceSection({ scrollTrack }) {
       s.setProperty('--logo-depth-scale', String(scale));
       s.setProperty('--logo-perspective', `${2400 * scale}px`);
       const facing = smooth(range(p, 0, .035));
-      s.setProperty('--logo-turn', `${146 * (1 - facing) + 360 * facing}deg`);
+      s.setProperty('--logo-turn', `${146 * (1 - facing) + 360 * facing - 180 * (1 - logoArrival)}deg`);
       s.setProperty('--logo-tilt', `${12 * (1 - facing)}deg`);
       s.setProperty('--logo-roll', `${-8 * (1 - facing)}deg`);
       // These surfaces are fully occluded when front-facing; skip their oversized raster textures.
@@ -198,8 +233,8 @@ export default function IntelligenceSection({ scrollTrack }) {
       // Dock before any application text enters and hold this position throughout the reading passage.
       s.setProperty('--badge-y', `${-smooth(range(p, .575, .602)) * height * .36}px`);
       s.setProperty('--applications-opacity', String(windowOpacity(p, .605, .62, .825, .855)));
+      const travel = applicationTravel(p);
       appElements.forEach((article, i) => {
-        const travel = range(p, .622, .842) * 4.9;
         const distance = i - travel;
         const y = .52 + distance * .46;
         const opacity = y < -.12 || y > 1.12 ? 0 : .14 + .86 * (1 - smooth(clamp(Math.abs(distance))));
@@ -207,8 +242,9 @@ export default function IntelligenceSection({ scrollTrack }) {
         article.style.visibility = opacity > .001 ? 'visible' : 'hidden';
         article.style.transform = `translate(-50%, calc(-50% + ${(y - .51) * height}px))`;
         article.inert = opacity < .8;
+        const revealStart = applicationReadingProgress(i) - .032;
         article.querySelectorAll('.sequence-line').forEach((line, j) => {
-          const start = .597 + i * (.22 / 4.9) + j * .006;
+          const start = revealStart + j * .006;
           revealLine(line, range(p, start, start + .007) * 1.15);
         });
       });
@@ -221,6 +257,10 @@ export default function IntelligenceSection({ scrollTrack }) {
       const falling = p > .86;
       if (!falling) released.clear();
       const innerWidth = width - 2 * gutter, innerHeight = height - 2 * gutter;
+      const panelBounds = {
+        left: gutter, top: gutter, right: width - gutter, bottom: height - gutter,
+        radius: Math.min(panelRadius, innerWidth / 2, innerHeight / 2),
+      };
       const portrait = innerWidth < innerHeight;
       const sizeScale = portrait
         ? Math.min(innerWidth / 740, innerHeight / 1600)
@@ -253,13 +293,14 @@ export default function IntelligenceSection({ scrollTrack }) {
             body.y = reduced ? homeY : -size;
             body.vx = 0;
             body.vy = 0;
+            body.entered = false;
             released.add(i);
           }
           // Restore the floating layout after a kick, pointer push or collision.
           const damping = Math.exp(-3 * dt);
           body.vx = (body.vx + (homeX - body.x) * 6 * dt) * damping;
           body.vy = (body.vy + (homeY - body.y) * 6 * dt) * damping;
-          if (pointer.current.active) {
+          if (body.entered && pointer.current.active) {
             const dx = body.x - pointer.current.x, dy = body.y - pointer.current.y;
             const distance = Math.hypot(dx, dy);
             if (distance < body.radius + 80 && distance > 0) {
@@ -269,16 +310,16 @@ export default function IntelligenceSection({ scrollTrack }) {
             }
           }
           body.x += body.vx * dt; body.y += body.vy * dt;
-          if (body.x < body.radius) { body.x = body.radius; body.vx = Math.abs(body.vx) * .78; }
-          if (body.x > width - body.radius) { body.x = width - body.radius; body.vx = -Math.abs(body.vx) * .78; }
-          if (body.y > height - body.radius - 5) { body.y = height - body.radius - 5; body.vy = -Math.abs(body.vy) * .24; if (Math.abs(body.vy) < 18) body.vy = 0; }
+          // Each bubble clears the opening before it can bounce off the ceiling or other bubbles.
+          body.entered ||= body.y - body.radius >= panelBounds.top;
+          containBubble(body, panelBounds, body.entered);
         }
       });
       if (falling) {
         for (let repeat = 0; repeat < 3; repeat++) {
           for (let i = 0; i < bodiesNow.length; i++) for (let j = i + 1; j < bodiesNow.length; j++) {
             const a = bodiesNow[i], b = bodiesNow[j];
-            if (!released.has(i) || !released.has(j) || a.y < 0 || b.y < 0) continue;
+            if (!a.entered || !b.entered) continue;
             const dx = b.x - a.x, dy = b.y - a.y;
             const distance = Math.hypot(dx, dy), min = a.radius + b.radius + 2 * sizeScale;
             if (distance >= min || distance < .01) continue;
@@ -288,14 +329,14 @@ export default function IntelligenceSection({ scrollTrack }) {
             if (velocity < 0) { const impulse = -velocity * .78; a.vx -= impulse * nx; a.vy -= impulse * ny; b.vx += impulse * nx; b.vy += impulse * ny; }
           }
         }
+        // Collisions can push bubbles across a wall after the physics step.
+        bodiesNow.forEach(body => {
+          if (body.entered) containBubble(body, panelBounds, true);
+        });
       }
       bubbles.forEach((bubble, i) => {
         const el = bubbleRefs.current[i], b = bodiesNow[i];
         if (!el) return;
-        if (falling) {
-          b.x = Math.max(b.radius, Math.min(width - b.radius, b.x));
-          b.y = Math.min(height - b.radius - 5, b.y);
-        }
         const size = b.radius * 2;
         el.style.width = `${size}px`; el.style.height = `${size}px`;
         const rotation = falling ? b.vx * .025 : reduced ? 0 : Math.sin(now / 3000 + bubble.phase) * 6;
@@ -303,7 +344,7 @@ export default function IntelligenceSection({ scrollTrack }) {
         const visibleOpacity = b.y + b.radius > 0 && b.y - b.radius < height ? bubbleOpacity : 0;
         el.style.opacity = String(visibleOpacity);
         el.style.visibility = visibleOpacity > .001 ? 'visible' : 'hidden';
-        el.disabled = !falling || visibleOpacity < .8;
+        el.disabled = !falling || !b.entered || visibleOpacity < .8;
       });
       frame = requestAnimationFrame(animate);
     };
@@ -316,7 +357,13 @@ export default function IntelligenceSection({ scrollTrack }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     motion.addEventListener('change', onMotion);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); motion.removeEventListener('change', onMotion); };
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      motion.removeEventListener('change', onMotion);
+    };
   }, [scrollTrack]);
 
   return <section ref={section} className="intelligence-scroll" id="intelligence" aria-label="Intelligence, applications and technology">
