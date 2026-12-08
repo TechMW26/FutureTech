@@ -3,10 +3,13 @@ import { Link, useParams } from 'react-router-dom'
 import { siteRequest } from '../lib/siteApi.js'
 import { FormSkeleton } from '../components/RouteSkeleton'
 import './SitePages.css'
+import { useInitialPosts } from '../seo/PostContext.js'
+import { articleMarkup } from '../seo/articleMarkup.js'
 
 export default function ArticlePage() {
   const { slug } = useParams()
-  const [data, setData] = useState({ slug: null })
+  const initial = useInitialPosts().find(post => post.slug === slug)
+  const [data, setData] = useState(initial ? { slug, post: initial } : { slug: null })
   useEffect(() => {
     const controller = new AbortController()
     siteRequest(`/api/posts?slug=${encodeURIComponent(slug)}`, undefined, { signal: controller.signal })
@@ -20,9 +23,9 @@ export default function ArticlePage() {
     <Link to="/news-events">Back to News &amp; Events</Link>
     {data.slug !== slug ? <FormSkeleton label="Loading story…" /> : post ? <>
       <p className="site-page__eyebrow">{post.category} · {post.dateLabel}</p>
-      <h1>{post.title}</h1><p>{post.summary}</p>
+      <h1>{post.title}</h1><p>{post.summary}</p><p className="site-page__eyebrow">By MW Futuretech Editorial</p>
       {post.image && <img className="article-cover" src={post.image} alt={post.imageAlt} />}
-      <div className="site-page__prose">{post.paragraphs.map((paragraph, i) => <p key={i} style={{ whiteSpace: 'pre-wrap' }}>{paragraph}</p>)}</div>
+      <div className="site-page__prose" dangerouslySetInnerHTML={{ __html: articleMarkup(post.body) }} />
     </> : <><h1>{data.error ? 'Story unavailable' : 'Story not found'}</h1><p>{data.error ? 'Please try again shortly.' : 'This story may have moved or is no longer published.'}</p></>}
   </article>
 }

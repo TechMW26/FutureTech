@@ -1,0 +1,14 @@
+import batch from '../content/editorial/2026-12-08.json' with { type: 'json' }
+
+// Reviewed release content, inserted once. Never overwrite an editor's revision,
+// draft or archived record on a later cold start or deployment.
+export async function seedEditorial(db) {
+  const release = 'editorial-2026-12-08'
+  const applied = await db.execute({ sql: 'SELECT id FROM content_releases WHERE id=?', args: [release] })
+  if (applied.rows.length) return
+  const now = new Date().toISOString()
+  await db.batch([...batch.map(post => ({
+    sql: `INSERT OR IGNORE INTO posts(id,slug,title,summary,body,category,image,image_alt,status,published_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+    args: [`editorial:${post.slug}`, post.slug, post.title, post.summary, post.body, post.category, post.image, post.imageAlt, 'published', now, now, now],
+  })), { sql: 'INSERT OR IGNORE INTO content_releases(id,applied_at) VALUES (?,?)', args: [release, now] }], 'write')
+}

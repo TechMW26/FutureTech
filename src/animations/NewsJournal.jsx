@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { siteRequest } from '../lib/siteApi.js'
 import './NewsJournal.css'
+import { articleMarkup } from '../seo/articleMarkup.js'
+import { useInitialPosts } from '../seo/PostContext.js'
+import { Link } from 'react-router-dom'
 import useNewsDeck from './useNewsDeck'
 import { groupNews } from './NewsDeckMotion'
 
@@ -25,8 +28,9 @@ function StoryCover({ story }) {
 }
 
 export default function NewsJournal() {
-  const [journalStories, setStories] = useState([])
-  const [loadState, setLoadState] = useState('loading')
+  const initial = useInitialPosts()
+  const [journalStories, setStories] = useState(initial)
+  const [loadState, setLoadState] = useState(initial.length ? 'ready' : 'loading')
   useEffect(() => {
     const controller = new AbortController()
     siteRequest('/api/posts', undefined, { signal: controller.signal }).then(data => { setStories(data.posts); setLoadState('ready') }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
@@ -91,6 +95,7 @@ export default function NewsJournal() {
     <section ref={root} className="organisation-news" id="news-journal" aria-labelledby="organisation-news-title">
       <div className="organisation-news-inner">
         <header className="organisation-news-heading" data-news-reveal>
+          <Link to="/insights">Browse all technology articles</Link>
           <p className="organisation-eyebrow">MW FUTURETECH</p>
           <h2 id="organisation-news-title">
             <span className="organisation-heading-word"><span>News</span></span>{' '}
@@ -168,7 +173,7 @@ export default function NewsJournal() {
             <div className="organisation-dialog-copy">
               <p className="organisation-dialog-category">{selected.label} · <time dateTime={selected.date}>{selected.dateLabel}</time></p>
               <h2 id="organisation-story-title">{selected.title}</h2>
-              {selected.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              <div dangerouslySetInnerHTML={{ __html: articleMarkup(selected.body) }} />
               <a href={selected.link}>{selected.action}<ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
           </>

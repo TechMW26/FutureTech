@@ -19,9 +19,9 @@ export default function FuturetechSections() {
         baseColor="#f5f5f5" activeColor="#087cff" proximity={360}
         strength={1.15} bounce={0.7} tension={0.35} swell={1.4}
         stretch={0.5} glow={1.15} opacity={0.55} shockRadius={380}
-        shockStrength={4} intro={false} dpr={Math.min(devicePixelRatio, 1.5)}/>
+        shockStrength={4} intro={false} dpr={Math.min(typeof devicePixelRatio === 'undefined' ? 1 : devicePixelRatio, 1.5)}/>
       <section className="opening">
-        <h1 className="intro-title">From artificial intelligence to cleaner air. <span>Many industries. One group.</span></h1>
+        <h2 className="intro-title">From artificial intelligence to cleaner air. <span>Many industries. One group.</span></h2>
 
       </section>
       <section aria-labelledby="systems-heading">

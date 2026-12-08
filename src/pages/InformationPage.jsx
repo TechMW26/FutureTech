@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { searchTopics } from '../data/searchTopics.js'
 import { EXPERTISE_CARDS } from '../data/expertise.js'
 import { useSiteSettings } from '../lib/siteApi.js'
 import './SitePages.css'
@@ -20,7 +21,7 @@ export default function InformationPage({ page }) {
         <ul className="site-page__cards site-page__section">
           {EXPERTISE_CARDS.map(service => <li key={service.title}><h2>{service.title}</h2><p>{service.description}</p></li>)}
         </ul>
-        <Link className="site-button" to="/contact">Discuss your project</Link>
+        <h2>Plan your next build</h2><ul>{searchTopics.map(topic => <li key={topic.slug}><Link to={`/services/${topic.slug}`}>{topic.title}</Link></li>)}</ul><p><Link to="/insights">Read our technology and product journal</Link></p><Link className="site-button" to="/contact">Discuss your project</Link>
       </>}
       {page === 'privacy' && <div className="site-page__prose">
         <p>This notice explains how Mushroom World FutureTech Private Limited uses information you share on the MW Futuretech website.</p>

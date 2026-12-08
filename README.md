@@ -1,5 +1,10 @@
 # MW Futuretech Website
 
+[MW Futuretech](https://www.mwfuturetech.com/) is a Mushroom World Group company building software, AI and connected products. Explore the [product portfolio](https://www.mwfuturetech.com/work), [technology journal](https://www.mwfuturetech.com/insights) and [Aviraj Sharma’s Director profile](https://www.mwfuturetech.com/director/aviraj-sharma).
+
+Search and editorial maintenance: [SEO operations](./docs/seo-operations.md).
+
+
 A high-performance, immersive single-page application (SPA) for **MW Futuretech**, built with **React 19 + Vite**, and hosted on **Vercel**.
 
 The site combines a liquid-glass design system, full 3D hero sections rendered with **React Three Fiber (Three.js)**, smooth Lenis scroll, serverless AI search, and a strict multi-tier responsive layout — all optimized for fast initial paint and low mobile power draw.

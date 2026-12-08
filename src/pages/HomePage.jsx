@@ -19,6 +19,7 @@ export default function HomePage() {
     <div className="home-page">
       <Suspense fallback={<RouteSkeleton />}>
         <HeroScene
+          titleTag="h2"
           title="Engineering Tomorrow, In Real Time."
           tagline="Intelligent systems, adaptive design, and next-generation technology built to move business forward."
           playIntro

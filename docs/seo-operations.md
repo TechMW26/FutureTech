@@ -1,0 +1,38 @@
+# Search and editorial operations
+
+Canonical site: https://www.mwfuturetech.com. The apex redirects to www. Do not change domain ownership or DNS as part of routine editorial work.
+
+## Daily run
+
+A Codex scheduled heartbeat, “Futuretech daily SEO and eight articles”, runs at 09:00 Asia/Kolkata. It depends on this device being available and its connected accounts remaining authorized; scheduling is not proof a future run happened.
+
+1. Pull `techmw/main` without overwriting unrelated local edits. Check the latest public `/api/posts?limit=100` inventory before choosing topics.
+2. Research primary sources. Create eight distinct original articles about software, emerging technology and the published company portfolio. Keep each useful, specific and sourced. Do not fabricate launches, achievements, customers, performance statistics or personal authorship. If fewer than eight pass review, publish the useful ones and report the shortfall.
+3. Use MW Futuretech Editorial as the byline. The CMS supports paragraphs, `##` / `###` headings, simple hyphen lists and Markdown links. HTML is escaped. Sources must link to the original page; describe product capabilities only when supported by current portfolio/source evidence.
+4. Save a reviewed batch to `content/editorial/YYYY-MM-DD.json`, matching the first batch. Validate with `node scripts/publish-editorial.mjs content/editorial/YYYY-MM-DD.json`. Add `--publish` only after review. The script uses the private local admin file, never a checked-in secret. The current saved credential was unavailable during this release; do not treat a masked Vercel export as a password. If admin authentication is unavailable, a reviewed release batch may be published by extending the idempotent `server/seed-editorial.js` migration and deploying. Use a new release ID, preserve all editor revisions and archives, and test migration idempotence. The initial eight articles use this route. Existing slugs are skipped, not overwritten.
+5. Admin/publication backend: https://mwfuturetech.vercel.app/admin. The legacy custom-domain project lacks its own database. Only published read-only content falls back to this fixed company-owned backend. No admin, lead or private data is proxied. Never print keys, password files, cookies or provider responses containing secrets.
+6. New articles appear immediately through `/api/posts`, server-rendered `/news-events/:slug`, RSS and the dynamic sitemap (one-minute cache). Rebuilding refreshes the server-rendered journal and News & Events snapshots. Run focused checks, commit scoped content/code and push `HEAD:main` to `techmw` if authorized; then independently verify the live deployment.
+7. After publication, run `node scripts/submit-indexnow.mjs` with changed canonical paths, or no paths for the static public routes. This verifies the public ownership key before submission. An accepted request is not proof of indexing or ranking. Do not use Google's job/video-only Indexing API for ordinary blog articles.
+8. Inspect Search Console/Bing when an authorized session is available: sitemap status, coverage, queries, impressions and clicks. Report actual observations, not predicted positions. Do not claim an AI provider has incorporated a page merely because `llms.txt` exists.
+
+## Technical discovery
+
+`npm run build` produces complete HTML for the public static routes while retaining the React interactions. Metadata is shared between build output, client navigation and dynamic articles. Unknown paths receive a real 404. Admin pages are noindex. `robots.txt` exposes the sitemap index and permits public crawling. `/llms.txt` and `/llms-full.txt` contain factual company, portfolio and director references; these are optional discovery aids, not a ranking standard or a prompt injection channel.
+
+The sitemap index paginates published articles in batches of 1,000, with a 50,000-article operational ceiling that must be reviewed before reaching it. `/api/posts` offers bounded `limit` and `offset`. RSS exposes the most recent 100 articles. The journal initially shows recent posts and can load older batches.
+
+Keep Aviraj Sharma's published Director profile prominent in curated company references and ProfilePage/Person structured data. Do not invent a founder, CEO or exclusive leadership title, or contradict the visible leadership profiles. Shakeel Jamadar's published Director role remains represented. Personal authorship requires an actual reviewed contribution, not an SEO attribution.
+
+## Backlinks
+
+Use descriptive links on relevant, authorized company-owned properties. The company repository README links to the website and the published Aviraj Director profile. External editorial placements require appropriate access and useful context. No purchased links, automated comments, bulk directory submissions or unsolicited outreach messages. Record actual placements and verify the final link; a plan is not a backlink.
+
+## Verification
+
+- `node --test tests/site-management.test.mjs tests/seo.test.mjs` after build.
+- Focused ESLint for touched modules, then production build.
+- Check raw live HTML for title, description, canonical, schema, meaningful H1/body, response code and working article source links.
+- Check `/robots.txt`, `/sitemap.xml`, `/sitemap-pages.xml`, `/sitemap-posts.xml`, `/feed.xml`, `/llms.txt`, one unknown URL and the public API.
+- Check Chrome at mobile and desktop sizes when browser control is available. Never claim browser validation from a build alone.
+
+Search Console setup requires the correct Google account and property ownership verification. The requested email was typed with `msuhroomworldgroup.com`; confirm it before adding an owner. URL-prefix verification can use a public meta tag without changing DNS. Do not overwrite an existing verification record.

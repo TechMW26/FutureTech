@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { defaultSiteSettings } from '../data/siteSettings.js'
 import { SiteSettings, siteRequest } from '../lib/siteApi.js'
 
-const initialSettings = { ...defaultSiteSettings, isSettingsLoading: true }
+const loadingSettings = { ...defaultSiteSettings, isSettingsLoading: true }
 
-export default function SiteSettingsProvider({ children }) {
-  const [settings, setSettings] = useState(initialSettings)
+export default function SiteSettingsProvider({ children, initialSettings }) {
+  const [settings, setSettings] = useState(initialSettings ?? loadingSettings)
   useEffect(() => {
     const controller = new AbortController()
     let active = true
