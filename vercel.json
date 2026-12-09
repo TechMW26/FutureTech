@@ -145,6 +145,51 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/director/shakeel-jamadar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/about/shakeel-jamadar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/directors/shakeel-jamadar-profile.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/images/about/shakeel-card.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/images/about/shakeel-card.png",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
     }
   ],
   "redirects": [

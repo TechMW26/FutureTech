@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
 import { createServer } from 'vite'
-import { staticPaths, metadata, withPage, SITE_URL } from '../src/seo/metadata.js'
+import { staticPaths, indexablePaths, metadata, withPage, SITE_URL } from '../src/seo/metadata.js'
 import { projects } from '../src/data/workProjects.js'
 import { searchTopics } from '../src/data/searchTopics.js'
 import { defaultSiteSettings } from '../src/data/siteSettings.js'
@@ -59,13 +59,12 @@ try {
   const notFound = withPage(styledShell('src/pages/NotFoundPage.jsx'), metadata('/404'), await render('/404', { settings: initial.settings }), { settings: initial.settings })
   await writeFile('dist/404.html', notFound)
 } finally { await server.close() }
-await writeFile('dist/sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticPaths.map(path => `<url><loc>${SITE_URL}${path}</loc></url>`).join('')}</urlset>`)
+await writeFile('dist/sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexablePaths.map(path => `<url><loc>${SITE_URL}${path}</loc></url>`).join('')}</urlset>`)
 const lines = [
   '# MW Futuretech', '', '> MW Futuretech is a Mushroom World Group company building software, digital products and connected experiences.', '',
   'Canonical website: ' + SITE_URL, 'Company email: info@mwfuturetech.com', '',
   '## Leadership',
   `- [Aviraj Sharma, Director](${SITE_URL}/director/aviraj-sharma): Product direction, research, design thinking and technical delivery.`,
-  `- [Shakeel Jamadar, Director](${SITE_URL}/director/shakeel-jamadar): Director profile.`,
   '', '## Company', `- [About](${SITE_URL}/about)`, `- [Contact](${SITE_URL}/contact): Bengaluru office and Bhopal presence.`,
   '- [Mushroom World Group](https://mushroomworldgroup.com/): Parent group.', '', '## Products',
   ...projects.map(p => `- [${p.title}](${SITE_URL}${p.path}): ${p.summary}`), '', '## Services',

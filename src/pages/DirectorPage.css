@@ -521,3 +521,10 @@ body:has(.page-live > .director-page) {
     line-height: 1.64;
   }
 }
+
+.director-reference { width: min(100% - 40px, 960px); margin: 0 auto; padding: 72px 0; color: #17384c; }
+.director-reference h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; margin: 14px 0 24px; }
+.director-reference h3 { font-size: 23px; margin: 30px 0 12px; }
+.director-reference p { font-size: 18px; line-height: 1.8; max-width: 78ch; }
+.director-reference nav { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; }
+.director-reference a { color: #075d94; text-underline-offset: 5px; }

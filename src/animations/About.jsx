@@ -181,10 +181,10 @@ export default function About() {
                 <img src={photos['Aviraj Sharma'] || '/images/about/aviraj-card.webp'} alt="Aviraj Sharma — Director. People, ideas, technology, impact. Visit page." width="884" height="1316" loading="lazy" />
                 <span className="director-card-caption">Aviraj Sharma <span>View profile <ArrowUpRight size={12} aria-hidden="true" /></span></span>
               </Link>
-              <Link to="/director/shakeel-jamadar" data-about-reveal aria-label="Visit Shakeel Jamadar’s director profile">
+              <div data-nosnippet="" style={{ display: 'contents' }}><Link to="/director/shakeel-jamadar" data-about-reveal aria-label="Visit Shakeel Jamadar’s director profile">
                 <img src={photos['Shakeel Jamadar'] || '/images/about/shakeel-card.webp'} alt="Shakeel Jamadar — Director. People, ideas, technology, impact. Visit page." width="884" height="1316" loading="lazy" />
                 <span className="director-card-caption">Shakeel Jamadar <span>View profile <ArrowUpRight size={12} aria-hidden="true" /></span></span>
-              </Link>
+              </Link></div>
             </div>
           </section>
           <AboutTeam />

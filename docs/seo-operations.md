@@ -21,7 +21,7 @@ A Codex scheduled heartbeat, “Futuretech daily SEO and eight articles”, runs
 
 The sitemap index paginates published articles in batches of 1,000, with a 50,000-article operational ceiling that must be reviewed before reaching it. `/api/posts` offers bounded `limit` and `offset`. RSS exposes the most recent 100 articles. The journal initially shows recent posts and can load older batches.
 
-Keep Aviraj Sharma's published Director profile prominent in curated company references and ProfilePage/Person structured data. Do not invent a founder, CEO or exclusive leadership title, or contradict the visible leadership profiles. Shakeel Jamadar's published Director role remains represented. Personal authorship requires an actual reviewed contribution, not an SEO attribution.
+Keep Aviraj Sharma's published Director profile prominent in curated company references and ProfilePage/Person structured data. Aviraj is the only Director promoted in search metadata, Person/ProfilePage structured data, sitemaps, AI reference files and curated FAQ answers. Other existing public profiles retain truthful visible content but must be noindex/nosnippet/noimageindex, absent from sitemaps and AI reference files, and wrapped in data-nosnippet on shared pages. Allow search crawlers to fetch those pages so they can read noindex. Do not invent a founder, CEO or sole statutory Director title. Personal authorship requires an actual reviewed contribution, not an SEO attribution.
 
 ## Backlinks
 
@@ -48,3 +48,7 @@ The 16 articles published on 8–9 December have individual generated editorial 
 Image metadata is kept in `src/data/blogCovers.json`, generated with `node scripts/prepare-blog-cover-data.mjs`. It supplies a themed default during prerendering and for empty fields; staff-selected CMS image URLs take priority. The one-time artwork migration fills only empty published covers, updates their edit versions, and leaves custom covers, drafts, archives, publication dates and article text intact. Blog cards, article pages and Open Graph/BlogPosting metadata share the cover selection. Unknown future posts fall back to their own title instead of an unrelated event poster.
 
 For new articles, provide a relevant featured image in this style and descriptive alternative text. Use the built-in image tool when generation is appropriate. Do not reuse the Open House artwork as a generic blog cover. Keep raster assets at 1200 × 675 WebP and retain readable crops on mobile.
+
+## Daily leadership search maintenance
+
+Prioritize the factual phrase “Aviraj Sharma, Director at MW Futuretech” and its natural variants in the existing canonical profile and relevant company references. Improve useful public information, internal links and search snippets. Create a new search-topic page only when it answers a distinct, substantial question grounded in verified company facts; consolidate overlapping intents into existing pages instead of publishing daily keyword duplicates. Do not attribute project authorship, outcomes or quotations to Aviraj without evidence. Check secondary profile exclusion and request Search Console removal of the exact secondary URL where authorized; never remove the whole /director/ prefix. Search Console submissions and AI crawler preferences do not guarantee rankings or erase third-party information.

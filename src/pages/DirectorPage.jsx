@@ -1,6 +1,6 @@
 import { useSiteSettings } from '../lib/siteApi.js'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'motion/react'
@@ -160,7 +160,7 @@ export default function DirectorPage() {
     if (!profile) return undefined
 
     const previousTitle = document.title
-    document.title = `${profile.name} | MW Futuretech`
+    document.title = profile.slug === 'aviraj-sharma' ? 'Aviraj Sharma, Director at MW Futuretech' : 'Leadership profile | MW Futuretech'
 
     return () => {
       document.title = previousTitle
@@ -346,7 +346,7 @@ export default function DirectorPage() {
   }
 
   return (
-    <div className={`director-page${isAvirajProfile ? ' director-page--aviraj' : ''}`}>
+    <div data-nosnippet={isAvirajProfile ? undefined : ""} className={`director-page${isAvirajProfile ? ' director-page--aviraj' : ''}`}>
       <h1 className="director-page__sr-only">{profile.name}</h1>
 
       <section ref={heroRef} className="director-section director-hero" style={heroLayout}>
@@ -395,7 +395,20 @@ export default function DirectorPage() {
       </section>
 
       {isAvirajProfile ? (
-        <DirectorLinkedInFeed />
+        <>
+          <section className="director-reference" aria-labelledby="aviraj-role">
+            <p className="director-story__eyebrow">Leadership / MW Futuretech</p>
+            <h2 id="aviraj-role">Aviraj Sharma, Director at MW Futuretech</h2>
+            <p>Aviraj Sharma is a Director at MW Futuretech, a Mushroom World Group company. His published focus brings together research, product direction, design thinking and technical delivery.</p>
+            <h3>From an idea to a considered product</h3>
+            <p>Good product direction starts with the problem: who needs help, what gets in their way and what a useful first release should do. Clear priorities and short feedback loops help turn an ambitious concept into work a team can test and improve.</p>
+            <p>MW Futuretech connects software, AI and the physical world. Explore the company’s published portfolio, including MIRA AI, Algae Tree, DTPS, Canact, Mayalogy and Talio, for the scope of each product.</p>
+            <h3>Company and contact</h3>
+            <p>MW Futuretech is the brand of Mushroom World FutureTech Private Limited, part of Mushroom World Group. To discuss a project or request company information, use the official enquiry form or email info@mwfuturetech.com.</p>
+            <nav aria-label="Explore MW Futuretech"><Link to="/work">Explore our products</Link><Link to="/services">Software and AI services</Link><Link to="/contact">Contact MW Futuretech</Link></nav>
+          </section>
+          <DirectorLinkedInFeed />
+        </>
       ) : (
         <section className="director-section director-story" aria-label="Director statement">
           <motion.div className="director-portrait director-portrait--story" {...sectionReveal}>

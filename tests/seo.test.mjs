@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { articleMarkup } from '../src/seo/articleMarkup.js'
-import { metadata, staticPaths, withPage } from '../src/seo/metadata.js'
+import { metadata, staticPaths, indexablePaths, withPage } from '../src/seo/metadata.js'
 import searchContent from '../api/search-content.js'
 
 test('article formatting escapes HTML and rejects executable links', () => {
@@ -25,7 +25,7 @@ test('director identity matches the public role and organization without invente
   const person = graph.find(item => item['@type'] === 'Person' && item.name === 'Aviraj Sharma')
   assert.equal(person.jobTitle, 'Director')
   assert.equal(graph.find(item => item['@type'] === 'ProfilePage').mainEntity['@id'], person['@id'])
-  assert.ok(graph.some(item => item.name === 'Shakeel Jamadar'))
+  assert.ok(!JSON.stringify(graph).includes('Shakeel'))
 })
 test('HTML boot data cannot terminate the JSON script', () => {
   const result = withPage('<!--seo:start--><!--seo:end--><!--app:start--><!--app:end-->', metadata('/'), '<h1>Test</h1>', { body: '</script><script>alert(1)</script>' })
@@ -81,4 +81,18 @@ test('daily editorial releases have unique slugs, useful length and working inte
     for (const link of post.body.matchAll(/\]\((\/[^)]+)\)/g)) assert.ok(staticPaths.includes(link[1]), `Missing internal target: ${link[1]}`)
     assert.ok(articleMarkup(post.body).includes('<h2>'))
   }
+})
+
+test('secondary profiles are crawlable but excluded from search promotion', async () => {
+  const meta = metadata('/director/shakeel-jamadar')
+  assert.match(meta.robots, /noindex,follow,nosnippet,noimageindex/)
+  assert.ok(!JSON.stringify(meta).includes('Shakeel'))
+  assert.ok(!meta.schema['@graph'].some(item => item['@type'] === 'ProfilePage'))
+  assert.ok(!indexablePaths.includes('/director/shakeel-jamadar'))
+  assert.ok(indexablePaths.includes('/director/aviraj-sharma'))
+  const { knownFaqAnswer } = await import('../src/data/faq.js')
+  assert.match(knownFaqAnswer('Who is the director?'), /Aviraj Sharma/)
+  assert.ok(!knownFaqAnswer('Tell me about Shakeel Jamadar').includes('Shakeel'))
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'))
+  assert.ok(config.headers.some(rule => rule.source === '/director/shakeel-jamadar' && rule.headers.some(header => header.key === 'X-Robots-Tag' && header.value.includes('noindex'))))
 })
