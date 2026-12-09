@@ -1,415 +1,139 @@
-import { useSiteSettings } from '../lib/siteApi.js'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { motion } from 'motion/react'
-import { getDirectorProfile } from '../data/directors'
-import './DirectorPage.css'
+import directorTemplate from './directorpage.html?raw'
+import { DIRECTOR_PROFILES, getDirectorProfile } from '../data/directors'
+import { useSiteSettings } from '../lib/siteApi.js'
 
-gsap.registerPlugin(ScrollTrigger)
+const clamp = value => Math.max(0, Math.min(1, value))
+const range = (value, start, end) => clamp((value - start) / (end - start))
+const ease = value => value * value * (3 - 2 * value)
 
-const ELFSIGHT_PLATFORM_ORIGIN = 'https://elfsightcdn.com'
-const ELFSIGHT_PLATFORM_SRC = 'https://elfsightcdn.com/platform.js'
-const AVIRAJ_LINKEDIN_FEED_ID = '115030ed-f866-4296-8d18-dd283d434ede'
+// The template's scroll animation, scoped to this page and cleaned up on navigation.
+function mountJourney(root) {
+  const stage = root.querySelector('.stage')
+  const journey = root.querySelector('.journey')
+  const story = root.querySelector('.story')
+  const button = root.querySelector('.down')
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const passages = Array.from(root.querySelectorAll('.passage'), paragraph => {
+    const fragment = document.createDocumentFragment()
+    const words = []
+    for (const token of paragraph.textContent.match(/\[[^\]]+\]|\s+|[^\s[]+/g)) {
+      if (/^\s+$/.test(token)) {
+        fragment.append(token)
+        continue
+      }
+      const word = document.createElement('span')
+      const chip = token.startsWith('[')
+      word.className = chip ? 'chip' : 'word'
+      word.textContent = chip ? token.slice(1, -1) : token
+      fragment.append(word)
+      words.push(word)
+    }
+    paragraph.replaceChildren(fragment)
+    return { paragraph, words }
+  })
 
-const sectionReveal = {
-  initial: { opacity: 0, y: 32 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.25 },
-  transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
-}
-
-function clampNumber(value, min, max) {
-  return Math.min(Math.max(value, min), max)
-}
-
-function renderRevealWords(text, keyPrefix) {
-  return text.split(' ').map((word, index) => (
-    <span className="director-hero__statement-word-clip" key={`${keyPrefix}-${word}-${index}`}>
-      <span className="director-hero__statement-word">{word}</span>
-    </span>
-  ))
-}
-
-// Measures where a single-line name actually ends so the ghost headline can clear it.
-function measureNameBottom(element) {
-  if (typeof document === 'undefined' || !element) return 0
-
-  const canvas = measureNameBottom.canvas ?? (measureNameBottom.canvas = document.createElement('canvas'))
-  const context = canvas.getContext('2d')
-  if (!context) return 0
-
-  const styles = getComputedStyle(element)
-  const lineHeight = parseFloat(styles.lineHeight) || element.getBoundingClientRect().height
-  const fontSize = parseFloat(styles.fontSize) || lineHeight
-  context.font = `${styles.fontWeight} ${fontSize}px ${styles.fontFamily}`
-  const metrics = context.measureText(element.textContent ?? '')
-  const baseline = (lineHeight - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)) / 2 + metrics.fontBoundingBoxAscent
-  const inkBottom = baseline + metrics.actualBoundingBoxDescent
-  const nameTop = parseFloat(styles.top)
-
-  if (!Number.isFinite(nameTop) || !Number.isFinite(inkBottom)) return 0
-
-  return nameTop + lineHeight + inkBottom - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)
-}
-
-function createHeroLayout(containerRect, viewportHeight, headerBottom = 0, nameBottom = 0) {
-  const safeWidth = Math.max(containerRect.width || 0, 320)
-  const safeTop = Math.max(containerRect.top || 0, 0)
-  const availableHeight = clampNumber(viewportHeight - safeTop, 460, 980)
-  const heroHeight = clampNumber(availableHeight, 460, 980)
-  const heroNameSize = clampNumber(Math.min(safeWidth * 0.235, heroHeight * 0.305), 86, 230)
-  const textInset = clampNumber(safeWidth * 0.085, 24, 132)
-  const estimatedHeaderBottom = clampNumber(safeWidth * 0.015, 12, 20) + 64
-  const headerClearance = Math.max(headerBottom, estimatedHeaderBottom) + clampNumber(safeWidth * 0.012, 10, 18)
-  const firstTop = clampNumber(Math.max(heroHeight * 0.035, headerClearance), 18, 132)
-  const lineGap = clampNumber(heroNameSize * 0.92, 82, 224)
-  const heroImageWidth = clampNumber(Math.min(safeWidth * 0.46, heroHeight * 0.7) * 1.2, 288, 672)
-  const aboutTitleSize = clampNumber(heroNameSize * 0.42, 34, 96)
-  // Keep the ghost headline just below the name instead of running through it.
-  const aboutTitleTop = clampNumber(
-    nameBottom ? nameBottom + heroHeight * 0.075 : heroHeight * 0.25,
-    104,
-    heroHeight - aboutTitleSize,
-  )
-
-  return {
-    '--director-hero-height': `${heroHeight.toFixed(2)}px`,
-    '--director-hero-name-size': `${heroNameSize.toFixed(2)}px`,
-    '--director-hero-letter-spacing': `${(-heroNameSize * 0.018).toFixed(2)}px`,
-    '--director-hero-first-top': `${firstTop.toFixed(2)}px`,
-    '--director-hero-last-top': `${(firstTop + lineGap).toFixed(2)}px`,
-    '--director-hero-text-inset': `${textInset.toFixed(2)}px`,
-    '--director-hero-image-width': `${heroImageWidth.toFixed(2)}px`,
-    '--director-hero-image-offset': `${(-heroImageWidth / 2).toFixed(2)}px`,
-    '--director-about-title-top': `${aboutTitleTop.toFixed(2)}px`,
-    '--director-about-title-size': `${aboutTitleSize.toFixed(2)}px`,
-  }
-}
-
-function injectHeadLink(rel, href, as) {
-  if (typeof document === 'undefined') return
-  if (document.querySelector(`link[rel="${rel}"][href="${href}"]`)) return
-
-  const linkElement = document.createElement('link')
-  linkElement.rel = rel
-  linkElement.href = href
-
-  if (as) {
-    linkElement.as = as
+  let frame = 0
+  function render() {
+    frame = 0
+    const height = stage.clientHeight
+    const progress = clamp(-journey.getBoundingClientRect().top / Math.max(1, journey.offsetHeight - height))
+    const reading = clamp(-story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - height))
+    stage.style.setProperty('--title', 1 - range(progress, 0, .17))
+    stage.style.setProperty('--zoom', ease(range(progress, .02, .54)))
+    stage.style.setProperty('--slide', `${(1 - ease(range(progress, .34, .74))) * stage.clientWidth * .68}px`)
+    stage.style.setProperty('--labels', ease(range(progress, .7, .88)))
+    button.hidden = progress > .18
+    passages.forEach(({ paragraph, words }, index) => {
+      const reveal = index ? range(reading, .54, .94) : range(reading, 0, .39)
+      paragraph.style.opacity = index ? 1 : 1 - range(reading, .46, .53)
+      words.forEach((word, i) => { word.style.opacity = clamp(reveal * (words.length + 2) - i) })
+    })
   }
 
-  if (rel === 'preconnect') {
-    linkElement.crossOrigin = 'anonymous'
+  function schedule() {
+    if (!frame) frame = window.requestAnimationFrame(render)
   }
 
-  document.head.appendChild(linkElement)
-}
+  function scrollToOverview() {
+    const top = window.scrollY + journey.getBoundingClientRect().top + (journey.offsetHeight - stage.clientHeight) * .91
+    window.scrollTo({ top, behavior: motion.matches ? 'instant' : 'smooth' })
+  }
 
-function DirectorLinkedInFeed() {
-  useEffect(() => {
-    if (typeof document === 'undefined') return undefined
+  button.addEventListener('click', scrollToOverview)
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  window.addEventListener('pageshow', schedule)
+  motion.addEventListener('change', schedule)
+  render()
 
-    injectHeadLink('dns-prefetch', ELFSIGHT_PLATFORM_ORIGIN)
-    injectHeadLink('preconnect', ELFSIGHT_PLATFORM_ORIGIN)
-    injectHeadLink('preload', ELFSIGHT_PLATFORM_SRC, 'script')
-
-    const existingScript = document.querySelector(`script[src="${ELFSIGHT_PLATFORM_SRC}"]`)
-
-    if (existingScript) return undefined
-
-    const scriptElement = document.createElement('script')
-    scriptElement.src = ELFSIGHT_PLATFORM_SRC
-    scriptElement.async = true
-    scriptElement.fetchPriority = 'high'
-    document.body.appendChild(scriptElement)
-
-    return undefined
-  }, [])
-
-  return (
-    <section className="director-section director-linkedin-feed" aria-label="LinkedIn feed">
-      <motion.div className="director-linkedin-feed__shell" {...sectionReveal}>
-        <div className="director-linkedin-feed__widget">
-          <div
-            className={`elfsight-app-${AVIRAJ_LINKEDIN_FEED_ID}`}
-          />
-        </div>
-      </motion.div>
-    </section>
-  )
+  return () => {
+    window.cancelAnimationFrame(frame)
+    button.removeEventListener('click', scrollToOverview)
+    window.removeEventListener('scroll', schedule)
+    window.removeEventListener('resize', schedule)
+    window.removeEventListener('pageshow', schedule)
+    motion.removeEventListener('change', schedule)
+  }
 }
 
 export default function DirectorPage() {
   const { directorname = '' } = useParams()
-  const profile = getDirectorProfile(directorname)
+  const profile = getDirectorProfile(directorname === 'director_name' ? 'aviraj-sharma' : directorname)
   const { photos } = useSiteSettings()
-  const portrait = profile && (photos[profile.name] || profile.image)
-  const isAvirajProfile = profile?.slug === 'aviraj-sharma'
-  const heroRef = useRef(null)
-  const firstNameRef = useRef(null)
-  const lastNameRef = useRef(null)
-  const portraitRef = useRef(null)
-  const aboutTitleRef = useRef(null)
-  const heroStatementRef = useRef(null)
-  const [heroLayout, setHeroLayout] = useState({})
-  const hasMeasuredHero = Object.keys(heroLayout).length > 0
+  const portraitSource = profile && (photos[profile.name] || profile.heroImage || profile.image)
+  const host = useRef(null)
 
-  useEffect(() => {
-    if (!profile) return undefined
+  useLayoutEffect(() => {
+    if (!host.current) return
+    const root = host.current.shadowRoot ?? host.current.attachShadow({ mode: 'open' })
+    const template = new DOMParser().parseFromString(directorTemplate, 'text/html')
+    const styles = template.querySelector('style')
+    const content = template.querySelector('main')
+    // Apply the standalone document's body styles without affecting the navbar or footer.
+    styles.textContent = styles.textContent
+      .replace('html,body{margin:0}body{', ':host{display:block;margin:0;text-rendering:auto;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;')
+    const portrait = content.querySelector('.portrait img')
+    portrait.src = portraitSource
+    portrait.alt = `${profile.name} portrait`
+    const title = content.querySelector('#hero-title')
+    const role = template.createElement('span')
+    role.textContent = `${profile.role} at ${profile.organization}`
+    title.replaceChildren(profile.name, role)
+    content.querySelector('.name').textContent = profile.name
+    content.querySelector('.note').textContent = profile.statementLead
+    const [introduction, biography] = content.querySelectorAll('.passage')
+    introduction.textContent = profile.statementBody
+    biography.textContent = profile.narrative
+
+    const otherDirectors = Object.values(DIRECTOR_PROFILES).filter(director => director !== profile)
+    const tiles = content.querySelectorAll('.rail figure:not(.organization)')
+    tiles.forEach((tile, index) => {
+      const director = otherDirectors[index]
+      if (!director) {
+        tile.remove()
+        return
+      }
+      tile.querySelector('img').src = director.heroImage || director.image
+      tile.querySelector('figcaption').textContent = director.name
+    })
+    content.querySelector('.organization img').src = '/futuretech-logo.svg'
+    content.querySelector('.organization figcaption').textContent = profile.organization
 
     const previousTitle = document.title
-    document.title = `${profile.name} | MW Futuretech`
+    document.title = `${profile.name} | ${profile.organization}`
+    root.replaceChildren(styles, ...content.children)
+    const unmountJourney = mountJourney(root)
 
     return () => {
+      unmountJourney()
+      root.replaceChildren()
       document.title = previousTitle
     }
-  }, [profile])
+  }, [portraitSource, profile])
 
-  useLayoutEffect(() => {
-    if (typeof window === 'undefined' || !heroRef.current) return undefined
+  if (!profile) return <Navigate to="/" replace />
 
-    let frameId = 0
-    const heroElement = heroRef.current
-
-    const syncHeroLayout = () => {
-      window.cancelAnimationFrame(frameId)
-      frameId = window.requestAnimationFrame(() => {
-        const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0
-        const nextLayout = createHeroLayout(
-          heroElement.getBoundingClientRect(),
-          window.innerHeight,
-          headerBottom,
-          measureNameBottom(lastNameRef.current),
-        )
-
-        setHeroLayout((currentLayout) => {
-          const hasChanged = Object.keys(nextLayout).some(
-            (key) => currentLayout[key] !== nextLayout[key],
-          )
-
-          return hasChanged ? nextLayout : currentLayout
-        })
-      })
-    }
-
-    syncHeroLayout()
-
-    const resizeObserver = new ResizeObserver(() => {
-      syncHeroLayout()
-    })
-
-    const headerElement = document.querySelector('.site-header')
-
-    resizeObserver.observe(heroElement)
-
-    if (headerElement) {
-      resizeObserver.observe(headerElement)
-    }
-    window.addEventListener('resize', syncHeroLayout)
-
-    return () => {
-      window.cancelAnimationFrame(frameId)
-      resizeObserver.disconnect()
-      window.removeEventListener('resize', syncHeroLayout)
-    }
-  }, [])
-
-  useLayoutEffect(() => {
-    if (
-      typeof window === 'undefined' ||
-      !hasMeasuredHero ||
-      !heroRef.current ||
-      !firstNameRef.current ||
-      !lastNameRef.current ||
-      !portraitRef.current ||
-      !aboutTitleRef.current ||
-      !heroStatementRef.current
-    ) {
-      return undefined
-    }
-
-    const heroElement = heroRef.current
-    const firstNameElement = firstNameRef.current
-    const lastNameElement = lastNameRef.current
-    const portraitElement = portraitRef.current
-    const aboutTitleElement = aboutTitleRef.current
-    const heroStatementElement = heroStatementRef.current
-    const statementWordElements = gsap.utils.toArray(
-      '.director-hero__statement-word',
-      heroStatementElement,
-    )
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReducedMotion) {
-      gsap.set(aboutTitleElement, { autoAlpha: 1, opacity: 0.1, y: 0, scale: 0.98 })
-      gsap.set(heroStatementElement, { autoAlpha: 1, y: 0, clipPath: 'none' })
-      gsap.set(statementWordElements, { yPercent: 0, opacity: 1 })
-      return undefined
-    }
-
-    const context = gsap.context(() => {
-      const getPinnedTop = () => {
-        const pageElement = heroElement.closest('.director-page')
-        const pagePaddingTop = pageElement ? parseFloat(getComputedStyle(pageElement).paddingTop) : 0
-
-        return Math.max(0, Math.round(pagePaddingTop || heroElement.getBoundingClientRect().top))
-      }
-      const getScrollDistance = () => Math.max(window.innerHeight * 2.55, 1180)
-      const getHeroTravel = (ratio) => heroElement.getBoundingClientRect().height * ratio
-      const getStatementTravel = () => Math.min(heroElement.getBoundingClientRect().height * 0.34, 260)
-
-      gsap.set([firstNameElement, lastNameElement, portraitElement, aboutTitleElement, heroStatementElement], {
-        clearProps: 'transform,opacity,visibility,clipPath',
-      })
-      gsap.set(aboutTitleElement, {
-        autoAlpha: 0,
-        y: () => getHeroTravel(0.34),
-        scale: 0.96,
-      })
-      gsap.set(heroStatementElement, {
-        autoAlpha: 0,
-        y: () => getStatementTravel(),
-        clipPath: 'inset(100% 0% 0% 0%)',
-      })
-      gsap.set(statementWordElements, {
-        yPercent: 115,
-        opacity: 0,
-      })
-
-      gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: heroElement,
-          start: () => `top top+=${getPinnedTop()}`,
-          end: () => `+=${getScrollDistance()}`,
-          scrub: 0.85,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      })
-        .to(firstNameElement, {
-          y: () => -getHeroTravel(1.08),
-          opacity: 0.08,
-          duration: 0.45,
-        }, 0)
-        .to(lastNameElement, {
-          y: () => -getHeroTravel(0.46),
-          opacity: 0.26,
-          duration: 0.46,
-        }, 0)
-        .to(lastNameElement, {
-          y: () => -getHeroTravel(0.82),
-          opacity: 0.08,
-          duration: 0.24,
-        }, 0.46)
-        .to(aboutTitleElement, {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.3,
-        }, 0.22)
-        .to(aboutTitleElement, {
-          opacity: 0.1,
-          y: 0,
-          scale: 0.98,
-          duration: 0.28,
-        }, 0.58)
-        .to(heroStatementElement, {
-          autoAlpha: 1,
-          y: 0,
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.34,
-        }, 0.58)
-        .to(statementWordElements, {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.52,
-          stagger: {
-            each: 0.018,
-            from: 'start',
-          },
-        }, 0.62)
-
-      ScrollTrigger.refresh()
-    }, heroElement)
-
-    return () => {
-      context.revert()
-    }
-  }, [hasMeasuredHero, profile?.slug])
-
-  if (!profile) {
-    return <Navigate to="/" replace />
-  }
-
-  return (
-    <div className={`director-page${isAvirajProfile ? ' director-page--aviraj' : ''}`}>
-      <h1 className="director-page__sr-only">{profile.name}</h1>
-
-      <section ref={heroRef} className="director-section director-hero" style={heroLayout}>
-        <p ref={firstNameRef} className="director-hero__name director-hero__name--first" aria-hidden="true">
-          {profile.firstName}
-        </p>
-
-        <div ref={portraitRef} className="director-portrait director-portrait--hero">
-          <img
-            src={portrait}
-            alt={`${profile.name} portrait`}
-            loading="eager"
-            decoding="async"
-            onLoad={() => {
-              ScrollTrigger.refresh()
-            }}
-          />
-        </div>
-
-        <div className="director-hero__about-anchor" aria-hidden="true">
-          <p ref={aboutTitleRef} className="director-hero__about-title">
-            {profile.ghostHeadline}
-          </p>
-        </div>
-
-        <div className="director-hero__copy">
-          <p ref={heroStatementRef} className="director-story__statement director-hero__statement">
-            <span className="director-story__accent">
-              {renderRevealWords(profile.statementLead, 'hero-lead')}
-            </span>{' '}
-            <span className="director-story__muted">
-              {renderRevealWords(profile.statementBody, 'hero-body')}
-            </span>
-          </p>
-        </div>
-
-        <p
-          ref={lastNameRef}
-          className="director-hero__name director-hero__name--last"
-          aria-hidden="true"
-        >
-          {profile.lastName}
-        </p>
-
-        <div className="director-section__mist" aria-hidden="true" />
-      </section>
-
-      {isAvirajProfile ? (
-        <DirectorLinkedInFeed />
-      ) : (
-        <section className="director-section director-story" aria-label="Director statement">
-          <motion.div className="director-portrait director-portrait--story" {...sectionReveal}>
-            <img src={portrait} alt="" loading="lazy" decoding="async" aria-hidden="true" />
-          </motion.div>
-
-          <motion.div className="director-story__copy" {...sectionReveal}>
-            <p className="director-story__eyebrow">
-              {profile.role} / {profile.organization}
-            </p>
-            <p className="director-story__narrative">{profile.narrative}</p>
-          </motion.div>
-        </section>
-      )}
-    </div>
-  )
+  return <div ref={host} />
 }
