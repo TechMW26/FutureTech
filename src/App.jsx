@@ -41,9 +41,10 @@ export default function App({ initialSettings, initialPosts = [] }) {
   const isSpadeClone = normalizedPath === '/spade'
   const isAdmin = normalizedPath === '/admin'
   const isLightweight = isAdmin || normalizedPath === '/bts2026'
+  const isDirector = /^\/director\/[^/]+$/i.test(normalizedPath)
   const showsPublicChrome = !isSpadeClone && !isAdmin
   const usesAnimationPage = ANIMATION_ROUTES.has(normalizedPath)
-  const lenisRef = useLenisScroll({ disabled: isSpadeClone || isLightweight || usesAnimationPage })
+  const lenisRef = useLenisScroll({ disabled: isSpadeClone || isLightweight || isDirector || usesAnimationPage })
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light')
   }, [])
@@ -92,7 +93,7 @@ export default function App({ initialSettings, initialPosts = [] }) {
       </main>
 
       {showsPublicChrome && <Footer />}
-      {showsPublicChrome && <SummitBanner />}
+      {showsPublicChrome && !isDirector && <SummitBanner />}
       </PostContext.Provider>
     </SiteSettingsProvider>
   )

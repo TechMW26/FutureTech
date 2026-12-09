@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/director/shakti-sagar",
+      "destination": "/seo-pages/director--shakti-sagar.html"
+    },
+    {
+      "source": "/director/sameer-sagar",
+      "destination": "/seo-pages/director--sameer-sagar.html"
+    },
+    {
       "source": "/work",
       "destination": "/seo-pages/work.html"
     },
@@ -188,6 +196,51 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/director/sameer-sagar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/director/shakti-sagar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/directors/sameer-sagar-hero.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/directors/shakti-sagar-hero.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/directors/shakeel-jamadar-hero.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
         }
       ]
     }

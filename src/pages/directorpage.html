@@ -1,0 +1,55 @@
+<style>*{box-sizing:border-box}html,body{margin:0}body{background:#f1efed;color:#101010;font-family:Arial,Helvetica,sans-serif}.journey{height:350svh}.stage,.reader{position:sticky;top:0;height:100svh;overflow:hidden}.stage{--zoom:0;--title:1;--labels:0;--slide:100vw;--card:min(38vw,55svh);--tall:min(73svh,78vw);--tile:min(17vw,24svh);--gap:clamp(4px,.6vw,10px)}.portrait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc((100% - 16px)*(1 - var(--zoom)) + var(--card)*var(--zoom));height:calc((100% - 12px)*(1 - var(--zoom)) + var(--tall)*var(--zoom));overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 105% 65%,#b5daf2 0%,rgba(192,222,242,.84) 15%,rgba(202,228,245,0) 43%),linear-gradient(103deg,#e9e0e3 0%,#e9e0e3 38%,#efdfd3 59%,#f6d7a8 80%,#dde8ed 100%)}.portrait img{position:absolute;display:block;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:calc(68% + 20% * var(--zoom));object-fit:contain;object-position:center bottom}.stage h1{position:absolute;left:4%;top:11.5%;width:92%;margin:0;text-align:center;font-size:clamp(28px,min(3.4vw,7svh),76px);font-weight:500;line-height:1.01;letter-spacing:-.045em;opacity:var(--title);transform:translateY(calc((var(--title) - 1)*20px))}.down{position:absolute;bottom:3.6%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:5px;background:#fffd;color:#171717;cursor:pointer;opacity:var(--title)}.down[hidden]{display:none}.down svg{width:16px;height:16px}.rail{position:absolute;display:flex;flex-direction:column;gap:var(--gap);width:var(--tile)}.west{right:calc(50% + var(--card)/2 + var(--gap));top:calc(50% - var(--tall)/2);align-items:flex-end;transform:translateX(calc(-1 * var(--slide)))}.east{left:calc(50% + var(--card)/2 + var(--gap));bottom:calc(50% - var(--tall)/2);transform:translateX(var(--slide))}figure{position:relative;width:100%;margin:0}figure.small{width:50%}figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}figcaption,.name,.chip{display:inline-block;padding:.4em .76em;border:1px solid currentColor;border-radius:6px 12px;font:clamp(9px,.85vw,13px)/1 monospace;text-transform:uppercase;white-space:nowrap}figcaption,.name{position:absolute;opacity:var(--labels)}.west figcaption{right:calc(100% + var(--gap));top:0}.east figcaption{left:calc(100% + var(--gap));bottom:0}.name{left:calc(50% + var(--card)/2 + var(--gap));top:calc(50% - var(--tall)/2)}.note{position:absolute;left:2.6%;bottom:calc(50% - var(--tall)/2);width:22%;max-width:305px;margin:0;font-size:clamp(14px,1.25vw,20px);line-height:1.35;letter-spacing:-.035em;opacity:var(--labels)}.story{background:#fff;color:#000;height:370svh}.reader{display:grid;place-items:center}.passage{grid-area:1/1;width:min(410px,84vw);margin:0;font-size:clamp(23px,2vw,34px);line-height:1.22;letter-spacing:-.035em}.passage+.passage{opacity:0}.word{display:inline-block}.chip{vertical-align:.15em;font-size:.44em;line-height:1.2;letter-spacing:0}@media(max-width:700px){.stage{--card:46vw;--tall:min(63vw,64svh);--tile:min(21vw,25svh)}.stage h1{top:9%;font-size:clamp(26px,min(7.2vw,5.6svh),44px);line-height:1.04}.portrait img{height:calc(65% + 23% * var(--zoom))}.note{left:8%;bottom:auto;top:calc(50% + var(--tall)/2 + 28px);width:84%;max-width:350px}.west figcaption,.east figcaption{left:0;right:auto;top:auto;bottom:0;padding:3px;font-size:8px;background:#f1efedf2}.name{top:calc(50% - var(--tall)/2 - 24px);left:calc(50% - var(--card)/2)}}@media(prefers-reduced-motion:reduce){.journey{height:auto}.stage{position:relative;--zoom:1!important;--slide:0px!important;--labels:1!important;--title:1!important}.stage h1{top:2%;font-size:clamp(22px,min(3vw,5svh),40px)}.down{display:none}.story{height:auto}.reader{position:relative;display:block;height:auto;padding:15svh 0}.passage{margin:0 auto 12svh;opacity:1!important}.passage:last-child{margin-bottom:0}.word,.chip{opacity:1!important}}
+.stage h1 {
+  top: max(84px, 11.5%);
+}
+@media (max-width: 700px), (prefers-reduced-motion: reduce) {
+  .stage h1 {
+    top: max(84px, 10%);
+  }
+}
+.stage h1 span {
+  display: block;
+  margin-top: .55em;
+  font-size: .45em;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.rail img {
+  background: #e6e9eb;
+  object-position: top;
+}
+.rail .organization img {
+  object-fit: contain;
+  object-position: center;
+  padding: 18%;
+  background: #fff;
+}
+</style>
+
+<main>
+  <section class="journey" aria-labelledby="hero-title">
+    <div class="stage">
+      <div class="portrait"><img alt="" fetchpriority="high"></div>
+      <div class="rail west">
+        <figure><img alt=""><figcaption></figcaption></figure>
+        <figure class="small"><img alt=""><figcaption></figcaption></figure>
+      </div>
+      <div class="rail east">
+        <figure class="small"><img alt=""><figcaption></figcaption></figure>
+        <figure class="organization"><img alt=""><figcaption></figcaption></figure>
+      </div>
+      <span class="name"></span>
+      <p class="note"></p>
+      <h1 id="hero-title"></h1>
+      <button class="down" type="button" aria-label="Scroll to the director overview">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+  <section class="story" aria-label="Director biography">
+    <div class="reader">
+      <p class="passage"></p>
+      <p class="passage"></p>
+    </div>
+  </section>
+</main>

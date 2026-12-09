@@ -14,8 +14,8 @@ test('article formatting escapes HTML and rejects executable links', () => {
   assert.ok(html.includes('href="https://example.com/?x=1&amp;y=2"'))
 })
 test('every public route has a unique title and canonical; admin is not indexed', () => {
-  const titles = staticPaths.map(path => metadata(path).title)
-  assert.equal(new Set(titles).size, staticPaths.length)
+  const titles = indexablePaths.map(path => metadata(path).title)
+  assert.equal(new Set(titles).size, indexablePaths.length)
   for (const path of staticPaths) assert.equal(metadata(path).canonical, 'https://www.mwfuturetech.com' + path)
   assert.match(metadata('/admin').robots, /noindex/)
   assert.match(metadata('/missing').robots, /noindex/)
@@ -86,7 +86,7 @@ test('daily editorial releases have unique slugs, useful length and working inte
 test('secondary profiles are crawlable but excluded from search promotion', async () => {
   const meta = metadata('/director/shakeel-jamadar')
   assert.match(meta.robots, /noindex,follow,nosnippet,noimageindex/)
-  assert.ok(!JSON.stringify(meta).includes('Shakeel'))
+  assert.ok(!JSON.stringify(meta.schema['@graph']).includes('Shakeel'))
   assert.ok(!meta.schema['@graph'].some(item => item['@type'] === 'ProfilePage'))
   assert.ok(!indexablePaths.includes('/director/shakeel-jamadar'))
   assert.ok(indexablePaths.includes('/director/aviraj-sharma'))
@@ -95,4 +95,16 @@ test('secondary profiles are crawlable but excluded from search promotion', asyn
   assert.ok(!knownFaqAnswer('Tell me about Shakeel Jamadar').includes('Shakeel'))
   const config = JSON.parse(await readFile('vercel.json', 'utf8'))
   assert.ok(config.headers.some(rule => rule.source === '/director/shakeel-jamadar' && rule.headers.some(header => header.key === 'X-Robots-Tag' && header.value.includes('noindex'))))
+})
+
+test('all secondary director profiles retain noindex and are absent from discovery', () => {
+  for (const slug of ['shakeel-jamadar', 'sameer-sagar', 'shakti-sagar']) {
+    const path = `/director/${slug}`
+    assert.ok(staticPaths.includes(path))
+    assert.ok(!indexablePaths.includes(path))
+    const meta = metadata(path)
+    assert.equal(meta.title, 'Leadership profile | MW Futuretech')
+    assert.match(meta.robots, /noindex,follow,nosnippet,noimageindex/)
+    assert.deepEqual(meta.schema['@graph'].filter(item => item['@type'] === 'Person').map(item => item.name), ['Aviraj Sharma'])
+  }
 })

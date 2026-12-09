@@ -31,10 +31,10 @@ export function metadata(pathname, posts = []) {
   const post = posts.find(item => `/news-events/${item.slug}` === path)
   const cover = blogCover(post)
   const known = Boolean(pageInfo[path] || director || product || topic || post)
-  const [title, description] = privateProfile
-    ? ['Leadership profile | MW Futuretech', 'Company leadership profile. Contact MW Futuretech for company information.']
-    : director
-    ? [`${director.name}, Director at MW Futuretech`, `${director.statementBody} Explore ${director.name}’s profile and role as Director at MW Futuretech, a Mushroom World Group company.`]
+  const [title, description] = director
+    ? privateProfile
+      ? ['Leadership profile | MW Futuretech', 'Company leadership profile. Contact MW Futuretech for company information.']
+      : [`${director.name}, Director at MW Futuretech`, `${director.statementBody} Explore ${director.name}’s profile and role as Director at MW Futuretech, a Mushroom World Group company.`]
     : product ? [`${product.title} | MW Futuretech Projects`, product.overview]
     : topic ? [`${topic.title} | MW Futuretech`, topic.description]
     : post ? [`${post.title} | MW Futuretech`, post.summary]
@@ -50,9 +50,10 @@ export function metadata(pathname, posts = []) {
     member: people.map(person => ({ '@id': person['@id'] })),
     address: { '@type': 'PostalAddress', streetAddress: 'H210, Hustlehub Tech Park, Sector 2, HSR Layout', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560102', addressCountry: 'IN' },
   }
-  const webpage = { '@type': promotedDirector ? 'ProfilePage' : post ? 'WebPage' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': `${SITE_URL}/#website` }, inLanguage: 'en', ...(promotedDirector ? { mainEntity: { '@id': `${canonical}#person` } } : {}) }
+  const schemaName = privateProfile ? 'Leadership profile' : title
+  const webpage = { '@type': promotedDirector ? 'ProfilePage' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: schemaName, description, isPartOf: { '@id': `${SITE_URL}/#website` }, inLanguage: 'en', ...(promotedDirector ? { mainEntity: { '@id': `${canonical}#person` } } : {}) }
   const graph = [organization, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'MW Futuretech', publisher: { '@id': ORGANIZATION_ID } }, ...people, webpage]
-  if (path !== '/' && known) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MW Futuretech', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: (promotedDirector ? director.name : undefined) ?? product?.title ?? topic?.title ?? post?.title ?? title.split(' | ')[0], item: canonical }] })
+  if (path !== '/' && known) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MW Futuretech', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: (promotedDirector ? director.name : undefined) ?? product?.title ?? topic?.title ?? post?.title ?? schemaName, item: canonical }] })
   if (topic) graph.push({ '@type': 'Service', name: topic.title, description: topic.description, url: canonical, provider: { '@id': ORGANIZATION_ID } })
   if (post) graph.push({ '@type': 'BlogPosting', '@id': `${canonical}#article`, headline: post.title, description: post.summary, datePublished: post.date, dateModified: post.updatedAt, author: { '@type': 'Organization', name: 'MW Futuretech Editorial', url: `${SITE_URL}/insights` }, publisher: { '@id': ORGANIZATION_ID }, mainEntityOfPage: { '@id': webpage['@id'] }, ...(cover ? { image: new URL(cover.image, SITE_URL).href } : {}) })
   return { title, description, canonical, robots: privateProfile ? 'noindex,follow,nosnippet,noimageindex' : known ? 'index,follow,max-image-preview:large' : 'noindex,follow', type: post ? 'article' : 'website', image: promotedDirector ? SITE_URL + director.image : cover ? new URL(cover.image, SITE_URL).href : SITE_URL + '/seo/mira.webp', schema: { '@context': 'https://schema.org', '@graph': graph }, known }

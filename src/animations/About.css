@@ -1,5 +1,5 @@
 @font-face{font-family:Manrope;src:url('/fonts/Manrope.ttf') format('truetype');font-style:normal;font-weight:200 800;font-display:optional}
-.about-page{background:#f8f9fb;color:#132333;font-family:Manrope,Arial,sans-serif;overflow:clip}
+.about-page{background:#fff;color:#132333;font-family:Manrope,Arial,sans-serif;overflow:clip}
 .about-page h1,.about-page h2,.about-page h3,.about-page p{margin:0}
 .about-page a:focus-visible{outline:3px solid #236ba9;outline-offset:7px}
 .about-kicker{display:block;font-size:10px;font-weight:650;letter-spacing:.19em;line-height:1.7}
@@ -43,12 +43,21 @@
 .team-object--03 i:nth-child(3){left:calc(50% + 20px);top:15px;transform:skewY(-22deg);height:100px;width:32px}
 .about-directors{padding-top:75px;padding-bottom:140px;background:#fff;max-width:none}
 .about-directors h2 span{color:#236297}
-.about-director-cards{display:grid;grid-template-columns:repeat(2,minmax(0,410px));justify-content:center;gap:70px;margin:65px auto 0}
+.about-director-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.2vw, 36px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
 .about-director-cards>a{display:block;perspective:1000px;border-radius:28px}
-.about-director-cards img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s;filter:drop-shadow(0 15px 13px #192b4010)}
-.about-director-cards>a:hover img{transform:translateY(-10px) rotateY(-3deg);filter:drop-shadow(8px 25px 20px #192b4020)}
-.director-card-caption{display:flex;justify-content:space-between;margin:18px 20px 0;font-size:12px;font-weight:650;text-align:left}
-.director-card-caption>span{display:inline-flex;align-items:center;gap:4px;color:#7e8a94;font-size:10px;font-weight:400}
+.director-card-art{aspect-ratio:884/1316;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 72% 42%,#e7d8bb,transparent 59%),linear-gradient(145deg,#f8f3e8 60%,#bdc5c9);transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s;filter:drop-shadow(0 15px 13px #192b4010)}
+.director-card-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;padding-top:8%}
+.about-director-cards>a:hover .director-card-art{transform:translateY(-10px) rotateY(-3deg);filter:drop-shadow(8px 25px 20px #192b4020)}
+.director-card-caption{display:flex;justify-content:space-between;gap:8px;margin:18px 10px 0;font-size:12px;font-weight:650;text-align:left}
+.director-card-caption strong{font-size:clamp(15px,1.5vw,20px);font-weight:650}
+.director-card-caption>span{display:inline-flex;white-space:nowrap;align-items:center;gap:4px;color:#7e8a94;font-size:10px;font-weight:400}
 .director-story{height:240svh;position:relative;background:#edf1f5;scroll-margin-top:0;--portrait-scale:1;--side-shift:0px;--side-opacity:1;--portrait-radius:180px}
 .director-sticky{position:sticky;top:0;height:100svh;min-height:640px;display:grid;grid-template-columns:1fr min(31vw,440px) 1fr;align-items:center;gap:4vw;padding:110px 6vw 85px;isolation:isolate;overflow:hidden}
 .director-portrait{height:min(62svh,650px);width:100%;border-radius:var(--portrait-radius);overflow:hidden;transform:scale(var(--portrait-scale));transform-origin:center 45%;will-change:transform;z-index:1;background:#fff;box-shadow:0 20px 80px #324e6412}
@@ -71,8 +80,8 @@
 [data-about-reveal].will-reveal{opacity:0;transform:translateY(45px) rotateX(6deg);transition:opacity .9s,transform 1.2s cubic-bezier(.16,1,.3,1)}[data-about-reveal].is-visible{opacity:1;transform:none}.about-team-disciplines article:nth-child(2),.about-director-cards>a:nth-child(2){transition-delay:.12s}.about-team-disciplines article:nth-child(3){transition-delay:.24s}
 @keyframes about-enter{from{opacity:0;transform:translateY(35px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes about-orbit-turn{0%,100%{transform:rotateX(8deg) rotateY(-15deg) rotateZ(-12deg)}50%{transform:rotateX(-12deg) rotateY(25deg) rotateZ(15deg)}}
-@media(max-width:900px){.about-opening{min-height:740px}.about-director-cards{gap:25px}.director-sticky{padding-left:4vw;padding-right:4vw;gap:3vw}.director-side h2{font-size:32px}.director-side h3{font-size:30px}.director-side .about-kicker{font-size:7px}}
-@media(max-width:700px){.about-opening{min-height:700px;max-height:950px}.about-opening h1{font-size:clamp(42px,9.5vw,67px)}.about-opening-copy{padding-top:100px}.about-intro{font-size:13px;max-width:320px}.about-orbit{width:360px;height:360px;margin:-180px;top:44%}.about-orbit i{border-width:14px}.about-orbit-core{width:48px;height:48px}.about-opening-base{font-size:8px;gap:20px;text-align:left}.about-opening-base span:last-child{max-width:130px;text-align:right}.about-team,.about-directors{padding:85px 24px}.about-team-disciplines{gap:24px;grid-template-columns:1fr;margin-top:45px}.about-team-disciplines article{position:relative;min-height:150px;padding-right:125px}.team-object{position:absolute;right:0;top:10px;width:120px;transform:scale(.7);transform-origin:right top}.about-team-disciplines h3{font-size:26px}.about-director-cards{gap:30px;grid-template-columns:minmax(0,380px);margin-top:35px}.director-card-caption{margin-top:6px}.director-story{height:190svh}.director-sticky{height:100svh;min-height:680px;padding:105px 25px 70px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:25px 20px;align-content:center}.director-portrait{grid-row:1;grid-column:1 / -1;justify-self:center;width:min(56vw,260px);height:min(45svh,370px);transform-origin:center center}.director-side{grid-row:2}.director-side--left{grid-column:1}.director-side--right{grid-column:2}.director-side h2{font-size:25px;margin:14px 0}.director-side h3{font-size:25px;margin:14px 0}.director-side p{font-size:10px;line-height:1.6}.director-side .about-text-link{font-size:10px;gap:10px;margin-top:5px;padding:8px 0}.director-signature{bottom:15px;font-size:9px}.director-signature span{font-size:7px}.about-outro{padding:90px 24px}.about-outro h2{font-size:65px}}
+@media(max-width:900px){.about-opening{min-height:740px}.director-sticky{padding-left:4vw;padding-right:4vw;gap:3vw}.director-side h2{font-size:32px}.director-side h3{font-size:30px}.director-side .about-kicker{font-size:7px}}
+@media(max-width:700px){.about-opening{min-height:700px;max-height:950px}.about-opening h1{font-size:clamp(42px,9.5vw,67px)}.about-opening-copy{padding-top:100px}.about-intro{font-size:13px;max-width:320px}.about-orbit{width:360px;height:360px;margin:-180px;top:44%}.about-orbit i{border-width:14px}.about-orbit-core{width:48px;height:48px}.about-opening-base{font-size:8px;gap:20px;text-align:left}.about-opening-base span:last-child{max-width:130px;text-align:right}.about-team,.about-directors{padding:85px 24px}.about-team-disciplines{gap:24px;grid-template-columns:1fr;margin-top:45px}.about-team-disciplines article{position:relative;min-height:150px;padding-right:125px}.team-object{position:absolute;right:0;top:10px;width:120px;transform:scale(.7);transform-origin:right top}.about-team-disciplines h3{font-size:26px}.director-story{height:190svh}.director-sticky{height:100svh;min-height:680px;padding:105px 25px 70px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:25px 20px;align-content:center}.director-portrait{grid-row:1;grid-column:1 / -1;justify-self:center;width:min(56vw,260px);height:min(45svh,370px);transform-origin:center center}.director-side{grid-row:2}.director-side--left{grid-column:1}.director-side--right{grid-column:2}.director-side h2{font-size:25px;margin:14px 0}.director-side h3{font-size:25px;margin:14px 0}.director-side p{font-size:10px;line-height:1.6}.director-side .about-text-link{font-size:10px;gap:10px;margin-top:5px;padding:8px 0}.director-signature{bottom:15px;font-size:9px}.director-signature span{font-size:7px}.about-outro{padding:90px 24px}.about-outro h2{font-size:65px}}
 @media(prefers-reduced-motion:reduce){.about-page *, .about-page *::before,.about-page *::after{animation:none!important;transition:none!important}.about-page [data-about-reveal]{opacity:1!important;transform:none!important}.director-story{height:auto}.director-sticky{position:relative}.director-portrait{transform:none!important}.director-side{opacity:1!important;transform:none!important}}
 @media(max-height:700px) and (min-width:701px){.director-sticky{min-height:500px}.director-portrait{height:58svh}}
 /* Scroll-driven orbital sculpture */
@@ -108,17 +117,44 @@
 .aviraj-bottom{position:absolute;bottom:25px;left:6%;right:6%;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.14em;color:#8b9aa6;z-index:2}
 @media(max-width:700px){.about-opening-track{height:145svh}.about-opening-track .about-opening{min-height:600px}.aviraj-profile{height:auto;min-height:100svh}.aviraj-back{top:95px}.aviraj-layout{padding:155px 7% 75px;grid-template-columns:1fr;gap:40px}.aviraj-title h1{font-size:clamp(58px,14vw,90px)}.aviraj-title .about-kicker{margin-bottom:20px}.aviraj-title p{font-size:13px;margin-top:20px}.aviraj-title .about-text-link{margin-top:10px}.aviraj-image-stage{height:min(115vw,610px);width:100%;justify-self:center}.aviraj-image-plane{height:100%;max-width:100%}.aviraj-side-note{display:none}.aviraj-bottom{font-size:7px}.aviraj-architecture i{width:70%;right:-20%}}
 @media(prefers-reduced-motion:reduce){.about-opening-track{height:auto}.about-opening-track .about-opening{position:relative}.about-shared-backdrop .about-orbit-scene{perspective:none}.aviraj-image-plane,.aviraj-title{transform:none!important}}
-/* One shared orbital backdrop flows from the opening behind both cards. */
-.about-continuous{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 35%,#e9eef5 0,transparent 65%),#f8f9fb;--spread:0px;--orbit-turn:0deg;--orbit-grow:1}
+/* The orbital sculpture sits behind the opening section. */
+.about-continuous{position:relative;isolation:isolate;--spread:0px;--orbit-turn:0deg;--orbit-grow:1}
 .about-shared-backdrop{position:absolute;inset:0;z-index:0;pointer-events:none}
+.about-shared-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(32px, 5vh, 56px);
+  background: linear-gradient(to bottom, transparent, #fff);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, transparent, #000 85%);
+}
 .about-shared-backdrop .about-orbit-scene{position:sticky;top:0;height:100svh;z-index:0;overflow:hidden}
 .about-continuous .about-opening-track{position:relative;z-index:1;background:transparent;--spread:inherit;--orbit-turn:inherit;--orbit-grow:inherit}
-.about-continuous .about-opening{background:transparent;isolation:auto}
-.about-continuous .about-directors{position:relative;z-index:1;background:transparent;padding-top:20px;padding-bottom:120px}
-.about-continuous .about-director-cards{margin-top:0}
+.about-continuous .about-opening{z-index:1;background:transparent;isolation:auto}
+.about-continuous .about-directors{position:relative;z-index:1;padding-top:20px;padding-bottom:120px}
+@media (max-width: 1100px) {
+  .director-card-caption {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 840px) {
+  .about-director-cards {
+    grid-auto-columns: clamp(185px, 44vw, 245px);
+    overflow-x: auto;
+    margin-inline: -12px;
+    padding: 12px 12px 18px;
+    scroll-padding-inline: 12px;
+    scroll-snap-type: x proximity;
+  }
+
+  .about-director-cards > a {
+    scroll-snap-align: start;
+  }
+}
 @media(max-width:700px){.about-continuous .about-directors{padding-top:15px;padding-bottom:80px}}
 /* Brushed silver arcs, with generous space and quiet reflected light. */
-.about-continuous{background:radial-gradient(ellipse at 73% 25%,#e9edf360,transparent 58%),#f8f9fb}
 .about-shared-backdrop .about-orbit-scene{perspective:1600px}
 .about-shared-backdrop .about-orbit{width:clamp(760px,92vw,1500px);height:clamp(540px,64vw,980px);margin:0;left:50%;top:50%;transform:translate(-50%,-50%) rotateY(var(--orbit-turn)) rotateZ(-24deg) scale(var(--orbit-grow))}
 .about-shared-backdrop .about-orbit i{inset:0;border:0;border-radius:50%;background:conic-gradient(from 30deg,#a2afbc08,#6b7f9550 12%,#fff 24%,#bac6d21a 38%,#68809930 55%,#fff9 68%,#93a6b744 80%,#c6d1da05);padding:2px;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;box-shadow:none;opacity:.65;transform:translate3d(calc(var(--spread) * -.5),0,0) rotateX(42deg);backface-visibility:hidden}
@@ -126,9 +162,8 @@
 .about-shared-backdrop .about-orbit i:nth-child(3){inset:-75px 70px;border:0;padding:1px;opacity:.24;transform:translate3d(0,calc(var(--spread) * .4),-90px) rotateX(35deg) rotateY(-8deg)}
 @media(max-width:700px){.about-shared-backdrop .about-orbit{width:850px;height:650px}.about-shared-backdrop .about-orbit i{opacity:.45;padding:1.5px}.about-shared-backdrop .about-orbit i:nth-child(2){opacity:.3}.about-shared-backdrop .about-orbit i:nth-child(3){opacity:.18}}
 @media(prefers-reduced-motion:reduce){.about-shared-backdrop .about-orbit{transform:translate(-50%,-50%) rotateZ(-24deg)}.about-shared-backdrop .about-orbit i:nth-child(2),.about-shared-backdrop .about-orbit i:nth-child(3){display:none}}
-/* Reference composition: broad silver-blue ribbon and soft flowing light. */
-.about-continuous{background:#f5f7fc}
-.about-shared-backdrop .about-orbit-scene{background:radial-gradient(ellipse at 50% 45%,#fff9,transparent 65%),linear-gradient(130deg,#f7f8fc,#edf2fb);isolation:isolate}
+/* Keep the orbital sculpture neutral against the white page. */
+.about-shared-backdrop .about-orbit-scene{background:#fff;filter:grayscale(1);isolation:isolate}
 .about-shared-backdrop .metal-ribbon{z-index:1;transform:translateY(calc(var(--spread) * .22));will-change:transform}
 .about-continuous .about-opening-copy{padding:100px 24px 35px;width:100%;transform:translateY(var(--copy-lift))}
 .about-opening .about-kicker{font-size:11px;margin-bottom:44px;letter-spacing:.17em;color:#3b5877}
