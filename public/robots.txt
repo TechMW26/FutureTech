@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /spade
+Disallow: /seo-pages/
+Disallow: /seo-shell.html
+
+Sitemap: https://www.mwfuturetech.com/sitemap.xml

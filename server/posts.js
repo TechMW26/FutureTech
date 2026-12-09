@@ -5,7 +5,7 @@ export function publicPost(row) {
   return {
     id: row.id, slug: row.slug, title: row.title, summary: row.summary,
     paragraphs: row.body.split(/\n\s*\n/).filter(Boolean), body: row.body,
-    category: row.category, label: row.category === 'Events' ? 'Event' : 'Company update',
+    category: row.category, label: row.category === 'Events' ? 'Event' : 'Engineering note',
     image: row.image, imageAlt: row.image_alt, date: row.published_at?.slice(0, 10) ?? row.created_at.slice(0, 10),
     dateLabel: new Date(row.published_at ?? row.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
     status: row.status, version: row.version, updatedAt: row.updated_at,

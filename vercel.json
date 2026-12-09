@@ -1,7 +1,111 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/work",
+      "destination": "/seo-pages/work.html"
+    },
+    {
+      "source": "/work/mira",
+      "destination": "/seo-pages/work--mira.html"
+    },
+    {
+      "source": "/work/algae-tree",
+      "destination": "/seo-pages/work--algae-tree.html"
+    },
+    {
+      "source": "/work/canact",
+      "destination": "/seo-pages/work--canact.html"
+    },
+    {
+      "source": "/work/dtps",
+      "destination": "/seo-pages/work--dtps.html"
+    },
+    {
+      "source": "/work/mayalogy",
+      "destination": "/seo-pages/work--mayalogy.html"
+    },
+    {
+      "source": "/work/talio",
+      "destination": "/seo-pages/work--talio.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/seo-pages/about.html"
+    },
+    {
+      "source": "/director/aviraj-sharma",
+      "destination": "/seo-pages/director--aviraj-sharma.html"
+    },
+    {
+      "source": "/director/shakeel-jamadar",
+      "destination": "/seo-pages/director--shakeel-jamadar.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/seo-pages/services.html"
+    },
+    {
+      "source": "/services/ai-workflow-automation",
+      "destination": "/seo-pages/services--ai-workflow-automation.html"
+    },
+    {
+      "source": "/services/custom-software-development",
+      "destination": "/seo-pages/services--custom-software-development.html"
+    },
+    {
+      "source": "/services/web-application-development",
+      "destination": "/seo-pages/services--web-application-development.html"
+    },
+    {
+      "source": "/services/iot-monitoring-dashboards",
+      "destination": "/seo-pages/services--iot-monitoring-dashboards.html"
+    },
+    {
+      "source": "/news-events",
+      "destination": "/seo-pages/news-events.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/seo-pages/insights.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/seo-pages/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/seo-pages/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/seo-pages/terms.html"
+    },
+    {
+      "source": "/bts2026",
+      "destination": "/seo-pages/bts2026.html"
+    },
+    {
+      "source": "/news-events/:slug",
+      "destination": "/api/search-content?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/search-content?format=sitemap-index"
+    },
+    {
+      "source": "/sitemap-posts.xml",
+      "destination": "/api/search-content?format=sitemap"
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/api/search-content?format=feed"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/spade",
       "destination": "/index.html"
     }
   ],
@@ -23,6 +127,69 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/seo-shell.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/director/shakeel-jamadar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/about/shakeel-jamadar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/directors/shakeel-jamadar-profile.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/images/about/shakeel-card.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/images/about/shakeel-card.png",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow, nosnippet, noimageindex"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -30,6 +197,26 @@
       "source": "/lets-talk",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/llm.txt",
+      "destination": "/llms.txt",
+      "permanent": true
+    },
+    {
+      "source": "/about/aviraj-sharma",
+      "destination": "/director/aviraj-sharma",
+      "permanent": true
+    },
+    {
+      "source": "/about/shakeel-jamadar",
+      "destination": "/director/shakeel-jamadar",
+      "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/search-content.js": {
+      "includeFiles": "dist/seo-shell.html"
+    }
+  }
 }

@@ -285,7 +285,7 @@
   color: var(--muted);
 }
 
-.hero-overlay h1 {
+.hero-overlay :is(h1, h2) {
   margin: 0.65rem auto 0;
   max-width: 18ch;
   font-weight: 500;
@@ -314,7 +314,7 @@
     padding: 8rem 2.5rem 2.5rem;
   }
 
-  .hero-overlay h1 {
+  .hero-overlay :is(h1, h2) {
     font-size: clamp(1.65rem, 3.8vw, 3.6rem);
   }
 
@@ -339,7 +339,7 @@
     background: linear-gradient(to top, var(--hero-overlay-strong) 0%, var(--hero-overlay-mobile-medium) 40%, var(--hero-overlay-clear) 100%);
   }
 
-  .hero-overlay h1 {
+  .hero-overlay :is(h1, h2) {
     font-size: clamp(1.55rem, 6.5vw, 2.6rem);
     max-width: 16ch;
     line-height: 1.1;
@@ -371,7 +371,7 @@
     background: linear-gradient(to top, var(--hero-overlay-strong) 0%, var(--hero-overlay-small-medium) 44%, var(--hero-overlay-clear) 100%);
   }
 
-  .hero-overlay h1 {
+  .hero-overlay :is(h1, h2) {
     font-size: clamp(1.4rem, 7.5vw, 2.2rem);
     max-width: 14ch;
   }

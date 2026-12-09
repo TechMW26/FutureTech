@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
       include: ['lottie-react', 'lottie-web'],
     },
     build: {
+      manifest: true,
       // Split heavy vendors out of the main app chunk so the initial
       // payload stays small and big libraries (three.js, framer-motion,
       // lottie-web) load in parallel / on demand.
@@ -48,7 +49,7 @@ export default defineConfig(({ mode }) => {
 })
 
 function localApiPlugin() {
-  const endpoints = new Set(['/api/ai-search', '/api/enquiries', '/api/admin', '/api/site-settings', '/api/posts', '/api/traffic'])
+  const endpoints = new Set(['/api/ai-search', '/api/enquiries', '/api/admin', '/api/site-settings', '/api/posts', '/api/traffic', '/api/search-content'])
   function configure(server) {
     server.middlewares.use(async (req, res, next) => {
       const endpoint = req.url?.split('?')[0]

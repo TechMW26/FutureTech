@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Header from './components/Header'
+import Seo from './seo/Seo.jsx'
+import { PostContext } from './seo/PostContext.js'
 import TrafficTracker from './components/TrafficTracker'
 import Footer from './components/Footer'
 import SummitBanner from './components/SummitBanner'
@@ -13,6 +15,9 @@ import './styles/liquid-glass.css'
 import './App.css'
 import './animations/animations.css'
 
+const TopicPage = lazy(() => import('./pages/TopicPage'))
+const InsightsPage = lazy(() => import('./pages/InsightsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const ArticlePage = lazy(() => import('./pages/ArticlePage'))
 const SummitPage = lazy(() => import('./pages/SummitPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
@@ -29,7 +34,7 @@ const SpadeClonePage = lazy(() => import('./pages/SpadeClonePage'))
 // These pages use native scroll to keep their sticky timelines aligned.
 const ANIMATION_ROUTES = new Set(['/work', '/news-events', '/about', '/contact'])
 
-export default function App() {
+export default function App({ initialSettings, initialPosts = [] }) {
   useDesktopScaleCompensation()
   const location = useLocation()
   const normalizedPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '')
@@ -53,7 +58,9 @@ export default function App() {
   }, [lenisRef, location.pathname])
 
   return (
-    <SiteSettingsProvider>
+    <SiteSettingsProvider initialSettings={initialSettings}>
+      <PostContext.Provider value={initialPosts}>
+      <Seo />
       <TrafficTracker />
       {showsPublicChrome && <LiquidGlassDefs />}
       {showsPublicChrome && <Header staticPosition={usesAnimationPage} />}
@@ -66,6 +73,8 @@ export default function App() {
             <Route path="/work/:projectSlug" element={<ProjectPage />} />
             <Route path="/news-events/:slug" element={<ArticlePage />} />
             <Route path="/news-events" element={<NewsEventsPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/services/:topicSlug" element={<TopicPage />} />
             <Route path="/services" element={<InformationPage page="services" />} />
             <Route path="/about" element={<AboutPage />} />
             {/* Director profiles live on the original director page. */}
@@ -78,13 +87,14 @@ export default function App() {
             <Route path="/terms" element={<InformationPage page="terms" />} />
             <Route path="/director/:directorname" element={<DirectorPage />} />
             <Route path="/spade" element={<SpadeClonePage />} />
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
 
       {showsPublicChrome && <Footer />}
       {showsPublicChrome && !isDirector && <SummitBanner />}
+      </PostContext.Provider>
     </SiteSettingsProvider>
   )
 }

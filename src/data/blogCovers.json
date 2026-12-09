@@ -1,0 +1,98 @@
+{
+  "ai-faq-cost-control-rules-before-models": {
+    "image": "/images/blog-covers/ai-faq-cost-control-rules-before-models.webp",
+    "imageAlt": "Navy routing tracks connect frosted speech bubbles to a silver checkmark, with an optional blue compute core.",
+    "title": "AI, on a budget",
+    "topic": "AI workflow"
+  },
+  "ai-assistants-human-approval-and-untrusted-input": {
+    "image": "/images/blog-covers/ai-assistants-human-approval-and-untrusted-input.webp",
+    "imageAlt": "A frosted approval gate separates a small glass compute core from an outgoing navy action arrow.",
+    "title": "A human in the loop",
+    "topic": "AI safety"
+  },
+  "iot-dashboard-stale-data-sensor-health": {
+    "image": "/images/blog-covers/iot-dashboard-stale-data-sensor-health.webp",
+    "imageAlt": "A silver sensor and a glass clock sit beside crisp and fading blue signal pulses.",
+    "title": "Freshness matters",
+    "topic": "Connected systems"
+  },
+  "hr-software-leave-workflow-before-dashboard": {
+    "image": "/images/blog-covers/hr-software-leave-workflow-before-dashboard.webp",
+    "imageAlt": "Navy calendar tiles flow through a silver approval checkpoint into a clear final record.",
+    "title": "Leave, without loose ends",
+    "topic": "Business software"
+  },
+  "digital-identity-verified-actions-product-design": {
+    "image": "/images/blog-covers/digital-identity-verified-actions-product-design.webp",
+    "imageAlt": "A frosted profile medallion links to small action tokens and a separate silver verification seal.",
+    "title": "Trust needs evidence",
+    "topic": "Digital identity"
+  },
+  "service-website-contact-forms-reliable-mobile": {
+    "image": "/images/blog-covers/service-website-contact-forms-reliable-mobile.webp",
+    "imageAlt": "A white phone form connects to a silver inbox with one blue delivered-message tile.",
+    "title": "Make every enquiry count",
+    "topic": "Web experiences"
+  },
+  "3d-web-experiences-mobile-performance-budget": {
+    "image": "/images/blog-covers/3d-web-experiences-mobile-performance-budget.webp",
+    "imageAlt": "A silver smartphone and a simple glass 3D sphere balance on a restrained navy platform.",
+    "title": "Make room for performance",
+    "topic": "Web performance"
+  },
+  "futuretech-portfolio-software-physical-products": {
+    "image": "/images/blog-covers/futuretech-portfolio-software-physical-products.webp",
+    "imageAlt": "Three small physical and digital prototypes sit on connected white studio plinths.",
+    "title": "Prototype the right question",
+    "topic": "Product thinking"
+  },
+  "prevent-lost-edits-business-software": {
+    "image": "/images/blog-covers/prevent-lost-edits-business-software.webp",
+    "imageAlt": "Two navy and glass record tiles meet at a silver version-check gate without overwriting one another.",
+    "title": "Keep both sides of the story",
+    "topic": "Business software"
+  },
+  "offline-product-design-data-freshness": {
+    "image": "/images/blog-covers/offline-product-design-data-freshness.webp",
+    "imageAlt": "A silver device and frosted cloud are separated by a gap, with a local navy saved-record tile.",
+    "title": "Offline, honestly",
+    "topic": "Connected experiences"
+  },
+  "dashboard-reflow-small-screens": {
+    "image": "/images/blog-covers/dashboard-reflow-small-screens.webp",
+    "imageAlt": "Navy information blocks rearrange gracefully between wide and narrow white screens.",
+    "title": "Let the layout breathe",
+    "topic": "Accessible design"
+  },
+  "trace-slow-requests-without-logging-everything": {
+    "image": "/images/blog-covers/trace-slow-requests-without-logging-everything.webp",
+    "imageAlt": "One luminous blue path threads through three frosted service blocks above a navy rail.",
+    "title": "Follow the request",
+    "topic": "Observability"
+  },
+  "ai-evaluation-set-before-launch": {
+    "image": "/images/blog-covers/ai-evaluation-set-before-launch.webp",
+    "imageAlt": "A glass compute core faces an orderly set of navy test tiles with varied simple outcomes.",
+    "title": "Test beyond the demo",
+    "topic": "AI evaluation"
+  },
+  "retry-after-backoff-background-jobs": {
+    "image": "/images/blog-covers/retry-after-backoff-background-jobs.webp",
+    "imageAlt": "Blue signal beads move along a navy retry arc with progressively wider gaps.",
+    "title": "Give recovery some space",
+    "topic": "Reliable systems"
+  },
+  "product-mockup-alternative-text": {
+    "image": "/images/blog-covers/product-mockup-alternative-text.webp",
+    "imageAlt": "A silver product frame and tactile navy audio waveform share one frosted caption tile.",
+    "title": "More than what meets the eye",
+    "topic": "Accessible content"
+  },
+  "business-data-export-handover-checklist": {
+    "image": "/images/blog-covers/business-data-export-handover-checklist.webp",
+    "imageAlt": "Orderly navy records move from a frosted database cylinder to a silver handover tray.",
+    "title": "Data that travels well",
+    "topic": "Data portability"
+  }
+}

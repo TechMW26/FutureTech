@@ -354,6 +354,7 @@ function ProceduralEnv() {
  */
 export default function HeroScene({
   title,
+  titleTag: TitleTag = 'h1',
   tagline,
   eyebrow,
   modelUrl: modelUrlProp,
@@ -389,7 +390,7 @@ export default function HeroScene({
 }) {
   const localIntroStartRef = useRef(null)
   const introStartRef = externalIntroStartRef ?? (playIntro ? localIntroStartRef : null)
-  const enableIntro = (playIntro || externalIntroStartRef != null) && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const enableIntro = (playIntro || externalIntroStartRef != null) && typeof window !== 'undefined' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   // If the cached blob URL is already resolved (true on every navigation
   // after the homepage), seed state synchronously so the Canvas mounts on
   // the very first render with a valid URL — no microtask round-trip,
@@ -743,7 +744,7 @@ export default function HeroScene({
 
       <div className="hero-overlay">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        <TitleTag>{title}</TitleTag>
         {tagline && <p className="tagline">{tagline}</p>}
       </div>
 

@@ -8,6 +8,7 @@ import './AboutTeam.css'
 const AUTO_ADVANCE_MS = 4200
 
 function getVisibleCount() {
+  if (typeof window === 'undefined') return 5
   if (window.innerWidth >= 1200) return 5
   if (window.innerWidth >= 761) return 3
   if (window.innerWidth >= 580) return 2

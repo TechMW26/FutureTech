@@ -1,7 +1,6 @@
 import { useSiteSettings } from '../lib/siteApi.js'
 import { ArrowUpRight } from 'lucide-react'
 import { GROUP_URL } from '../data/siteSettings.js'
-import { DIRECTOR_PROFILES } from '../data/directors.js'
 import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import './About.css'
@@ -155,16 +154,16 @@ export default function About() {
         )
       ) : (
         <div className="about-continuous">
-          <section className="about-opening-track">
-            <div className="about-shared-backdrop" aria-hidden="true">
-              <div className="about-orbit-scene">
-                <div className="about-orbit"><i /><i /><i /></div>
-                <MetalRibbon />
-                <div className="about-orbit-hairline" />
-                <div className="about-silk about-silk--one" />
-                <div className="about-silk about-silk--two" />
-              </div>
+          <div className="about-shared-backdrop" aria-hidden="true">
+            <div className="about-orbit-scene">
+              <div className="about-orbit"><i /><i /><i /></div>
+              <MetalRibbon />
+              <div className="about-orbit-hairline" />
+              <div className="about-silk about-silk--one" />
+              <div className="about-silk about-silk--two" />
             </div>
+          </div>
+          <section className="about-opening-track">
             <div className="about-opening" aria-labelledby="about-title">
               <div className="about-opening-copy">
                 <p className="about-kicker">MW FUTURETECH / WHO WE ARE</p>
@@ -178,22 +177,14 @@ export default function About() {
 
           <section className="about-directors" id="directors" aria-label="Our directors">
             <div className="about-director-cards">
-              {Object.values(DIRECTOR_PROFILES).map(director => (
-                <Link key={director.slug} to={`/director/${director.slug}`} data-about-reveal>
-                  <div className="director-card-art">
-                    <img
-                      src={photos[director.name] || director.heroImage || director.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <span className="director-card-caption">
-                    <strong>{director.name}</strong>
-                    <span>View profile <ArrowUpRight size={12} aria-hidden="true" /></span>
-                  </span>
-                </Link>
-              ))}
+              <Link to="/director/aviraj-sharma" data-about-reveal aria-label="Visit Aviraj Sharma’s director profile">
+                <img src={photos['Aviraj Sharma'] || '/images/about/aviraj-card.webp'} alt="Aviraj Sharma — Director. People, ideas, technology, impact. Visit page." width="884" height="1316" loading="lazy" />
+                <span className="director-card-caption">Aviraj Sharma <span>View profile <ArrowUpRight size={12} aria-hidden="true" /></span></span>
+              </Link>
+              <div data-nosnippet="" style={{ display: 'contents' }}><Link to="/director/shakeel-jamadar" data-about-reveal aria-label="Visit Shakeel Jamadar’s director profile">
+                <img src={photos['Shakeel Jamadar'] || '/images/about/shakeel-card.webp'} alt="Shakeel Jamadar — Director. People, ideas, technology, impact. Visit page." width="884" height="1316" loading="lazy" />
+                <span className="director-card-caption">Shakeel Jamadar <span>View profile <ArrowUpRight size={12} aria-hidden="true" /></span></span>
+              </Link></div>
             </div>
           </section>
           <AboutTeam />

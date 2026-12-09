@@ -1,8 +1,10 @@
 import process from 'node:process'
 import { createClient } from '@libsql/client'
+import { seedEditorial } from './seed-editorial.js'
 
 let database
 let setup
+let editorialSetup
 
 export function siteDbConfigured() {
   const url = process.env.TURSO_DATABASE_URL
@@ -33,6 +35,7 @@ export async function siteDb() {
       status TEXT NOT NULL DEFAULT 'draft', published_at TEXT,
       created_at TEXT NOT NULL, updated_at TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1
     )`,
+    'CREATE TABLE IF NOT EXISTS content_releases (id TEXT PRIMARY KEY, applied_at TEXT NOT NULL)',
     'CREATE INDEX IF NOT EXISTS posts_published ON posts(status, published_at DESC)',
     'CREATE TABLE IF NOT EXISTS faq_cache (id TEXT PRIMARY KEY, answer TEXT NOT NULL, expires INTEGER NOT NULL)',
     `CREATE TABLE IF NOT EXISTS traffic_events (
@@ -46,6 +49,10 @@ export async function siteDb() {
     throw error
   })
   await setup
+  if (process.env.VERCEL) {
+    editorialSetup ??= seedEditorial(database).catch(error => { editorialSetup = undefined; throw error })
+    await editorialSetup
+  }
   return database
 }
 

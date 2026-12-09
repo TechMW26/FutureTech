@@ -2,31 +2,19 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { siteRequest } from '../lib/siteApi.js'
 import './NewsJournal.css'
+import BlogCover from '../components/BlogCover.jsx'
+import { articleMarkup } from '../seo/articleMarkup.js'
+import { useInitialPosts } from '../seo/PostContext.js'
+import { Link } from 'react-router-dom'
 import useNewsDeck from './useNewsDeck'
 import { groupNews } from './NewsDeckMotion'
 
 const FILTERS = ['All', 'News', 'Events']
 
-function StoryCover({ story }) {
-  return story.image
-    ? <img className="organisation-cover-image" src={story.image} alt={story.imageAlt} loading="lazy" />
-    : (
-      <div className="organisation-event-cover" role="img" aria-label={story.imageAlt}>
-        <div className="organisation-event-brand"><img src="/futuretech-logo.svg" alt="" /><span>MW FUTURETECH</span></div>
-        <span className="organisation-event-word">
-          {(story.coverTitle || 'OPEN\nHOUSE.').split('\n').map(line => <span key={line}>{line}</span>)}
-        </span>
-        <div className="organisation-event-bottom">
-          <span>DESIGN + TECHNOLOGY</span>
-          <span>{story.dateLabel.toUpperCase()}</span>
-        </div>
-      </div>
-    )
-}
-
 export default function NewsJournal() {
-  const [journalStories, setStories] = useState([])
-  const [loadState, setLoadState] = useState('loading')
+  const initial = useInitialPosts()
+  const [journalStories, setStories] = useState(initial)
+  const [loadState, setLoadState] = useState(initial.length ? 'ready' : 'loading')
   useEffect(() => {
     const controller = new AbortController()
     siteRequest('/api/posts', undefined, { signal: controller.signal }).then(data => { setStories(data.posts); setLoadState('ready') }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
@@ -91,6 +79,7 @@ export default function NewsJournal() {
     <section ref={root} className="organisation-news" id="news-journal" aria-labelledby="organisation-news-title">
       <div className="organisation-news-inner">
         <header className="organisation-news-heading" data-news-reveal>
+          <Link className="organisation-journal-link" to="/insights">Browse all technology articles</Link>
           <p className="organisation-eyebrow">MW FUTURETECH</p>
           <h2 id="organisation-news-title">
             <span className="organisation-heading-word"><span>News</span></span>{' '}
@@ -129,7 +118,7 @@ export default function NewsJournal() {
                   >
                     <div className="organisation-card-surface">
                       <div className="organisation-news-cover">
-                        <StoryCover story={story} />
+                        <BlogCover post={story} className="organisation-cover-image" />
                         <span className={`organisation-news-badge${story.category === 'Events' ? ' is-event' : ''}`}>{story.label}</span>
                       </div>
                       <div className="organisation-news-copy">
@@ -164,11 +153,11 @@ export default function NewsJournal() {
         <button className="organisation-dialog-close" onClick={close} aria-label="Close article">×</button>
         {selected && (
           <>
-            <div className="organisation-dialog-cover"><StoryCover story={selected} /></div>
+            <div className="organisation-dialog-cover"><BlogCover post={selected} className="organisation-cover-image" loading="eager" /></div>
             <div className="organisation-dialog-copy">
               <p className="organisation-dialog-category">{selected.label} · <time dateTime={selected.date}>{selected.dateLabel}</time></p>
               <h2 id="organisation-story-title">{selected.title}</h2>
-              {selected.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              <div dangerouslySetInnerHTML={{ __html: articleMarkup(selected.body) }} />
               <a href={selected.link}>{selected.action}<ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
           </>
