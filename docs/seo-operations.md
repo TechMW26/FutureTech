@@ -35,4 +35,8 @@ Use descriptive links on relevant, authorized company-owned properties. The comp
 - Check `/robots.txt`, `/sitemap.xml`, `/sitemap-pages.xml`, `/sitemap-posts.xml`, `/feed.xml`, `/llms.txt`, one unknown URL and the public API.
 - Check Chrome at mobile and desktop sizes when browser control is available. Never claim browser validation from a build alone.
 
-Search Console setup requires the correct Google account and property ownership verification. The user confirmed `aviraj.sharma@mushroomworldgroup.com`. A URL-prefix property for https://www.mwfuturetech.com/ is being verified with `public/google952358ad0a5c6346.html`; retain the verification file. URL-prefix verification can use a public meta tag without changing DNS. Do not overwrite an existing verification record.
+Search Console setup requires the correct Google account and property ownership verification. The user confirmed `aviraj.sharma@mushroomworldgroup.com`. The URL-prefix property https://www.mwfuturetech.com/ was confirmed verified on 8 December 2026 using `public/google952358ad0a5c6346.html`; retain the verification file. All three submitted sitemaps showed Success on that date. Reuse the existing property rather than adding a duplicate. Refresh search observations before reporting new counts or rankings. URL-prefix verification can use a public meta tag without changing DNS. Do not overwrite an existing verification record.
+
+## Daily publication records
+
+Reviewed batches and dated run reports live in `content/editorial/`. When using release migrations, the first build may capture the previous public feed. After the database-backed articles are verified, refresh the deployment snapshot and check the raw `/insights` HTML for the new article links. A working client-side fetch alone does not establish that the prerendered journal is current.
