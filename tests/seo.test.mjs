@@ -58,11 +58,27 @@ test('release seed is idempotent and never replaces an edited or archived articl
     await db.execute('CREATE TABLE posts(id TEXT PRIMARY KEY,slug TEXT UNIQUE,title TEXT,summary TEXT,body TEXT,category TEXT,image TEXT,image_alt TEXT,status TEXT,published_at TEXT,created_at TEXT,updated_at TEXT)')
     await db.execute('CREATE TABLE content_releases(id TEXT PRIMARY KEY,applied_at TEXT)')
     await seedEditorial(db)
-    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM posts')).rows[0].count), 8)
+    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM posts')).rows[0].count), 16)
     await db.execute("UPDATE posts SET status='archived',title='Edited by staff' WHERE slug='ai-faq-cost-control-rules-before-models'")
     await seedEditorial(db)
     const row = (await db.execute("SELECT status,title FROM posts WHERE slug='ai-faq-cost-control-rules-before-models'")).rows[0]
     assert.equal(row.status, 'archived'); assert.equal(row.title, 'Edited by staff')
-    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM content_releases')).rows[0].count), 1)
+    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM content_releases')).rows[0].count), 2)
   } finally { db.close() }
+})
+
+
+test('daily editorial releases have unique slugs, useful length and working internal targets', async () => {
+  const first = JSON.parse(await readFile('content/editorial/2026-12-08.json', 'utf8'))
+  const today = JSON.parse(await readFile('content/editorial/2026-12-09.json', 'utf8'))
+  assert.equal(today.length, 8)
+  const all = [...first, ...today]
+  assert.equal(new Set(all.map(post => post.slug)).size, all.length)
+  for (const post of today) {
+    assert.ok(post.body.split(/\s+/).length >= 400)
+    assert.ok(post.body.length <= 12000)
+    assert.match(post.body, /\]\(https:\/\//)
+    for (const link of post.body.matchAll(/\]\((\/[^)]+)\)/g)) assert.ok(staticPaths.includes(link[1]), `Missing internal target: ${link[1]}`)
+    assert.ok(articleMarkup(post.body).includes('<h2>'))
+  }
 })
