@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { publishedPosts } from '../server/public-posts.js'
 import { SITE_URL, metadata, withPage } from '../src/seo/metadata.js'
+import { blogCover } from '../src/lib/blogCover.js'
 import { articleMarkup, escapeHtml } from '../src/seo/articleMarkup.js'
 
 const xml = escapeHtml
@@ -32,9 +33,10 @@ export default async function handler(req, res) {
       return res.end(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${SITE_URL}/sitemap-pages.xml</loc></sitemap>${pages.map(offset => `<sitemap><loc>${SITE_URL}/sitemap-posts.xml${offset ? `?offset=${offset}` : ''}</loc></sitemap>`).join('')}</sitemapindex>`)
     }
     const post = posts.find(p => p.slug === slug)
+    const cover = blogCover(post)
     const path = `/news-events/${slug || 'not-found'}`
     const template = await readFile(new URL('../dist/seo-shell.html', import.meta.url), 'utf8')
-    const html = post ? `<article class="site-page"><a href="/insights">Back to the journal</a><p class="site-page__eyebrow">${xml(post.category)} · ${xml(post.dateLabel)}</p><h1>${xml(post.title)}</h1><p>${xml(post.summary)}</p><p class="site-page__eyebrow">By MW Futuretech Editorial</p>${post.image ? `<img class="article-cover" src="${xml(post.image)}" alt="${xml(post.imageAlt)}" width="1200" height="675" />` : ''}<div class="site-page__prose">${articleMarkup(post.body)}</div><a href="/contact">Discuss your next project</a></article>` : '<section class="site-page"><h1>Story not found</h1><p>This story may have moved or is no longer published.</p><a href="/insights">Explore the journal</a></section>'
+    const html = post ? `<article class="site-page"><a href="/insights">Back to the journal</a><p class="site-page__eyebrow">${xml(post.category)} · ${xml(post.dateLabel)}</p><h1>${xml(post.title)}</h1><p>${xml(post.summary)}</p><p class="site-page__eyebrow">By MW Futuretech Editorial</p>${cover ? `<img class="article-cover" src="${xml(cover.image)}" alt="${xml(cover.imageAlt)}" width="1200" height="675" />` : ''}<div class="site-page__prose">${articleMarkup(post.body)}</div><a href="/contact">Discuss your next project</a></article>` : '<section class="site-page"><h1>Story not found</h1><p>This story may have moved or is no longer published.</p><a href="/insights">Explore the journal</a></section>'
     res.statusCode = post ? 200 : 404
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.end(withPage(template, metadata(path, posts), html, { posts: post ? [post] : [] }))

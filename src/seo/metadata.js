@@ -1,6 +1,7 @@
 import { projects } from '../data/workProjects.js'
 import { DIRECTOR_PROFILES } from '../data/directors.js'
 import { searchTopics } from '../data/searchTopics.js'
+import { blogCover } from '../lib/blogCover.js'
 import { escapeHtml } from './articleMarkup.js'
 
 export const SITE_URL = 'https://www.mwfuturetech.com'
@@ -25,6 +26,7 @@ export function metadata(pathname, posts = []) {
   const product = projects.find(item => item.path === path)
   const topic = searchTopics.find(item => `/services/${item.slug}` === path)
   const post = posts.find(item => `/news-events/${item.slug}` === path)
+  const cover = blogCover(post)
   const known = Boolean(pageInfo[path] || director || product || topic || post)
   const [title, description] = director
     ? [`${director.name}, Director at MW Futuretech`, `${director.statementBody} Explore ${director.name}’s profile and role as Director at MW Futuretech, a Mushroom World Group company.`]
@@ -47,8 +49,8 @@ export function metadata(pathname, posts = []) {
   const graph = [organization, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'MW Futuretech', publisher: { '@id': ORGANIZATION_ID } }, ...people, webpage]
   if (path !== '/' && known) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MW Futuretech', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: director?.name ?? product?.title ?? topic?.title ?? post?.title ?? title.split(' | ')[0], item: canonical }] })
   if (topic) graph.push({ '@type': 'Service', name: topic.title, description: topic.description, url: canonical, provider: { '@id': ORGANIZATION_ID } })
-  if (post) graph.push({ '@type': 'BlogPosting', '@id': `${canonical}#article`, headline: post.title, description: post.summary, datePublished: post.date, dateModified: post.updatedAt, author: { '@type': 'Organization', name: 'MW Futuretech Editorial', url: `${SITE_URL}/insights` }, publisher: { '@id': ORGANIZATION_ID }, mainEntityOfPage: { '@id': webpage['@id'] }, ...(post.image ? { image: new URL(post.image, SITE_URL).href } : {}) })
-  return { title, description, canonical, robots: known ? 'index,follow,max-image-preview:large' : 'noindex,follow', type: post ? 'article' : 'website', image: SITE_URL + '/seo/mira.webp', schema: { '@context': 'https://schema.org', '@graph': graph }, known }
+  if (post) graph.push({ '@type': 'BlogPosting', '@id': `${canonical}#article`, headline: post.title, description: post.summary, datePublished: post.date, dateModified: post.updatedAt, author: { '@type': 'Organization', name: 'MW Futuretech Editorial', url: `${SITE_URL}/insights` }, publisher: { '@id': ORGANIZATION_ID }, mainEntityOfPage: { '@id': webpage['@id'] }, ...(cover ? { image: new URL(cover.image, SITE_URL).href } : {}) })
+  return { title, description, canonical, robots: known ? 'index,follow,max-image-preview:large' : 'noindex,follow', type: post ? 'article' : 'website', image: cover ? new URL(cover.image, SITE_URL).href : SITE_URL + '/seo/mira.webp', schema: { '@context': 'https://schema.org', '@graph': graph }, known }
 }
 export const jsonForHtml = data => JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 export function headMarkup(meta) {

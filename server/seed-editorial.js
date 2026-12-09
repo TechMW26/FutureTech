@@ -1,3 +1,4 @@
+import { seedBlogCovers } from './seed-blog-covers.js'
 import firstBatch from '../content/editorial/2026-12-08.json' with { type: 'json' }
 import decemberNine from '../content/editorial/2026-12-09.json' with { type: 'json' }
 
@@ -18,4 +19,5 @@ export async function seedEditorial(db) {
       args: [`editorial:${post.slug}`, post.slug, post.title, post.summary, post.body, post.category, post.image, post.imageAlt, 'published', now, now, now],
     })), { sql: 'INSERT OR IGNORE INTO content_releases(id,applied_at) VALUES (?,?)', args: [release, now] }], 'write')
   }
+  await seedBlogCovers(db)
 }

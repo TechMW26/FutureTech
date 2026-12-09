@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { siteRequest } from '../lib/siteApi.js'
 import { FormSkeleton } from '../components/RouteSkeleton'
 import './SitePages.css'
+import BlogCover from '../components/BlogCover.jsx'
 import { useInitialPosts } from '../seo/PostContext.js'
 import { articleMarkup } from '../seo/articleMarkup.js'
 
@@ -24,7 +25,7 @@ export default function ArticlePage() {
     {data.slug !== slug ? <FormSkeleton label="Loading story…" /> : post ? <>
       <p className="site-page__eyebrow">{post.category} · {post.dateLabel}</p>
       <h1>{post.title}</h1><p>{post.summary}</p><p className="site-page__eyebrow">By MW Futuretech Editorial</p>
-      {post.image && <img className="article-cover" src={post.image} alt={post.imageAlt} />}
+      <BlogCover post={post} className="article-cover" loading="eager" />
       <div className="site-page__prose" dangerouslySetInnerHTML={{ __html: articleMarkup(post.body) }} />
     </> : <><h1>{data.error ? 'Story unavailable' : 'Story not found'}</h1><p>{data.error ? 'Please try again shortly.' : 'This story may have moved or is no longer published.'}</p></>}
   </article>

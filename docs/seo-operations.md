@@ -40,3 +40,11 @@ Search Console setup requires the correct Google account and property ownership 
 ## Daily publication records
 
 Reviewed batches and dated run reports live in `content/editorial/`. When using release migrations, the first build may capture the previous public feed. After the database-backed articles are verified, refresh the deployment snapshot and check the raw `/insights` HTML for the new article links. A working client-side fetch alone does not establish that the prerendered journal is current.
+
+## Editorial cover images
+
+The 16 articles published on 8–9 December have individual generated editorial illustrations in `public/images/blog-covers/`, using the pale blue, navy, glass and silver visual theme. Their source prompt set is `content/blog-cover-prompts.json`; the first item uses its explicit prompt override, and other items use `commonPrompt + "Subject: " + subject`. Built-in image_gen was used; no provider API key is needed. These are conceptual editorial illustrations, not photographs of deployed products.
+
+Image metadata is kept in `src/data/blogCovers.json`, generated with `node scripts/prepare-blog-cover-data.mjs`. It supplies a themed default during prerendering and for empty fields; staff-selected CMS image URLs take priority. The one-time artwork migration fills only empty published covers, updates their edit versions, and leaves custom covers, drafts, archives, publication dates and article text intact. Blog cards, article pages and Open Graph/BlogPosting metadata share the cover selection. Unknown future posts fall back to their own title instead of an unrelated event poster.
+
+For new articles, provide a relevant featured image in this style and descriptive alternative text. Use the built-in image tool when generation is appropriate. Do not reuse the Open House artwork as a generic blog cover. Keep raster assets at 1200 × 675 WebP and retain readable crops on mobile.

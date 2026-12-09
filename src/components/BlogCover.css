@@ -1,0 +1,5 @@
+.blog-cover-fallback { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; width: 100%; height: 100%; min-height: 180px; padding: clamp(18px, 3vw, 32px); background: #edf4f8; color: #17476d; }
+.blog-cover-fallback__brand { display: flex; align-items: center; gap: 8px; font: 600 9px/1.4 system-ui, sans-serif; letter-spacing: .1em; }
+.blog-cover-fallback__brand img { width: 22px; height: 22px; }
+.blog-cover-fallback__title { max-width: 22ch; font: 650 clamp(20px, 2.4vw, 34px)/1.12 system-ui, sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.blog-cover-fallback__topic { font: 600 10px/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }

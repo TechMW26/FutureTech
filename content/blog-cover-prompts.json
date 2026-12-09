@@ -1,0 +1,135 @@
+{
+  "generator": "Built-in image_gen",
+  "commonPrompt": "Use case: stylized-concept. Asset type: premium editorial featured image for the MW Futuretech technology journal. Create ONE cohesive sculptural 3D still life, refined industrial product rendering. Palette strictly pale powder-blue seamless studio background (#edf4f8), deep ink navy (#124c72), frosted translucent glass, matte white ceramic, brushed silver and tiny electric-blue highlights. Soft daylight, delicate ambient shadows, generous breathing room, realistic materials, calm sophisticated aesthetic. Wide landscape 16:9 composition; main objects centrally balanced within 12% safe margins for responsive crops. No text, letters, words, numerals, logos, watermark or OPEN HOUSE. No purple, green, neon rainbow, people or clutter. No dark full-bleed background. Coherent editorial symbolism, not a UI screenshot, labeled diagram or generic icon sheet. ",
+  "images": [
+    {
+      "slug": "ai-faq-cost-control-rules-before-models",
+      "title": "AI, on a budget",
+      "topic": "AI workflow",
+      "image": "/images/blog-covers/ai-faq-cost-control-rules-before-models.webp",
+      "imageAlt": "Navy routing tracks connect frosted speech bubbles to a silver checkmark, with an optional blue compute core.",
+      "subject": "A branching question-routing track with a direct short path to a checkmark and an optional longer path through a glowing blue compute core.",
+      "promptOverride": "Use case: stylized-concept. Create one premium editorial featured image for MW Futuretech's article about controlling AI FAQ costs: a sculptural navy-blue branching question-routing track with three clean lanes, a small frosted-glass speech bubble taking a short direct path to a checkmark, and one restrained glowing blue compute core on a longer optional path. Restrained minimal 3D still life, refined industrial product rendering, pale powder-blue seamless studio background (#edf4f8), deep ink navy (#124c72), frosted translucent glass, matte white ceramic, brushed silver and tiny electric-blue highlights. Soft daylight, delicate ambient shadows, generous breathing room, realistic materials, calm sophisticated technology journal aesthetic. Wide landscape composition approximately 16:9, main objects centrally balanced within generous 12% safe margins so crops remain meaningful. Not a UI screenshot or diagram with labels: use coherent symbolic sculptural objects. Absolutely no text, letters, words, numerals, logos, watermarks or OPEN HOUSE. No purple, green, neon rainbow, people, clutter or dark full-bleed background."
+    },
+    {
+      "slug": "ai-assistants-human-approval-and-untrusted-input",
+      "title": "A human in the loop",
+      "topic": "AI safety",
+      "image": "/images/blog-covers/ai-assistants-human-approval-and-untrusted-input.webp",
+      "imageAlt": "A frosted approval gate separates a small glass compute core from an outgoing navy action arrow.",
+      "subject": "A single prominent brushed-silver approval gate with a navy checkmark standing between a small frosted-glass compute cube and a short outgoing action track. The gate is clearly closed until approval. Three restrained connected sculptural objects, not a diagram."
+    },
+    {
+      "slug": "iot-dashboard-stale-data-sensor-health",
+      "title": "Freshness matters",
+      "topic": "Connected systems",
+      "image": "/images/blog-covers/iot-dashboard-stale-data-sensor-health.webp",
+      "imageAlt": "A silver sensor and a glass clock sit beside crisp and fading blue signal pulses.",
+      "subject": "A compact brushed-silver environmental sensor paired with a beautiful frosted-glass analog clock face with hands but absolutely no numbers or markings. A low navy signal track has one sharp luminous blue pulse and one softened fading pulse. Convey fresh readings versus stale data."
+    },
+    {
+      "slug": "hr-software-leave-workflow-before-dashboard",
+      "title": "Leave, without loose ends",
+      "topic": "Business software",
+      "image": "/images/blog-covers/hr-software-leave-workflow-before-dashboard.webp",
+      "imageAlt": "Navy calendar tiles flow through a silver approval checkpoint into a clear final record.",
+      "subject": "A tactile matte-white calendar tile with a simple navy grid, no text or numbers, connected by a gently curved navy rail through a silver approval checkmark to a frosted completed-record tile. Calm orderly workflow, no crowded dashboards."
+    },
+    {
+      "slug": "digital-identity-verified-actions-product-design",
+      "title": "Trust needs evidence",
+      "topic": "Digital identity",
+      "image": "/images/blog-covers/digital-identity-verified-actions-product-design.webp",
+      "imageAlt": "A frosted profile medallion links to small action tokens and a separate silver verification seal.",
+      "subject": "A frosted-glass profile medallion with an abstract anonymous silhouette, connected to three small navy action tokens, with one separate brushed-silver verification seal and a restrained blue checkmark. Trust is supported by evidence, not a giant generic shield."
+    },
+    {
+      "slug": "service-website-contact-forms-reliable-mobile",
+      "title": "Make every enquiry count",
+      "topic": "Web experiences",
+      "image": "/images/blog-covers/service-website-contact-forms-reliable-mobile.webp",
+      "imageAlt": "A white phone form connects to a silver inbox with one blue delivered-message tile.",
+      "subject": "An elegant matte-white upright smartphone with a few navy abstract form lines and one small round send control, no lettering. A single frosted envelope tile travels on a short navy path into a brushed-silver inbox with a blue checkmark. Emphasize confirmed delivery."
+    },
+    {
+      "slug": "3d-web-experiences-mobile-performance-budget",
+      "title": "Make room for performance",
+      "topic": "Web performance",
+      "image": "/images/blog-covers/3d-web-experiences-mobile-performance-budget.webp",
+      "imageAlt": "A silver smartphone and a simple glass 3D sphere balance on a restrained navy platform.",
+      "subject": "A sculptural brushed-silver smartphone showing a single frosted-glass blue sphere, beside a light navy arched speed gauge with no markings or numbers. One balanced platform and restrained geometry suggest a beautiful 3D experience inside a performance budget, without gaming or neon aesthetics."
+    },
+    {
+      "slug": "futuretech-portfolio-software-physical-products",
+      "title": "Prototype the right question",
+      "topic": "Product thinking",
+      "image": "/images/blog-covers/futuretech-portfolio-software-physical-products.webp",
+      "imageAlt": "Three small physical and digital prototypes sit on connected white studio plinths.",
+      "subject": "Three carefully composed prototype objects on low white ceramic plinths: a small navy conversational compute cube, a tiny frosted cylindrical sensor vessel with neutral blue liquid, and a silver interface panel with abstract blocks. A single subtle curved navy line connects them. No green plants or claims of environmental performance."
+    },
+    {
+      "slug": "prevent-lost-edits-business-software",
+      "title": "Keep both sides of the story",
+      "topic": "Business software",
+      "image": "/images/blog-covers/prevent-lost-edits-business-software.webp",
+      "imageAlt": "Two navy and glass record tiles meet at a silver version-check gate without overwriting one another.",
+      "subject": "Two distinct translucent document tiles approach a central brushed-silver comparison gate from opposite sides. Each tile has a different arrangement of navy abstract lines, no lettering. A luminous blue connection remains distinct on each side; one small checkmark suggests deliberate conflict review. No overlapping sheets hiding each other."
+    },
+    {
+      "slug": "offline-product-design-data-freshness",
+      "title": "Offline, honestly",
+      "topic": "Connected experiences",
+      "image": "/images/blog-covers/offline-product-design-data-freshness.webp",
+      "imageAlt": "A silver device and frosted cloud are separated by a gap, with a local navy saved-record tile.",
+      "subject": "A matte-white tablet beside a frosted-glass cloud, connected by a navy rail that has one clear small break. A small solid navy saved-record cube sits safely next to the tablet, with a tiny unnumbered clock. Convey saved local information during a lost connection, no text or interface labels."
+    },
+    {
+      "slug": "dashboard-reflow-small-screens",
+      "title": "Let the layout breathe",
+      "topic": "Accessible design",
+      "image": "/images/blog-covers/dashboard-reflow-small-screens.webp",
+      "imageAlt": "Navy information blocks rearrange gracefully between wide and narrow white screens.",
+      "subject": "Two elegant ceramic display frames, one wide low desktop frame and one narrow upright phone frame, show the same family of navy rounded content tiles reflowed into a readable single column on the phone. A gentle glass ribbon connects the layouts. Do not use tiny text, detailed screenshots or literal letters."
+    },
+    {
+      "slug": "trace-slow-requests-without-logging-everything",
+      "title": "Follow the request",
+      "topic": "Observability",
+      "image": "/images/blog-covers/trace-slow-requests-without-logging-everything.webp",
+      "imageAlt": "One luminous blue path threads through three frosted service blocks above a navy rail.",
+      "subject": "A single continuous luminous blue filament travels through three separated frosted-glass architectural blocks on a low navy foundation. Each block has a brushed-silver edge; one block gently lengthens the path to suggest a delay. Beautiful restrained service-tracing metaphor, no charts with labels or screenshots."
+    },
+    {
+      "slug": "ai-evaluation-set-before-launch",
+      "title": "Test beyond the demo",
+      "topic": "AI evaluation",
+      "image": "/images/blog-covers/ai-evaluation-set-before-launch.webp",
+      "imageAlt": "A glass compute core faces an orderly set of navy test tiles with varied simple outcomes.",
+      "subject": "One frosted-glass blue compute cube on a brushed-silver base faces a small orderly fan of matte-white test tiles. A few tiles show simple navy geometric patterns and one understated blue checkmark; one tile has an unresolved hollow circle. Convey evaluating varied cases, not universal success. No written test scores, letters or numbers."
+    },
+    {
+      "slug": "retry-after-backoff-background-jobs",
+      "title": "Give recovery some space",
+      "topic": "Reliable systems",
+      "image": "/images/blog-covers/retry-after-backoff-background-jobs.webp",
+      "imageAlt": "Blue signal beads move along a navy retry arc with progressively wider gaps.",
+      "subject": "A graceful navy looping queue track rises gently above a white ceramic base. Four small frosted blue signal beads are spaced increasingly far apart along the curve, ending at a small brushed-silver open gate. A small unnumbered clock sits near the start. Convey paced bounded retries, quiet and precise, not a racing track."
+    },
+    {
+      "slug": "product-mockup-alternative-text",
+      "title": "More than what meets the eye",
+      "topic": "Accessible content",
+      "image": "/images/blog-covers/product-mockup-alternative-text.webp",
+      "imageAlt": "A silver product frame and tactile navy audio waveform share one frosted caption tile.",
+      "subject": "A brushed-silver landscape product-image frame holds one simple abstract glass sphere. Beside it, a short elegant navy audio waveform emerges from a frosted caption tile with a few abstract raised lines, no lettering. Convey an image communicated through meaningful alternative description, no eyes or human faces."
+    },
+    {
+      "slug": "business-data-export-handover-checklist",
+      "title": "Data that travels well",
+      "topic": "Data portability",
+      "image": "/images/blog-covers/business-data-export-handover-checklist.webp",
+      "imageAlt": "Orderly navy records move from a frosted database cylinder to a silver handover tray.",
+      "subject": "A compact frosted-glass database cylinder with neatly stacked navy record tiles, a short clear transfer bridge and a brushed-silver receiving tray containing a well-aligned white record sheet. One simple blue checkmark on the tray. Convey a documented, reliable data handover, not a download arrow alone."
+    }
+  ]
+}
