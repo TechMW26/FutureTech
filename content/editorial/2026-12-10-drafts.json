@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Conditional GET without confusing private and public caches",
+    "status": "draft",
+    "reviewNeeded": "Needs a distinct scenario beyond the existing lost-edit article."
+  },
+  {
+    "title": "Pause background dashboards when the tab is hidden",
+    "status": "draft",
+    "reviewNeeded": "Needs measured polling and resume acceptance examples."
+  },
+  {
+    "title": "Accessible form error summaries",
+    "status": "draft",
+    "reviewNeeded": "Needs keyboard and screen-reader review beyond the earlier contact-form article."
+  },
+  {
+    "title": "Serializing production deployment jobs",
+    "status": "draft",
+    "reviewNeeded": "Needs repository-specific deployment race verification."
+  },
+  {
+    "title": "Reduced motion as a complete reading mode",
+    "status": "draft",
+    "reviewNeeded": "Needs rendered checks against the current director animation."
+  },
+  {
+    "title": "A practical leadership and product brief",
+    "status": "draft",
+    "reviewNeeded": "Needs additional verified company evidence before expanding Aviraj-related content."
+  }
+]

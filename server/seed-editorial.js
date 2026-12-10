@@ -2,9 +2,12 @@ import { seedBlogCovers } from './seed-blog-covers.js'
 import firstBatch from '../content/editorial/2026-12-08.json' with { type: 'json' }
 import decemberNine from '../content/editorial/2026-12-09.json' with { type: 'json' }
 
+import decemberTen from '../content/editorial/2026-12-10.json' with { type: 'json' }
+
 const releases = [
   ['editorial-2026-12-08', firstBatch],
   ['editorial-2026-12-09', decemberNine],
+  ['editorial-2026-12-10', decemberTen],
 ]
 
 // Reviewed release content, inserted once. Never overwrite an editor's revision,
