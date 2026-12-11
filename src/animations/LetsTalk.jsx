@@ -1,136 +1,255 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+﻿import { useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { siteRequest, useSiteSettings } from '../lib/siteApi.js'
-import RouteSkeleton from '../components/RouteSkeleton'
+import ContactFluidBackground from './ContactFluidBackground.jsx'
 import './LetsTalk.css'
 
-const fields = [
-  { label: 'Your name', placeholder: 'Enter your name', type: 'text', autocomplete: 'name' },
-  { label: 'Your email', placeholder: 'Enter your email', type: 'email', autocomplete: 'email' },
-  { label: 'Your message', placeholder: 'Tell us what’s on your mind', type: 'text', autocomplete: 'off' },
+const groups = [
+  [
+    {
+      title: 'What should we call you?',
+      fields: [
+        { name: 'name', label: 'Name', autoComplete: 'name', maxLength: 120 },
+        { name: 'email', label: 'Email', autoComplete: 'email', type: 'email', maxLength: 254 },
+        { name: 'company', label: 'Company', autoComplete: 'organization', maxLength: 160 },
+        { name: 'role', label: 'Role', autoComplete: 'organization-title', maxLength: 120 },
+      ],
+    },
+    {
+      title: 'What does your business do and what industry is it in?',
+      fields: [{ name: 'business', label: 'Business and industry', placeholder: 'Tell us what your business does', multiline: true, maxLength: 800 }],
+    },
+    {
+      title: 'How big is your team?',
+      name: 'teamSize',
+      options: ['1–10', '11–50', '51–200', '201+'],
+    },
+  ],
+  [
+    {
+      title: 'Which of our products are you interested in?',
+      name: 'products',
+      options: ['Talio', 'MIRA AI', 'Mayalogy', 'Other'],
+      multiple: true,
+    },
+    {
+      title: 'Which tools or software do you currently use?',
+      fields: [{ name: 'tools', label: 'Current tools or software', placeholder: 'List your tools, or enter “None”', multiline: true, maxLength: 600 }],
+    },
+    {
+      title: 'How many people or locations will use it?',
+      fields: [{ name: 'rollout', label: 'Number of people or locations', placeholder: 'e.g. 50 people across 3 locations', maxLength: 200 }],
+    },
+  ],
+  [
+    {
+      title: 'When do you need it, and is there a reason for that date?',
+      fields: [{ name: 'timing', label: 'Target date and reason', placeholder: 'Share your target date and why, or enter “Flexible”', multiline: true, maxLength: 800 }],
+    },
+    {
+      title: 'What would you like to do next?',
+      name: 'nextAction',
+      options: ['Book a demo', 'Start a trial', 'Get pricing', 'Talk to our team'],
+    },
+  ],
 ]
 
-function ContactIcon({ kind }) {
+const questions = groups.flatMap((group, index) => group.map(question => ({ ...question, group: index + 1 })))
+
+function QuestionFields({ question, values, onChange }) {
+  if (question.fields) {
+    return (
+      <div className={question.fields.length > 1 ? 'contact-fields contact-fields--details' : 'contact-fields'}>
+        {question.fields.map(({ name, label, placeholder = label, multiline, ...attributes }) => {
+          const Field = multiline ? 'textarea' : 'input'
+          return (
+            <label key={name}>
+              <span className="contact-sr-only">{label}</span>
+              <Field
+                {...attributes}
+                name={name}
+                placeholder={placeholder}
+                value={values[name] ?? ''}
+                onChange={event => onChange(name, event.target.value)}
+                required
+                {...(multiline ? { rows: 3 } : {})}
+                pattern={attributes.type === 'email' ? /[^\s@]+@[^\s@]+\.[^\s@]+/.source : undefined}
+              />
+            </label>
+          )
+        })}
+      </div>
+    )
+  }
+
+  const { name, options, multiple } = question
+  const selected = multiple ? values[name] ?? [] : values[name]
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      {kind === 'pin'
-        ? <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2" /></>
-        : kind === 'phone'
-          ? <path d="m5 3 4 1 1 5-3 2a16 16 0 0 0 6 6l2-3 5 1 1 4c-1 5-9 1-13-3S0 4 5 3Z" />
-          : <><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 6 9 7 9-7" /></>}
-    </svg>
+    <div className="contact-choices">
+      {options.map(option => {
+        const checked = multiple ? selected.includes(option) : selected === option
+        return (
+          <label className="contact-choice" key={option}>
+            <input
+              type={multiple ? 'checkbox' : 'radio'}
+              name={name}
+              value={option}
+              checked={checked}
+              onChange={() => onChange(name, multiple
+                ? options.filter(item => item === option ? !checked : selected.includes(item))
+                : option)}
+            />
+            <span>{option}</span>
+          </label>
+        )
+      })}
+    </div>
   )
 }
 
 export default function LetsTalk() {
-  const [step, setStep] = useState(0)
-  const [values, setValues] = useState(['', '', ''])
-  const [submit, setSubmit] = useState({ pending: false, message: '', sent: false })
-  const [mapReady, setMapReady] = useState(false)
-  const input = useRef(null)
+  const [index, setIndex] = useState(0)
+  const [values, setValues] = useState({})
+  const [pending, setPending] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState(null)
+  const heading = useRef(null)
   const requestId = useRef(null)
   const sending = useRef(false)
-  const { phone, email, officeAddress, acceptingEnquiries, isSettingsLoading } = useSiteSettings()
+  const { phone, email, officeAddress } = useSiteSettings()
   const directions = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(officeAddress)
+  const question = questions[index]
+  const lastQuestion = index === questions.length - 1
 
-  useEffect(() => { document.title = 'Contacts — MW Futuretech' }, [])
+  function update(name, value) {
+    requestId.current = null
+    setError(null)
+    setValues(previous => ({ ...previous, [name]: value }))
+  }
+
+  function goTo(nextIndex) {
+    setError(null)
+    setIndex(nextIndex)
+    requestAnimationFrame(() => heading.current?.focus())
+  }
 
   async function next(event) {
     event.preventDefault()
-    if (sending.current || submit.sent) return
-    if (!values[step].trim()) {
-      setSubmit({ pending: false, sent: false, message: 'Please fill in this field.' })
+    if (sending.current || sent) return
+
+    const blankField = question.fields?.find(field => !values[field.name]?.trim())
+    if (blankField) {
+      setError({ message: `Please enter your ${blankField.label.toLowerCase()}.` })
+      event.currentTarget.elements.namedItem(blankField.name)?.focus()
       return
     }
-    if (step < 2) {
-      setStep(step + 1)
-      setSubmit({ pending: false, sent: false, message: '' })
-      requestAnimationFrame(() => input.current?.focus())
+    if (question.options && !values[question.name]?.length) {
+      setError({ message: question.multiple ? 'Select at least one product.' : 'Select an option to continue.' })
+      event.currentTarget.querySelector('input')?.focus()
       return
     }
+    if (!lastQuestion) {
+      goTo(index + 1)
+      return
+    }
+
     sending.current = true
-    setSubmit({ pending: true, sent: false, message: '' })
-    requestId.current ??= globalThis.crypto.randomUUID()
+    setPending(true)
+    setError(null)
     try {
+      requestId.current ??= globalThis.crypto.randomUUID()
+      const message = [
+        ['Role', values.role],
+        ['Business and industry', values.business],
+        ['Team size', values.teamSize],
+        ['Products of interest', values.products.join(', ')],
+        ['Current tools', values.tools],
+        ['People or locations', values.rollout],
+        ['Timing', values.timing],
+        ['Preferred next step', values.nextAction],
+      ].map(([label, answer]) => `${label}: ${answer.trim()}`).join('\n\n')
+
       await siteRequest('/api/enquiries', {
-        source: 'contact', name: values[0], email: values[1], message: values[2], requestId: requestId.current,
+        source: 'contact',
+        name: values.name.trim(),
+        email: values.email.trim(),
+        company: values.company.trim(),
+        message,
+        requestId: requestId.current,
       })
-      setSubmit({ pending: false, sent: true, message: 'Thank you. Your enquiry has been received.' })
+      setSent(true)
+      requestAnimationFrame(() => heading.current?.focus())
     } catch (error) {
-      setSubmit({ pending: false, sent: false, message: error.message })
+      const unavailable = !error.status || error.status >= 500
+      setError({
+        message: unavailable ? 'Your enquiry couldn’t be sent. Please try again.' : error.message,
+        offerEmail: unavailable,
+      })
     } finally {
       sending.current = false
+      setPending(false)
     }
   }
-
-  function update(value) {
-    requestId.current = null
-    setValues(previous => previous.map((item, index) => index === step ? value : item))
-  }
-
-  if (isSettingsLoading) return <RouteSkeleton pathname="/contact" />
 
   return (
     <div className="contact-page">
-      <div className="contact-map">
-        {!mapReady && <div className="skeleton-block contact-map__skeleton" aria-hidden="true" />}
-        <iframe title="Hustlehub Tech Park, Bengaluru" src="https://www.openstreetmap.org/export/embed.html?bbox=77.626%2C12.888%2C77.676%2C12.914&layer=mapnik&marker=12.901158%2C77.651153" loading="lazy" referrerPolicy="no-referrer" onLoad={() => setMapReady(true)} />
-      </div>
-      <section className="contact-content" aria-labelledby="contact-title">
-        <header className="contact-heading">
-          <p>Let’s talk</p>
-          <h1 id="contact-title">Contacts<span>.</span></h1>
-        </header>
-        <div className="contact-details">
-          <div><h2><ContactIcon kind="pin" />Address</h2><p><a href={directions} target="_blank" rel="noreferrer">{officeAddress}</a></p><p>Bhopal, Madhya Pradesh, India</p></div>
-          {phone && <div><h2><ContactIcon kind="phone" />Phone</h2><p><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></p></div>}
-          {email && <div><h2><ContactIcon kind="mail" />Email</h2><p><a href={`mailto:${email}`}>{email}</a></p></div>}
-        </div>
-        <section className="contact-form-area" aria-labelledby="contact-form-title">
-          <h2 id="contact-form-title">Get in touch</h2>
-          {acceptingEnquiries === false ? (
-            <p className="contact-feedback">{email
-              ? <>For enquiries, email <a href={`mailto:${email}`}>{email}</a>.</>
-              : 'The enquiry form is currently unavailable.'}</p>
-          ) : <form onSubmit={next}>
-            <fieldset disabled={submit.pending || submit.sent}>
-            <div className="contact-entry">
-              <label className="contact-input-label">
-                <span className="contact-sr-only">{fields[step].label}</span>
-                {step === 2
-                  ? <textarea ref={element => { input.current = element }} key="message" required rows={2} maxLength={4000} placeholder={fields[step].placeholder} value={values[step]} onChange={event => update(event.target.value)} />
-                  : <input ref={element => { input.current = element }} key={step} type={fields[step].type} autoComplete={fields[step].autocomplete} required maxLength={step === 0 ? 120 : 254} placeholder={fields[step].placeholder} value={values[step]} onChange={event => update(event.target.value)} />}
-              </label>
-              <button className="contact-next" type="submit">
-                <span>{step === 2 ? (submit.pending ? 'Sending…' : 'Send enquiry') : 'Next'}</span>
-                <span className="contact-next-icon" aria-hidden="true">→</span>
-              </button>
+      <section className="contact-stage" aria-labelledby="contact-title">
+        <ContactFluidBackground />
+        <div className="contact-frame">
+          <h1 id="contact-title" className="contact-sr-only">Let’s talk</h1>
+          <p className="contact-kicker">One question at a <strong>time</strong></p>
+
+          {sent ? (
+            <div className="contact-card contact-card--notice">
+              <span className="contact-success"><Check size={23} aria-hidden="true" /></span>
+              <h2 ref={heading} tabIndex={-1}>Thanks for reaching out.</h2>
+              <p>Your enquiry has been received.</p>
             </div>
-            <div className="contact-form-meta">
-              <div className="contact-steps" aria-label={`Step ${step + 1} of 3`}>
-                {fields.map((field, index) => (
-                  <button
-                    key={field.label}
-                    type="button"
-                    aria-label={`Step ${index + 1}: ${field.label}`}
-                    aria-current={step === index ? 'step' : undefined}
-                    disabled={index > step}
-                    onClick={() => { setStep(index); setSubmit({ pending: false, message: '', sent: false }) }}
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </button>
-                ))}
+          ) : (
+            <form className="contact-card" onSubmit={next}>
+              <div className="contact-progress">
+                <p>Step {question.group} of {groups.length}</p>
+                <progress className="contact-sr-only" value={index + 1} max={questions.length} aria-label={`Question ${index + 1} of ${questions.length}`} />
+                <div className="contact-progress__track" aria-hidden="true">
+                  <span style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+                </div>
               </div>
-            </div>
-            </fieldset>
-            <p className="contact-feedback" role="status">{submit.message}</p>
-            <p className="contact-privacy">We use your details to respond to your enquiry. <Link to="/privacy">Privacy policy</Link></p>
-          </form>}
-        </section>
+              <div className="contact-question" key={index}>
+                <h2 id="contact-question" ref={heading} tabIndex={-1}>{question.title}</h2>
+                <fieldset aria-labelledby="contact-question" disabled={pending}>
+                  {question.multiple && <p className="contact-hint">Select all that apply.</p>}
+                  <QuestionFields question={question} values={values} onChange={update} />
+                </fieldset>
+              </div>
+              <p className="contact-error" role="alert">
+                {error?.message}
+                {error?.offerEmail && email && <> You can also <a href={`mailto:${email}`}>email us</a>.</>}
+              </p>
+              <div className="contact-actions">
+                {index > 0 && (
+                  <button type="button" className="contact-back" onClick={() => goTo(index - 1)} disabled={pending}>
+                    <ArrowLeft size={16} aria-hidden="true" /> Back
+                  </button>
+                )}
+                <button type="submit" className="contact-next" disabled={pending}>
+                  {pending ? 'Sending…' : lastQuestion ? 'Send enquiry' : 'Next'} <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </form>
+          )}
+          {!sent && <p className="contact-privacy"><Link to="/privacy">Privacy policy</Link></p>}
+        </div>
       </section>
-      <a className="contact-map-link" href={directions} target="_blank" rel="noreferrer">Bengaluru directions <ArrowUpRight size={17} aria-hidden="true" /></a>
-      <a className="contact-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+      <section className="contact-details" aria-label="Contact details">
+        <div>
+          <h2>Visit</h2>
+          <p><a href={directions} target="_blank" rel="noreferrer">{officeAddress}</a></p>
+          <p>Bhopal, Madhya Pradesh, India</p>
+        </div>
+        {phone && <div><h2>Call</h2><p><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></p></div>}
+        {email && <div><h2>Email</h2><p><a href={`mailto:${email}`}>{email}</a></p></div>}
+      </section>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import directorTemplate from './directorpage.html?raw'
+import { mountFluidRipple } from '../animations/fluidRipple.js'
 import { DIRECTOR_PROFILES, getDirectorProfile } from '../data/directors'
 import { useSiteSettings } from '../lib/siteApi.js'
 
@@ -125,8 +126,10 @@ export default function DirectorPage() {
     document.title = `${profile.name} | ${profile.organization}`
     root.replaceChildren(styles, ...content.children)
     const unmountJourney = mountJourney(root)
+    const unmountRipples = Array.from(root.querySelectorAll('.director-ripple'), mountFluidRipple)
 
     return () => {
+      unmountRipples.forEach(unmount => unmount())
       unmountJourney()
       root.replaceChildren()
       document.title = previousTitle
