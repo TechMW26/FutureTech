@@ -100,17 +100,19 @@ const fragment = `
     color = mix(color, rose, hue * smoothstep(0.00, 0.50, -p.y + bend.x) * 0.92);
     color = mix(color, pearl, 0.13 + highlight + smoothstep(0.41, 0.77, flow) * 0.2);
     color += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
-    gl_FragColor = vec4(color, opacity);
+    // The canvas compositor expects RGB to be weighted by coverage.
+    gl_FragColor = vec4(clamp(color, 0.0, 1.0) * opacity, opacity);
   }
 `
 
 function mountFluid(host) {
   const canvas = document.createElement('canvas')
-  const options = { alpha: true, premultipliedAlpha: false, antialias: false, depth: false, powerPreference: 'low-power' }
+  const options = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' }
   if (!canvas.getContext('webgl', options)) return
 
   const renderer = new Renderer({ canvas, webgl: 1, ...options })
   const { gl } = renderer
+  gl.clearColor(0, 0, 0, 0)
   const geometry = new Triangle(gl)
   const uniforms = {
     uAspect: { value: [1, 1] },
