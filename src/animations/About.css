@@ -41,7 +41,7 @@
 .team-object--03 i{border-radius:8px;width:62px;left:calc(50% - 70px);height:95px;transform:skewY(-22deg);background:linear-gradient(120deg,#e8f1f8,#83a6c6)}
 .team-object--03 i:nth-child(2){left:calc(50% - 10px);top:40px;transform:skewY(22deg);height:75px}
 .team-object--03 i:nth-child(3){left:calc(50% + 20px);top:15px;transform:skewY(-22deg);height:100px;width:32px}
-.about-directors{padding-top:75px;padding-bottom:140px;background:#fff;max-width:none}
+.about-directors{padding-top:75px;padding-bottom:140px;max-width:none}
 .about-directors h2 span{color:#236297}
 .about-director-cards {
   display: grid;
@@ -52,7 +52,7 @@
   margin: 0 auto;
 }
 .about-director-cards>a{display:block;perspective:1000px;border-radius:28px}
-.director-card-art{aspect-ratio:884/1316;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 72% 42%,#e7d8bb,transparent 59%),linear-gradient(145deg,#f8f3e8 60%,#bdc5c9);transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s;filter:drop-shadow(0 15px 13px #192b4010)}
+.director-card-art{aspect-ratio:884/1316;overflow:hidden;border-radius:28px;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s;filter:drop-shadow(0 15px 13px #192b4010)}
 .director-card-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;padding-top:8%}
 .about-director-cards>a:hover .director-card-art{transform:translateY(-10px) rotateY(-3deg);filter:drop-shadow(8px 25px 20px #192b4020)}
 .director-card-caption{display:flex;justify-content:space-between;gap:8px;margin:18px 10px 0;font-size:12px;font-weight:650;text-align:left}
