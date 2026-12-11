@@ -128,7 +128,16 @@
       ]
     },
     {
-      "source": "/((?!assets/).*)",
+      "source": "/(images|fonts|models|team|directors|mockup|videos|journey|hdri|footer|contact|icons)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|images/|fonts/|models/|team/|directors/|mockup/|videos/|journey/|hdri/|footer/|contact/|icons/).*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -9,10 +9,10 @@ export class HttpError extends Error {
   }
 }
 
-export function sendJson(res, status, body) {
+export function sendJson(res, status, body, cacheControl = 'no-store') {
   res.statusCode = status
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
-  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('Cache-Control', cacheControl)
   res.end(JSON.stringify(body))
 }
 

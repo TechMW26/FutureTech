@@ -8,6 +8,6 @@ export default async function handler(req, res) {
     if (!siteDbConfigured() && req.headers['x-mwft-public-content']) throw new HttpError(503, 'Published content is temporarily unavailable.')
     const params = new URL(req.url, 'http://localhost').searchParams
     const data = await publishedPosts({ slug: params.get('slug'), limit: params.get('limit'), offset: params.get('offset') })
-    sendJson(res, 200, data)
+    sendJson(res, 200, data, 'public, max-age=30, s-maxage=60, stale-while-revalidate=60')
   } catch (error) { handleError(res, error) }
 }
