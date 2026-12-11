@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Conditional caching for private dashboards",
+    "status": "draft",
+    "reviewNeeded": "Needs a distinct authenticated caching example and security review."
+  },
+  {
+    "title": "Leadership project planning reference",
+    "status": "draft",
+    "reviewNeeded": "Needs additional verified company evidence before new search phrase page."
+  },
+  {
+    "title": "Cursor pagination under changing records",
+    "status": "draft",
+    "reviewNeeded": "Needs mutation and ordering examples tested against an actual data model."
+  },
+  {
+    "title": "Dependency update release checklist",
+    "status": "draft",
+    "reviewNeeded": "Needs concrete repository-specific dependency evidence and compatibility review."
+  }
+]

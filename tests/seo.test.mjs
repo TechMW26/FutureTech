@@ -58,12 +58,12 @@ test('release seed is idempotent and never replaces an edited or archived articl
     await db.execute('CREATE TABLE posts(id TEXT PRIMARY KEY,slug TEXT UNIQUE,title TEXT,summary TEXT,body TEXT,category TEXT,image TEXT,image_alt TEXT,status TEXT,published_at TEXT,created_at TEXT,updated_at TEXT,version INTEGER NOT NULL DEFAULT 1)')
     await db.execute('CREATE TABLE content_releases(id TEXT PRIMARY KEY,applied_at TEXT)')
     await seedEditorial(db)
-    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM posts')).rows[0].count), 18)
+    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM posts')).rows[0].count), 22)
     await db.execute("UPDATE posts SET status='archived',title='Edited by staff' WHERE slug='ai-faq-cost-control-rules-before-models'")
     await seedEditorial(db)
     const row = (await db.execute("SELECT status,title FROM posts WHERE slug='ai-faq-cost-control-rules-before-models'")).rows[0]
     assert.equal(row.status, 'archived'); assert.equal(row.title, 'Edited by staff')
-    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM content_releases')).rows[0].count), 4)
+    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM content_releases')).rows[0].count), 5)
   } finally { db.close() }
 })
 
