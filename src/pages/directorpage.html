@@ -2,6 +2,27 @@
 .stage h1 {
   top: max(84px, 11.5%);
 }
+.stage, .reader {
+  isolation: isolate;
+}
+.portrait {
+  pointer-events: none;
+}
+.portrait:not(.portrait-backdrop) {
+  background: transparent;
+}
+.director-ripple {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.director-ripple[data-ready='true'] { opacity: 1; }
+.director-ripple canvas { display: block; }
+.reader .director-ripple { z-index: -1; }
+@media (prefers-reduced-motion: reduce) {
+  .director-ripple { display: none; }
+}
 @media (max-width: 700px), (prefers-reduced-motion: reduce) {
   .stage h1 {
     top: max(84px, 10%);
@@ -29,6 +50,8 @@
 <main>
   <section class="journey" aria-labelledby="hero-title">
     <div class="stage">
+      <div class="portrait portrait-backdrop" aria-hidden="true"></div>
+      <div class="director-ripple" aria-hidden="true"></div>
       <div class="portrait"><img alt="" fetchpriority="high"></div>
       <div class="rail west">
         <figure><img alt=""><figcaption></figcaption></figure>
@@ -48,6 +71,7 @@
   </section>
   <section class="story" aria-label="Director biography">
     <div class="reader">
+      <div class="director-ripple" aria-hidden="true"></div>
       <p class="passage"></p>
       <p class="passage"></p>
     </div>

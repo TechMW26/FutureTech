@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     if (source !== 'contact' && source !== 'summit') throw new HttpError(400, 'Invalid form source.')
     const name = field(body, 'name', 120)
     const email = source === 'contact' ? field(body, 'email', 254) : null
-    const company = source === 'summit' ? field(body, 'company', 160) : null
+    const company = source === 'summit' || body.company !== undefined ? field(body, 'company', 160) : null
     const phone = source === 'summit' ? field(body, 'phone', 32) : null
     const message = source === 'summit' ? field(body, 'interest', 600) : field(body, 'message', 4000)
     if (email && !validEmail.test(email)) throw new HttpError(400, 'Enter a valid email address.')
