@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" role="img" aria-label="A document passes through a blue glass inspection gate">
+<defs>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".34" stop-color="#b4e5ff" stop-opacity=".52"/><stop offset=".74" stop-color="#4587cd" stop-opacity=".78"/><stop offset="1" stop-color="#063878"/></linearGradient>
+<linearGradient id="p" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".68" stop-color="#eef6ff"/><stop offset="1" stop-color="#8fb3d7"/></linearGradient>
+<linearGradient id="e"><stop stop-color="#17509a"/><stop offset=".22" stop-color="#c1efff"/><stop offset=".55" stop-color="#488dc9"/><stop offset="1" stop-color="#092f65"/></linearGradient>
+<filter id="s" x="-60%" width="220%" y="-100%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+
+<path id="plate" d="M94 236Q81 228 95 220L294 115Q305 109 319 116L473 197Q488 205 474 214L274 322Q261 329 247 321Z"/>
+</defs>
+
+<ellipse cx="298" cy="405" rx="167" ry="33" fill="#285987" opacity=".21" filter="url(#s)"/>
+<g transform="translate(0 112)"><use href="#plate" y="10" fill="url(#e)"/><use href="#plate" fill="url(#p)" stroke="#699cca"/></g>
+<g transform="translate(0 75)"><use href="#plate" y="8" fill="url(#e)"/><use href="#plate" fill="url(#g)" stroke="white" stroke-width="2"/></g>
+<g transform="translate(0 26)"><use href="#plate" y="7" fill="url(#e)"/><use href="#plate" fill="url(#g)" stroke="#77b6ea"/><path d="M186 244L303 181" stroke="#164a86" stroke-width="9" stroke-linecap="round"/></g>
+<g transform="matrix(1 -.53 0 1 198 261)"><path d="M-5 0V-181Q-5 -192 6 -192H78L109 -154V0" fill="url(#e)"/><path d="M0 0V-180Q0 -190 10 -190H76L109 -152V0" fill="url(#p)" stroke="#99b9d7"/><path d="M76 -190V-161Q76 -152 85 -152H109" fill="#aac9e8"/><path d="M20 -127H61M20 -108H88M20 -89H88M20 -70H72" stroke="#709ecc" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M181 272L319 199" stroke="#dfffff" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(375 272) skewY(-24)"><path d="M0 -47Q23 -29 47 -28V8Q47 47 0 66Q-47 47 -47 8V-28Q-23 -29 0 -47" fill="#114b92" stroke="#95ccff" stroke-width="4"/><path d="M-18 7L-5 21L21 -6" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
