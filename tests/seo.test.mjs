@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { articleMarkup } from '../src/seo/articleMarkup.js'
+import { articleContent, articleMarkup } from '../src/seo/articleMarkup.js'
 import { metadata, staticPaths, indexablePaths, withPage } from '../src/seo/metadata.js'
 import searchContent from '../api/search-content.js'
 
@@ -12,6 +12,20 @@ test('article formatting escapes HTML and rejects executable links', () => {
   assert.ok(html.includes('&lt;script&gt;'))
   assert.ok(html.includes('<ul><li>First</li>'))
   assert.ok(html.includes('href="https://example.com/?x=1&amp;y=2"'))
+})
+
+test('article guide labels and anchors match rendered headings, including repeated titles', () => {
+  const content = articleContent('## [Rélease](/work)\n\n### Release\n\n## Release 2\n\n> A pull quote')
+  assert.deepEqual(content.sections, [
+    { id: 'section-release', label: 'Rélease' },
+    { id: 'section-release-2', label: 'Release' },
+    { id: 'section-release-2-2', label: 'Release 2' },
+  ])
+  assert.match(content.html, /<h2 id="section-release"><a href="\/work">Rélease<\/a><\/h2>/)
+  assert.match(content.html, /<h3 id="section-release-2">Release<\/h3>/)
+  assert.match(content.html, /<blockquote><p>A pull quote<\/p><\/blockquote>/)
+  assert.equal(content.minutes, 1)
+  assert.deepEqual(articleContent('Text without headings').sections, [])
 })
 test('every public route has a unique title and canonical; admin is not indexed', () => {
   const titles = staticPaths.map(path => metadata(path).title)
@@ -47,6 +61,29 @@ test('published article endpoint returns real 404 and safely escaped HTML from p
     assert.equal(res.statusCode, 404)
     assert.match(res.body, /Story not found/)
     assert.match(res.body, /noindex,follow/)
+  } finally { globalThis.fetch = original }
+})
+
+test('a direct article response includes the cover, guide, reading time, and compact footer', async () => {
+  const post = {
+    slug: 'layout-check', link: '/news-events/layout-check', category: 'News',
+    title: 'A published article', summary: 'The article summary.',
+    date: '2026-12-12', dateLabel: '12 December 2026',
+    image: '/images/cover.webp', imageAlt: 'The article cover',
+    body: 'An introduction.\n\n## The second section\n\nThe full text.',
+  }
+  const original = globalThis.fetch
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ posts: [post] }) })
+  const res = { setHeader() {}, end(value) { this.body = value } }
+  try {
+    await searchContent({ method: 'GET', url: '/api/search-content?slug=layout-check' }, res)
+    assert.equal(res.statusCode, 200)
+    assert.match(res.body, /class="article-hero"/)
+    assert.match(res.body, /alt="The article cover"/)
+    assert.match(res.body, /1 min read/)
+    assert.match(res.body, /href="#section-the-second-section">The second section<\/a>/)
+    assert.match(res.body, /<h2 id="section-the-second-section">The second section<\/h2>/)
+    assert.match(res.body, /<footer class="article-footer">/)
   } finally { globalThis.fetch = original }
 })
 

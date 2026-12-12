@@ -42,9 +42,11 @@ export default function App({ initialSettings, initialPosts = [] }) {
   const isAdmin = normalizedPath === '/admin'
   const isLightweight = isAdmin || normalizedPath === '/bts2026'
   const isDirector = /^\/director\/[^/]+$/i.test(normalizedPath)
+  const isArticle = /^\/news-events\/[^/]+$/i.test(normalizedPath)
+  const PageContainer = isArticle ? 'div' : 'main'
   const showsPublicChrome = !isSpadeClone && !isAdmin
   const usesAnimationPage = ANIMATION_ROUTES.has(normalizedPath)
-  const lenisRef = useLenisScroll({ disabled: isSpadeClone || isLightweight || isDirector || usesAnimationPage })
+  const lenisRef = useLenisScroll({ disabled: isSpadeClone || isLightweight || isDirector || isArticle || usesAnimationPage })
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light')
   }, [])
@@ -65,7 +67,7 @@ export default function App({ initialSettings, initialPosts = [] }) {
       {showsPublicChrome && <LiquidGlassDefs />}
       {showsPublicChrome && <Header staticPosition={usesAnimationPage} />}
 
-      <main key={location.pathname} className="page-live">
+      <PageContainer key={location.pathname} className="page-live">
         <Suspense fallback={<RouteSkeleton pathname={normalizedPath} />}>
           <Routes location={location}>
             <Route path="/" element={<HomePage />} />
@@ -90,10 +92,10 @@ export default function App({ initialSettings, initialPosts = [] }) {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
-      </main>
+      </PageContainer>
 
-      {showsPublicChrome && <Footer />}
-      {showsPublicChrome && !isDirector && <SummitBanner />}
+      {showsPublicChrome && !isArticle && <Footer />}
+      {showsPublicChrome && !isDirector && !isArticle && <SummitBanner />}
       </PostContext.Provider>
     </SiteSettingsProvider>
   )
