@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-14T08:19:14.142Z",
+  "bundles": [
+    {
+      "file": "assets/index-CvmZ-PEU.js",
+      "bytes": 238090,
+      "gzipBytes": 74741
+    },
+    {
+      "file": "assets/HomePage-cMXS06-9.js",
+      "bytes": 60890,
+      "gzipBytes": 23356
+    }
+  ],
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "headersMs": 415,
+      "totalMs": 418,
+      "bytes": 68376,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/work",
+      "status": 200,
+      "headersMs": 366,
+      "totalMs": 368,
+      "bytes": 33395,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "headersMs": 38,
+      "totalMs": 39,
+      "bytes": 11609,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "headersMs": 301,
+      "totalMs": 303,
+      "bytes": 196025,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    },
+    {
+      "path": "/api/posts?limit=8",
+      "status": 200,
+      "headersMs": 1566,
+      "totalMs": 1772,
+      "bytes": 61580,
+      "cache": "public, max-age=30",
+      "edge": "MISS"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 54,
+      "totalMs": 106,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "HIT"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 100,
+      "totalMs": 152,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/admin",
+      "status": 503,
+      "headersMs": 1104,
+      "totalMs": 1105,
+      "bytes": 49,
+      "cache": "no-store",
+      "edge": "MISS"
+    }
+  ],
+  "failures": []
+}
