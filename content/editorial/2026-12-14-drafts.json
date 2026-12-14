@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Cursor pagination under mutations",
+    "status": "draft",
+    "reviewNeeded": "Requires a tested ordering and mutation example."
+  },
+  {
+    "title": "Browser draft recovery",
+    "status": "draft",
+    "reviewNeeded": "Requires storage quota, logout and shared-device recovery tests."
+  },
+  {
+    "title": "Touch target spacing in dense dashboards",
+    "status": "draft",
+    "reviewNeeded": "Requires measured mobile control geometry and exception review."
+  },
+  {
+    "title": "Responsive editorial image candidates",
+    "status": "draft",
+    "reviewNeeded": "Requires measured responsive source and crop examples."
+  },
+  {
+    "title": "Service worker update ownership",
+    "status": "draft",
+    "reviewNeeded": "Requires a tested waiting-worker and unsaved-work scenario."
+  }
+]

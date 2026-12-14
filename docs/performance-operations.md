@@ -13,3 +13,7 @@ Each daily run should check cache headers, request failures, entry bundle sizes 
 Only publish a performance change after focused tests, lint and build pass. Verify GitHub SHA, Vercel readiness and actual custom-domain headers separately. Keep dated measurements in `content/performance/`. Daily work is part of the existing local 09:00 SEO heartbeat and depends on the device and connected accounts being available. Do not make unnecessary edits solely to satisfy a daily quota.
 
 December 11 live verification: the media probe returned Vercel HIT and the new one-hour browser cache policy. Public posts returned public max-age=30. The custom-domain /api/admin probe returned an existing HTTP 503 while remaining no-store; the audit records that status but only enforces privacy on that probe. An empty performance failures array therefore does not establish admin health. Provider billing and traffic capacity were not measured.
+
+## Mandatory branch integration before publication
+
+Follow the repository root AGENTS.md before every GitHub push or production deploy: fetch and inspect all canonical remote branches, merge outstanding changes, resolve conflicts without regressing user requirements, test the combined tree, and fetch again immediately before publication. Do not release from main alone without checking colleagues’ branches.

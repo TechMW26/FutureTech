@@ -52,3 +52,7 @@ For new articles, provide a relevant featured image in this style and descriptiv
 ## Daily leadership search maintenance
 
 Prioritize the factual phrase “Aviraj Sharma, Director at MW Futuretech” and its natural variants in the existing canonical profile and relevant company references. Improve useful public information, internal links and search snippets. Create a new search-topic page only when it answers a distinct, substantial question grounded in verified company facts; consolidate overlapping intents into existing pages instead of publishing daily keyword duplicates. Do not attribute project authorship, outcomes or quotations to Aviraj without evidence. Check secondary profile exclusion and request Search Console removal of the exact secondary URL where authorized; never remove the whole /director/ prefix. Search Console submissions and AI crawler preferences do not guarantee rankings or erase third-party information.
+
+## Mandatory branch integration before publication
+
+Follow the repository root AGENTS.md before every GitHub push or production deploy: fetch and inspect all canonical remote branches, merge outstanding changes, resolve conflicts without regressing user requirements, test the combined tree, and fetch again immediately before publication. Do not release from main alone without checking colleagues’ branches.
