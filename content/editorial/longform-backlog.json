@@ -3,150 +3,175 @@
     "slug": "private-dashboard-cache-boundaries",
     "wordsAtAudit": 476,
     "state": "reviewed-expansion-ready",
-    "minimumWords": 2200
+    "minimumWords": 2200,
+    "reviewedWords": 2218
   },
   {
     "slug": "modal-dialog-return-focus-after-action",
     "wordsAtAudit": 490,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2215
   },
   {
     "slug": "authorization-record-scope-before-admin-buttons",
     "wordsAtAudit": 485,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2232
   },
   {
     "slug": "reduced-motion-complete-reading-mode",
     "wordsAtAudit": 513,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2342
   },
   {
     "slug": "production-release-concurrency-shared-state",
     "wordsAtAudit": 508,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2212
   },
   {
     "slug": "form-error-summary-keyboard-recovery",
     "wordsAtAudit": 515,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2214
   },
   {
     "slug": "dashboard-background-polling-resume-policy",
     "wordsAtAudit": 487,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2227
   },
   {
     "slug": "file-upload-quarantine-before-preview",
     "wordsAtAudit": 516,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2221
   },
   {
     "slug": "cancel-obsolete-search-requests",
     "wordsAtAudit": 502,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2216
   },
   {
     "slug": "trace-slow-requests-without-logging-everything",
     "wordsAtAudit": 485,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2236
   },
   {
     "slug": "retry-after-backoff-background-jobs",
     "wordsAtAudit": 485,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2229
   },
   {
     "slug": "product-mockup-alternative-text",
     "wordsAtAudit": 498,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2227
   },
   {
     "slug": "prevent-lost-edits-business-software",
     "wordsAtAudit": 496,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2253
   },
   {
     "slug": "offline-product-design-data-freshness",
     "wordsAtAudit": 488,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2233
   },
   {
     "slug": "dashboard-reflow-small-screens",
     "wordsAtAudit": 483,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2264
   },
   {
     "slug": "business-data-export-handover-checklist",
     "wordsAtAudit": 509,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2264
   },
   {
     "slug": "ai-evaluation-set-before-launch",
     "wordsAtAudit": 481,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2220
   },
   {
     "slug": "service-website-contact-forms-reliable-mobile",
     "wordsAtAudit": 511,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2276
   },
   {
     "slug": "iot-dashboard-stale-data-sensor-health",
     "wordsAtAudit": 519,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2201
   },
   {
     "slug": "hr-software-leave-workflow-before-dashboard",
     "wordsAtAudit": 518,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2223
   },
   {
     "slug": "futuretech-portfolio-software-physical-products",
     "wordsAtAudit": 507,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2376
   },
   {
     "slug": "digital-identity-verified-actions-product-design",
     "wordsAtAudit": 526,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2326
   },
   {
     "slug": "ai-faq-cost-control-rules-before-models",
     "wordsAtAudit": 516,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2226
   },
   {
     "slug": "ai-assistants-human-approval-and-untrusted-input",
     "wordsAtAudit": 505,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2323
   },
   {
     "slug": "3d-web-experiences-mobile-performance-budget",
     "wordsAtAudit": 510,
-    "state": "needs-expansion",
-    "minimumWords": 2200
+    "state": "reviewed-expansion-ready",
+    "minimumWords": 2200,
+    "reviewedWords": 2326
   }
 ]

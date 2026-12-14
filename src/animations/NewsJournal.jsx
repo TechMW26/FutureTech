@@ -17,7 +17,7 @@ export default function NewsJournal() {
   const [loadState, setLoadState] = useState(initial.length ? 'ready' : 'loading')
   useEffect(() => {
     const controller = new AbortController()
-    siteRequest('/api/posts', undefined, { signal: controller.signal }).then(data => { setStories(data.posts); setLoadState('ready') }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
+    siteRequest('/api/posts?view=summary', undefined, { signal: controller.signal }).then(data => { setStories(data.posts); setLoadState('ready') }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
     return () => controller.abort()
   }, [])
   const filterJournal = category => journalStories.filter(story => category === 'All' || story.category === category)

@@ -10,7 +10,7 @@ import './ArticlePage.css'
 
 export default function ArticlePage() {
   const { slug } = useParams()
-  const initial = useInitialPosts().find(post => post.slug === slug)
+  const initial = useInitialPosts().find(post => post.slug === slug && typeof post.body === 'string')
   const [data, setData] = useState(initial ? { slug, post: initial } : { slug: null })
   useEffect(() => {
     const controller = new AbortController()

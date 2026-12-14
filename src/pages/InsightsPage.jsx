@@ -12,12 +12,12 @@ export default function InsightsPage() {
   const [state, setState] = useState(initial.length ? 'ready' : 'loading')
   useEffect(() => {
     const controller = new AbortController()
-    siteRequest('/api/posts', undefined, { signal: controller.signal }).then(data => { setPosts(data.posts); setHasMore(Boolean(data.hasMore)); setState('ready') }).catch(() => { if (!controller.signal.aborted) setState('error') })
+    siteRequest('/api/posts?view=summary', undefined, { signal: controller.signal }).then(data => { setPosts(data.posts); setHasMore(Boolean(data.hasMore)); setState('ready') }).catch(() => { if (!controller.signal.aborted) setState('error') })
     return () => controller.abort()
   }, [])
   const loadMore = async () => {
     setLoadingMore(true)
-    try { const data = await siteRequest(`/api/posts?offset=${posts.length}`); setPosts(current => [...current, ...data.posts]); setHasMore(Boolean(data.hasMore)) }
+    try { const data = await siteRequest(`/api/posts?view=summary&offset=${posts.length}`); setPosts(current => [...current, ...data.posts]); setHasMore(Boolean(data.hasMore)) }
     catch { setState('error') }
     finally { setLoadingMore(false) }
   }

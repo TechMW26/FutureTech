@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     const params = new URL(req.url, 'https://localhost').searchParams
     const format = params.get('format')
     const slug = params.get('slug')
-    const { posts } = await publishedPosts({ slug, limit: format === 'sitemap' ? 1000 : 100, offset: params.get('offset') })
+    const { posts } = await publishedPosts({ slug, limit: format === 'sitemap' ? 1000 : 100, offset: params.get('offset'), summaryOnly: Boolean(format) })
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300')
     if (format === 'sitemap') {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8')
@@ -24,12 +24,12 @@ export default async function handler(req, res) {
       return res.end(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>MW Futuretech Journal</title><link>${SITE_URL}/insights</link><description>Practical notes on software, AI and connected products.</description>${posts.map(p => `<item><title>${xml(p.title)}</title><link>${SITE_URL}${p.link}</link><guid isPermaLink="true">${SITE_URL}${p.link}</guid><description>${xml(p.summary)}</description><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`)
     }
     if (format === 'sitemap-index') {
-      const all = await publishedPosts({ limit: 1, offset: 1000 })
+      const all = await publishedPosts({ limit: 1, offset: 1000, summaryOnly: true })
       // A bounded paged index grows with the actual archive, without omitting old posts.
       const pages = [0]
       if (all.posts.length) {
         let offset = 1000
-        while (offset < 50000) { pages.push(offset); const batch = await publishedPosts({ limit: 1000, offset }); if (!batch.hasMore) break; offset += 1000 }
+        while (offset < 50000) { pages.push(offset); const batch = await publishedPosts({ limit: 1000, offset, summaryOnly: true }); if (!batch.hasMore) break; offset += 1000 }
       }
       res.setHeader('Content-Type', 'application/xml; charset=utf-8')
       return res.end(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${SITE_URL}/sitemap-pages.xml</loc></sitemap>${pages.map(offset => `<sitemap><loc>${SITE_URL}/sitemap-posts.xml${offset ? `?offset=${offset}` : ''}</loc></sitemap>`).join('')}</sitemapindex>`)

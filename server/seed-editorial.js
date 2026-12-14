@@ -1,3 +1,4 @@
+import { seedLongformCatalog } from './seed-longform-catalog.js'
 import { seedLongform } from './seed-longform.js'
 import { seedBlogCovers } from './seed-blog-covers.js'
 import firstBatch from '../content/editorial/2026-12-08.json' with { type: 'json' }
@@ -31,4 +32,5 @@ export async function seedEditorial(db) {
   }
   await seedBlogCovers(db)
   await seedLongform(db)
+  await seedLongformCatalog(db)
 }

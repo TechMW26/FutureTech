@@ -39,10 +39,12 @@ function routeModule(path) {
 await writeFile('dist/seo-shell.html', styledShell('src/pages/ArticlePage.jsx'))
 const initial = { settings: { ...defaultSiteSettings, isSettingsLoading: false }, posts: [] }
 try {
-  const response = await fetch('https://mwfuturetech.vercel.app/api/posts?limit=100', { signal: AbortSignal.timeout(8000) })
+  const response = await fetch('https://mwfuturetech.vercel.app/api/posts?view=summary&limit=100', { signal: AbortSignal.timeout(8000) })
   if (!response.ok) throw new Error('Published posts unavailable')
   const result = await response.json()
-  initial.posts = result.posts ?? []
+  initial.posts = (result.posts ?? []).map(post => {
+    const compact = { ...post }; delete compact.body; delete compact.paragraphs; return compact
+  })
 } catch { throw new Error('Published editorial snapshot unavailable. Retry the build; do not publish stale archived content.') }
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {

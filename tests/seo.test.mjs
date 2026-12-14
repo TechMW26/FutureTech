@@ -100,7 +100,7 @@ test('release seed is idempotent and never replaces an edited or archived articl
     await seedEditorial(db)
     const row = (await db.execute("SELECT status,title FROM posts WHERE slug='ai-faq-cost-control-rules-before-models'")).rows[0]
     assert.equal(row.status, 'archived'); assert.equal(row.title, 'Edited by staff')
-    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM content_releases')).rows[0].count), 7)
+    assert.equal(Number((await db.execute('SELECT COUNT(*) AS count FROM content_releases')).rows[0].count), 8)
   } finally { db.close() }
 })
 
