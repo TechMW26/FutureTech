@@ -76,7 +76,9 @@
 .director-signature span{display:block;margin-top:7px;font-size:8px;color:#6e7f8e}
 .director-story--card .director-portrait{border-radius:24px;background:transparent;box-shadow:none}.director-story--card img{object-fit:contain}
 .director-back{padding:110px 6vw 24px;background:#edf1f5}.director-back a{font-size:12px;color:#5b7183}.director-back h1{font-size:clamp(35px,5vw,64px);letter-spacing:-.06em;margin-top:25px}
-.about-outro{text-align:center;padding:130px 24px 150px;background:#fff}.about-outro h2{font-size:clamp(60px,9vw,130px);line-height:1.05;font-weight:550;letter-spacing:-.07em;margin:25px 0}.about-outro h2 span{color:#7f9bb2}
+.about-outro{position:relative;text-align:center;padding:130px 24px 150px;background:#fff}.about-outro h2{font-size:clamp(60px,9vw,130px);line-height:1.05;font-weight:550;letter-spacing:-.07em;margin:25px 0}.about-outro h2 span{color:#7f9bb2}
+.about-outro-particles{position:absolute;inset:0;pointer-events:none}
+.about-outro-copy{position:relative}
 [data-about-reveal].will-reveal{opacity:0;transform:translateY(45px) rotateX(6deg);transition:opacity .9s,transform 1.2s cubic-bezier(.16,1,.3,1)}[data-about-reveal].is-visible{opacity:1;transform:none}.about-team-disciplines article:nth-child(2),.about-director-cards>a:nth-child(2){transition-delay:.12s}.about-team-disciplines article:nth-child(3){transition-delay:.24s}
 @keyframes about-enter{from{opacity:0;transform:translateY(35px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes about-orbit-turn{0%,100%{transform:rotateX(8deg) rotateY(-15deg) rotateZ(-12deg)}50%{transform:rotateX(-12deg) rotateY(25deg) rotateZ(15deg)}}

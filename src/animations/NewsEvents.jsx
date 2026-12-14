@@ -17,19 +17,37 @@ export default function NewsEvents() {
   const video = useRef(null)
   const track = useRef(null)
   const canvas = useRef(null)
+  const [introComplete, setIntroComplete] = useState(false)
   const [ready, setReady] = useState(false)
   const [scrubReady, setScrubReady] = useState(false)
 
   useEffect(() => {
     const media = video.current, surface = canvas.current
     const ctx = surface.getContext('2d', { alpha: true })
-    if (!ctx) return
+    let introElapsed = false
+    let introTimer
+    // Give the heading a paint before starting the text-only interval.
+    let introFrame = window.requestAnimationFrame(() => {
+      introFrame = window.requestAnimationFrame(() => {
+        introTimer = window.setTimeout(() => {
+          introElapsed = true
+          setIntroComplete(true)
+          if (ctx) start()
+        }, 450)
+      })
+    })
+    const cancelIntro = () => {
+      window.cancelAnimationFrame(introFrame)
+      window.clearTimeout(introTimer)
+    }
+    if (!ctx) return cancelIntro
     // The fingertips reach their closest point at this frame in the supplied clip.
     const contactTime = 3.65
     // The supplied frame sequence and the clip itself both end on blank frames,
     // so scrubbing stops on the last frame that still shows the hands.
     const LAST_HANDS_FRAME = '048'
     let phase = 'approach'
+    let started = false
     let holdScroll = 0
     let scrollProgress = 0
     let disposed = false
@@ -67,9 +85,12 @@ export default function NewsEvents() {
       setReady(true)
     }
     let frame = 0
-    const start = () => {
+    function start() {
+      if (!introElapsed || started || media.readyState < 1) return
+      started = true
       media.currentTime = 1.5
       media.play().catch(() => {
+        if (disposed) return
         media.currentTime = contactTime
         phase = 'hold'
         holdScroll = window.scrollY
@@ -88,7 +109,6 @@ export default function NewsEvents() {
     media.addEventListener('loadedmetadata', start)
     window.addEventListener('scroll', updateScroll, { passive: true })
     window.addEventListener('resize', updateScroll)
-    if (media.readyState >= 1) start()
     let lastTime = -1
     const draw = () => {
       // Never let the clip run into its blank tail, even before the pause lands.
@@ -100,7 +120,7 @@ export default function NewsEvents() {
       }
       if (phase !== 'approach') {
         if (scrollFrames.length) paintScrollFrame(Math.round(scrollProgress * (scrollFrames.length - 1)))
-      } else if (!media.seeking && media.readyState >= 2 && media.currentTime !== lastTime) {
+      } else if (started && !media.seeking && media.readyState >= 2 && media.currentTime !== lastTime) {
         lastTime = media.currentTime
         ctx.clearRect(0, 0, surface.width, surface.height)
         ctx.drawImage(media, 0, 0, surface.width, surface.height)
@@ -112,6 +132,7 @@ export default function NewsEvents() {
     return () => {
       disposed = true
       scrollFrames.forEach(image => image.close())
+      cancelIntro()
       cancelAnimationFrame(frame)
       media.pause()
       media.removeEventListener('loadedmetadata', start)
@@ -123,7 +144,7 @@ export default function NewsEvents() {
   return (
     <div className="news-page">
       <div ref={track} className="news-hero-track">
-        <section className={`news-hero${ready ? ' is-ready' : ''}${scrubReady ? ' is-scrub-ready' : ''}`} aria-labelledby="news-title">
+        <section className={`news-hero${introComplete ? ' is-intro-complete' : ''}${ready ? ' is-ready' : ''}${scrubReady ? ' is-scrub-ready' : ''}`} aria-labelledby="news-title">
           <video ref={video} className="news-video" src="/videos/human-robot-hands.mp4" poster="/images/hands-poster.jpg" muted playsInline preload="auto" aria-hidden="true" />
           <div className="news-type">
             <h1 id="news-title">Human ideas.<br /><span>Extraordinary</span><br /><em>connections.</em></h1>

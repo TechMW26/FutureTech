@@ -8,6 +8,7 @@ import './About.css'
 import DirectorExperience from './DirectorExperience'
 import MetalRibbon from './MetalRibbon'
 import AboutTeam from './AboutTeam'
+import Antigravity from './antigravity'
 
 const clamp = (n) => Math.max(0, Math.min(1, n))
 
@@ -202,9 +203,41 @@ export default function About() {
         </div>
       )}
       <section className="about-outro" data-about-reveal>
-        <span className="about-kicker">THE NEXT CHAPTER</span>
-        <h2>Let’s shape it.<br /><span>Together.</span></h2>
-        <Link className="about-text-link" to="/contact">Let’s talk <ArrowUpRight size={20} aria-hidden="true" /></Link>
+        <div className="about-outro-particles" aria-hidden="true">
+          <Antigravity
+            colors={['#5227FF', '#FF9FFC', '#B497CF']}
+            count={1800}
+            maxScaleHeight={400}
+            magnetRadius={9}
+            ringRadius={7}
+            particleSize={0.9}
+            autoAnimate
+            colorMode="conic"
+            colorSpeed={0.05}
+            particleShape="capsule"
+            particleVariance={1}
+            fieldStrength={10}
+            waveAmplitude={1}
+            waveCount={3}
+            waveSpeed={0.4}
+            rotationSpeed={0}
+            pulseSpeed={3}
+            depthFactor={1}
+            ambient={0.25}
+            ambientOpacity={0.48}
+            glow={0.18}
+            lerpSpeed={0.05}
+            interactive
+            clickBurst
+            intro
+            lightMode={false}
+          />
+        </div>
+        <div className="about-outro-copy">
+          <span className="about-kicker">THE NEXT CHAPTER</span>
+          <h2>Let’s shape it.<br /><span>Together.</span></h2>
+          <Link className="about-text-link" to="/contact">Let’s talk <ArrowUpRight size={20} aria-hidden="true" /></Link>
+        </div>
       </section>
     </div>
   )
