@@ -2,6 +2,8 @@ export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, chara
 const markdownLinks = /\[([^\]\n]+)\]\(([^)\s]+)\)/g
 const plainText = text => text.replace(markdownLinks, '$1')
 
+export const articleWordCount = (body = '') => plainText(body).match(/[\p{Letter}\p{Number}]+/gu)?.length ?? 0
+
 // Deliberately small Markdown subset. Raw HTML and unsafe URL schemes never execute.
 export function articleMarkup(body = '') {
   return renderBlocks(body)
@@ -20,7 +22,7 @@ export function articleContent(body = '') {
     sections.push({ id, label })
     return `<${tag} id="${id}">${content}</${tag}>`
   })
-  const words = plainText(body).match(/[\p{Letter}\p{Number}]+/gu)?.length ?? 0
+  const words = articleWordCount(body)
   return { html, sections, minutes: Math.max(1, Math.ceil(words / 220)) }
 }
 

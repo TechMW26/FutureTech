@@ -1,3 +1,4 @@
+import { articleWordCount } from '../src/seo/articleMarkup.js'
 import { randomUUID } from 'node:crypto'
 import { HttpError } from './site-http.js'
 
@@ -21,11 +22,12 @@ export async function savePost(db, input) {
     if ((required && !value) || value.length > max) throw new HttpError(400, `Check the ${key} field (maximum ${max} characters).`)
     return value
   }
-  const title = text('title', 160), slug = text('slug', 100), summary = text('summary', 500), body = text('body', 12000)
+  const title = text('title', 160), slug = text('slug', 100), summary = text('summary', 500), body = text('body', 60000)
   const image = text('image', 500, false), imageAlt = text('imageAlt', 200, Boolean(image))
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new HttpError(400, 'Use lowercase words separated by hyphens for the URL slug.')
   if (image && !/^\/(?!\/)[\w/%. -]+$/.test(image) && !/^https:\/\/[^\s]+$/.test(image)) throw new HttpError(400, 'Use a local image path or HTTPS image URL.')
   if (!['News', 'Events'].includes(post.category) || !['draft', 'published', 'archived'].includes(post.status)) throw new HttpError(400, 'Choose a valid category and status.')
+  if (post.status === 'published' && articleWordCount(body) < 2200) throw new HttpError(400, 'Published articles require at least 2,200 substantive words (approximately ten minutes). Save a draft while expanding it.')
   const now = new Date().toISOString()
   const id = input.id || randomUUID()
   const duplicate = await db.execute({ sql: 'SELECT id FROM posts WHERE slug = ? AND id != ?', args: [slug, id] })

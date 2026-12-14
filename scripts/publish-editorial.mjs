@@ -1,3 +1,4 @@
+import { articleWordCount } from '../src/seo/articleMarkup.js'
 import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { resolve } from 'node:path'
@@ -7,7 +8,7 @@ const posts = JSON.parse(await readFile(resolve(file), 'utf8'))
 const seen = new Set()
 for (const post of posts) {
   if (!post.title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) || seen.has(post.slug)) throw new Error('Check editorial titles and unique slugs.')
-  if (post.body.split(/\s+/).length < 400 || post.body.length > 12000 || !/\]\((https:\/\/|\/(?!\/))/.test(post.body)) throw new Error(`Review article quality: ${post.slug}`)
+  if (articleWordCount(post.body) < 2200 || post.body.length > 60000 || !/\]\((https:\/\/|\/(?!\/))/.test(post.body)) throw new Error(`Review article quality: ${post.slug}`)
   if (!['News', 'Events'].includes(post.category)) throw new Error('Invalid category')
   seen.add(post.slug)
 }

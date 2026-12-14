@@ -1,3 +1,4 @@
+import { seedLongform } from './seed-longform.js'
 import { seedBlogCovers } from './seed-blog-covers.js'
 import firstBatch from '../content/editorial/2026-12-08.json' with { type: 'json' }
 import decemberNine from '../content/editorial/2026-12-09.json' with { type: 'json' }
@@ -29,4 +30,5 @@ export async function seedEditorial(db) {
     })), { sql: 'INSERT OR IGNORE INTO content_releases(id,applied_at) VALUES (?,?)', args: [release, now] }], 'write')
   }
   await seedBlogCovers(db)
+  await seedLongform(db)
 }

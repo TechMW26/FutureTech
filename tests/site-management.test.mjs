@@ -58,6 +58,9 @@ try {
     const saved = await call(admin, { cookie, body: { action: 'save-post', post: input } })
     assert.equal(saved.status, 200); post = saved.body.post
     assert.equal((await call(posts, { method: 'GET' })).body.posts.length, 0)
+    const shortPublish = await call(admin, { cookie, body: { action: 'save-post', id: post.id, version: post.version, post: { ...post, status: 'published' } } })
+    assert.equal(shortPublish.status, 400)
+    post.body += ' ' + 'fixture '.repeat(2200)
     const publish = await call(admin, { cookie, body: { action: 'save-post', id: post.id, version: post.version, post: { ...post, status: 'published' } } })
     assert.equal(publish.status, 200)
     const stale = await call(admin, { cookie, body: { action: 'save-post', id: post.id, version: post.version, post } })

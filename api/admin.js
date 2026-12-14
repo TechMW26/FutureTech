@@ -83,7 +83,7 @@ export default async function handler(req, res) {
       throw new HttpError(503, 'Admin access has not been configured.')
     }
     if (method === 'POST') requireSameOrigin(req)
-    const input = method === 'POST' ? await readJson(req) : {}
+    const input = method === 'POST' ? await readJson(req, 96000) : {}
     const db = await siteDb()
     const now = Math.floor(Date.now() / 1000)
     if (input.action === 'login') {

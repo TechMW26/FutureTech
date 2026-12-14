@@ -56,3 +56,9 @@ Prioritize the factual phrase “Aviraj Sharma, Director at MW Futuretech” and
 ## Mandatory branch integration before publication
 
 Follow the repository root AGENTS.md before every GitHub push or production deploy: fetch and inspect all canonical remote branches, merge outstanding changes, resolve conflicts without regressing user requirements, test the combined tree, and fetch again immediately before publication. Do not release from main alone without checking colleagues’ branches.
+
+## Long-form editorial requirement (14 December 2026)
+
+The user requires both existing and future articles to offer at least ten minutes of substantive reading. Target a minimum of 2,200 words of visible prose at the existing 220-word-per-minute estimate. Do not inflate the displayed estimate, repeat generic padding, or change publication dates. Expand with topic-specific worked examples, implementation decisions, failure cases and acceptance exercises. Publishing validation requires 2,200 words; CMS capacity is 60,000 characters. Drafts may be shorter while being written.
+
+Retrofit the entire published inventory, not just new releases. One reviewed expansion is in content/editorial/longform-2026-12-14.json. Continue the remaining backlog before publishing more short posts. Preserve slugs, titles, covers, original source links, author and original dates. Use guarded body updates against the exact reviewed baseline; never overwrite staff edits or archived records. Verify database body length and live reading time after deployment. Existing release JSON files remain historical snapshots, not proof that current live articles satisfy the new minimum.

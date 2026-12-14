@@ -25,7 +25,7 @@ export function handleError(res, error) {
   sendJson(res, 503, { error: 'The service is temporarily unavailable. Please try again shortly.' })
 }
 
-export async function readJson(req) {
+export async function readJson(req, maxBytes = 24000) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) {
     throw new HttpError(415, 'Send the form as JSON.')
   }
@@ -34,12 +34,12 @@ export async function readJson(req) {
     body = ''
     for await (const chunk of req) {
       body += chunk
-      if (Buffer.byteLength(body) > 24000) throw new HttpError(413, 'This request is too large.')
+      if (Buffer.byteLength(body) > maxBytes) throw new HttpError(413, 'This request is too large.')
     }
   }
   try {
     const serialized = typeof body === 'string' ? body : JSON.stringify(body)
-    if (Buffer.byteLength(serialized) > 24000) throw new HttpError(413, 'This request is too large.')
+    if (Buffer.byteLength(serialized) > maxBytes) throw new HttpError(413, 'This request is too large.')
     const value = JSON.parse(serialized)
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error()
     return value
