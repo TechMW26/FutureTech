@@ -1,0 +1,63 @@
+{
+  "checkedDate": "2026-12-15",
+  "property": "https://www.mwfuturetech.com/",
+  "account": "aviraj.sharma@mushroomworldgroup.com",
+  "source": "Authenticated Chrome Search Console UI",
+  "performance": {
+    "selectedRange": "3 months",
+    "chartAvailableRange": "2026-12-07 to 2026-12-13",
+    "clicks": 7,
+    "impressions": 111,
+    "ctr": "6.3%",
+    "averagePosition": 8,
+    "lastUpdateAtObservation": "2.5 hours ago",
+    "queryObservations": [
+      {
+        "query": "aviraj sharma",
+        "clicks": 0,
+        "impressions": 4
+      },
+      {
+        "query": "canact",
+        "clicks": 0,
+        "impressions": 15
+      },
+      {
+        "query": "talio",
+        "clicks": 0,
+        "impressions": 6
+      }
+    ]
+  },
+  "indexingOverview": {
+    "indexed": 21,
+    "notIndexed": 32
+  },
+  "fieldCoreWebVitals": "No data on mobile or desktop",
+  "sitemaps": [
+    {
+      "path": "/sitemap-pages.xml",
+      "status": "Success",
+      "discovered": 21,
+      "lastRead": "2026-12-14"
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": "Success",
+      "discovered": 25,
+      "lastRead": "2026-12-15"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": "Success",
+      "discovered": 46,
+      "lastRead": "2026-12-11"
+    }
+  ],
+  "exactSecondaryRemoval": {
+    "url": "https://www.mwfuturetech.com/director/shakeel-jamadar",
+    "requested": "2026-12-09",
+    "status": "Temporarily removed"
+  },
+  "limits": "Before today publication. Discovery is not indexing; aggregate position is not a ranking for the director query. No new removal or keyword variant page created."
+}

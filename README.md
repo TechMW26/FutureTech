@@ -126,3 +126,15 @@ See **[Routing & Pages](./docs/routing-and-pages.md)** for details.
 ## 📄 License
 
 Private project. © MW Futuretech.
+## Engineering reading — 15 December 2026
+
+Reviewed notes from MW Futuretech Editorial, each with worked examples and primary references:
+
+- [A webhook retry should not become a second business action](https://www.mwfuturetech.com/news-events/webhook-inbox-replay-safe-processing)
+- [Map the reader’s destination before changing a URL](https://www.mwfuturetech.com/news-events/url-migration-map-before-redirects)
+- [An important email should make sense without its layout](https://www.mwfuturetech.com/news-events/transactional-email-readable-without-layout)
+- [Deletion is a workflow, not a disappearing row](https://www.mwfuturetech.com/news-events/data-retention-deletion-workflow-evidence)
+- [A feature flag needs a fallback and an exit plan](https://www.mwfuturetech.com/news-events/feature-flag-rollout-state-and-removal)
+- [Test the shipped journey, not just the new lockfile](https://www.mwfuturetech.com/news-events/dependency-updates-test-the-shipped-path)
+- [A restore test should end with usable business work](https://www.mwfuturetech.com/news-events/backup-restore-business-workflow-rehearsal)
+- [The next page needs an ordering contract](https://www.mwfuturetech.com/news-events/pagination-ordering-changing-record-lists)
