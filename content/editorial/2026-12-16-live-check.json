@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-16",
+  "total": 41,
+  "oldBodiesPreserved": 33,
+  "newArticles": [
+    {
+      "url": "https://www.mwfuturetech.com/news-events/api-schema-change-client-compatibility",
+      "slug": "api-schema-change-client-compatibility",
+      "words": 2252,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 23810
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/appointment-time-zone-contract",
+      "slug": "appointment-time-zone-contract",
+      "words": 2245,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 20334
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/chart-summary-data-table-equivalent",
+      "slug": "chart-summary-data-table-equivalent",
+      "words": 2225,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 22292
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/localized-numbers-units-product-contract",
+      "slug": "localized-numbers-units-product-contract",
+      "words": 2245,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 22322
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/logout-session-revocation-shared-devices",
+      "slug": "logout-session-revocation-shared-devices",
+      "words": 2250,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 23196
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/search-index-permission-change-lifecycle",
+      "slug": "search-index-permission-change-lifecycle",
+      "words": 2232,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 23696
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/service-objectives-denominator-user-journey",
+      "slug": "service-objectives-denominator-user-journey",
+      "words": 2212,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 20398
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/service-worker-update-unsaved-work",
+      "slug": "service-worker-update-unsaved-work",
+      "words": 2241,
+      "minutes": 11,
+      "status": 200,
+      "coverBytes": 25728
+    }
+  ]
+}
