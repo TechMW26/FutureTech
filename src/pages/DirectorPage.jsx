@@ -1,9 +1,12 @@
-import { useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import directorTemplate from './directorpage.html?raw'
 import { mountFluidRipple } from '../animations/fluidRipple.js'
 import { DIRECTOR_PROFILES, getDirectorProfile } from '../data/directors'
 import { useSiteSettings } from '../lib/siteApi.js'
+import './DirectorPage.css'
+
+const DirectorStory = lazy(() => import('./DirectorStory.jsx'))
 
 const clamp = value => Math.max(0, Math.min(1, value))
 const range = (value, start, end) => clamp((value - start) / (end - start))
@@ -40,7 +43,7 @@ function mountJourney(root) {
     frame = 0
     const height = stage.clientHeight
     const progress = clamp(-journey.getBoundingClientRect().top / Math.max(1, journey.offsetHeight - height))
-    const reading = clamp(-story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - height))
+    const reading = story ? clamp(-story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - height)) : 0
     stage.style.setProperty('--title', 1 - range(progress, 0, .17))
     stage.style.setProperty('--zoom', ease(range(progress, .02, .54)))
     stage.style.setProperty('--slide', `${(1 - ease(range(progress, .34, .74))) * stage.clientWidth * .68}px`)
@@ -82,6 +85,7 @@ function mountJourney(root) {
 export default function DirectorPage() {
   const { directorname = '' } = useParams()
   const profile = getDirectorProfile(directorname === 'director_name' ? 'aviraj-sharma' : directorname)
+  const showsDirectorStory = directorname === 'aviraj-sharma'
   const { photos } = useSiteSettings()
   const portraitSource = profile && (photos[profile.name] || profile.heroImage || profile.image)
   const host = useRef(null)
@@ -104,9 +108,14 @@ export default function DirectorPage() {
     title.replaceChildren(profile.name, role)
     content.querySelector('.name').textContent = profile.name
     content.querySelector('.note').textContent = profile.statementLead
-    const [introduction, biography] = content.querySelectorAll('.passage')
-    introduction.textContent = profile.statementBody
-    biography.textContent = profile.narrative
+    if (showsDirectorStory) {
+      content.querySelector('.stage').classList.add('stage--clip-ripple')
+      content.querySelector('.story').remove()
+    } else {
+      const [introduction, biography] = content.querySelectorAll('.passage')
+      introduction.textContent = profile.statementBody
+      biography.textContent = profile.narrative
+    }
 
     const otherDirectors = Object.values(DIRECTOR_PROFILES).filter(director => director !== profile)
     const tiles = content.querySelectorAll('.rail figure:not(.organization)')
@@ -134,15 +143,16 @@ export default function DirectorPage() {
       root.replaceChildren()
       document.title = previousTitle
     }
-  }, [portraitSource, profile])
+  }, [portraitSource, profile, showsDirectorStory])
 
   if (!profile) return <Navigate to="/" replace />
 
   return (
-    <div data-nosnippet={profile.slug === 'aviraj-sharma' ? undefined : ''}>
+    <div className={showsDirectorStory ? 'aviraj-director-page' : undefined} data-nosnippet={profile.slug === 'aviraj-sharma' ? undefined : ''}>
       <h1 style={{ position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>{profile.name}</h1>
       <div ref={host} data-nosnippet="" />
-      {profile.slug === 'aviraj-sharma' && <section aria-labelledby="aviraj-reference" style={{ width: 'min(100% - 40px, 960px)', margin: '0 auto', padding: '64px 0', color: '#17384c', fontSize: '18px', lineHeight: 1.8 }}>
+      {showsDirectorStory && <Suspense fallback={null}><DirectorStory /></Suspense>}
+      {profile.slug === 'aviraj-sharma' && !showsDirectorStory && <section aria-labelledby="aviraj-reference" style={{ width: 'min(100% - 40px, 960px)', margin: '0 auto', padding: '64px 0', color: '#17384c', fontSize: '18px', lineHeight: 1.8 }}>
         <h2 id="aviraj-reference" style={{ fontSize: 'clamp(28px, 4vw, 48px)', lineHeight: 1.2 }}>Aviraj Sharma, Director at MW Futuretech</h2>
         <p>{profile.statementBody}</p>
         <p>{profile.narrative}</p>

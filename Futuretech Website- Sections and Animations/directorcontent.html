@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Manrope:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #fff;
+  color: #101010;
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#mw-story {
+  --blue: #1037f5;
+  position: relative;
+  height: 700vh;
+  height: 700svh;
+  background: #fff;
+}
+
+.mw-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+
+.mw-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   FIRST SECTION
+========================================== */
+
+.mw-intro {
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.mw-copy {
+  position: relative;
+  width: max-content;
+  font-size: clamp(30px, 2.45vw, 52px);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.055em;
+  color: #101010;
+}
+
+.mw-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: opacity, transform, filter;
+}
+
+.mw-word {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+/* TEMPORARY TEXT SELECTION */
+
+.mw-select {
+  --selection-width: 0%;
+  --selection-opacity: 0;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.mw-select::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 5%;
+  bottom: 1%;
+  left: -0.045em;
+  width: var(--selection-width);
+  background: rgba(16, 55, 245, 0.08);
+  opacity: var(--selection-opacity);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.mw-select::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--selection-width) - 0.045em);
+  top: 5%;
+  height: 94%;
+  width: 1px;
+  background: rgba(16, 55, 245, 0.52);
+  opacity: var(--selection-edge, 0);
+  pointer-events: none;
+}
+
+/* HANDWRITTEN NOTES */
+
+.mw-hand {
+  position: absolute;
+  color: var(--blue);
+  font-family: "Caveat", cursive;
+  font-size: 0.76em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(-15% 105% -20% -5%);
+  will-change: clip-path, opacity;
+}
+
+.mw-ask {
+  left: 80%;
+  top: -27%;
+  transform: rotate(-4deg);
+}
+
+.mw-think {
+  right: 109%;
+  top: 39%;
+  transform: rotate(-4deg);
+}
+
+.mw-real {
+  left: 0;
+  top: 119%;
+  transform: rotate(-5deg);
+}
+
+.mw-ink {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--blue);
+}
+
+.mw-ink path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mw-ink .mw-tip {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0;
+}
+
+.mw-research-line {
+  width: 103%;
+  height: 0.22em;
+  left: -1%;
+  bottom: -0.025em;
+}
+
+.mw-ask-arrow {
+  width: 3.3em;
+  height: 2.35em;
+  left: 57%;
+  top: -10%;
+}
+
+.mw-think-arrow {
+  width: 0.95em;
+  height: 0.55em;
+  right: 101%;
+  top: 38%;
+}
+
+.mw-circle {
+  width: 125%;
+  height: 145%;
+  left: -13%;
+  top: -20%;
+}
+
+.mw-real-arrow {
+  width: 0.7em;
+  height: 1.15em;
+  left: 11%;
+  top: 102%;
+}
+
+/* ==========================================
+   CURSOR-FOLLOWING DOTTED CANVAS
+========================================== */
+
+.mw-dotted-canvas {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --dot-radius: 180px;
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(113, 121, 144, 0.56) 0.6px,
+      transparent 0.95px
+    );
+
+  background-size: 24px 24px;
+  background-position: center center;
+
+  -webkit-mask-image:
+    radial-gradient(
+      circle var(--dot-radius)
+      at var(--pointer-x) var(--pointer-y),
+      #000 0%,
+      rgba(0, 0, 0, 0.92) 22%,
+      rgba(0, 0, 0, 0.55) 52%,
+      rgba(0, 0, 0, 0.16) 80%,
+      transparent 100%
+    );
+
+  mask-image:
+    radial-gradient(
+      circle var(--dot-radius)
+      at var(--pointer-x) var(--pointer-y),
+      #000 0%,
+      rgba(0, 0, 0, 0.92) 22%,
+      rgba(0, 0, 0, 0.55) 52%,
+      rgba(0, 0, 0, 0.16) 80%,
+      transparent 100%
+    );
+
+  will-change: opacity;
+}
+
+/* ==========================================
+   SHARED CURSOR
+========================================== */
+
+.mw-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.mw-pointer-icon {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: clamp(23px, 1.65vw, 32px);
+  height: auto;
+  overflow: visible;
+}
+
+.mw-pointer-name {
+  position: absolute;
+  top: clamp(15px, 1.15vw, 22px);
+  left: clamp(17px, 1.3vw, 26px);
+  padding: 0.32em 0.68em 0.38em;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 5px;
+  font-size: clamp(13px, 0.95vw, 19px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.mw-pointer-name.mw-flip {
+  left: auto;
+  right: 12px;
+}
+
+.mw-pointer-name.mw-above {
+  top: auto;
+  bottom: 10px;
+}
+
+/* CLICK RIPPLE */
+
+.mw-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 25;
+  width: 100px;
+  height: 100px;
+  border: 1.4px solid var(--blue);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+}
+
+.mw-click-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 24;
+  width: 10px;
+  height: 10px;
+  background: var(--blue);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================
+   SECOND SECTION
+========================================== */
+
+.mw-outro {
+  z-index: 3;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mw-profile {
+  position: relative;
+  width: min(73%, 1500px);
+  transform: translateY(3vh);
+}
+
+.mw-profile-content {
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+.mw-profile-main {
+  display: grid;
+  grid-template-columns: 37.5% 62.5%;
+  align-items: start;
+}
+
+.mw-identity {
+  position: relative;
+  align-self: center;
+  padding-top: 2.4vw;
+}
+
+.mw-signature {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 3.3vw);
+  font-size: clamp(26px, 2vw, 40px);
+  transform: rotate(-6deg);
+  font-weight: 500;
+}
+
+.mw-signature-arrow {
+  width: clamp(36px, 3.2vw, 65px);
+  height: clamp(70px, 5.8vw, 118px);
+  left: 3.8vw;
+  bottom: calc(100% - 2.5vw);
+}
+
+.mw-identity h2 {
+  font-size: clamp(34px, 3.05vw, 62px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.mw-identity p {
+  margin-top: 0.65em;
+  color: #393939;
+  font-size: clamp(18px, 1.55vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.mw-philosophy h3 {
+  font-size: clamp(28px, 2.42vw, 50px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.mw-principles {
+  list-style: none;
+  display: grid;
+  gap: clamp(14px, 1.15vw, 25px);
+  margin-top: clamp(35px, 2.7vw, 60px);
+}
+
+.mw-principles li {
+  display: grid;
+  grid-template-columns: 2.4em auto;
+  align-items: baseline;
+  font-size: clamp(21px, 1.88vw, 38px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+
+.mw-number {
+  font-family: "Space Mono", monospace;
+  color: var(--blue);
+  font-size: 0.76em;
+  letter-spacing: -0.04em;
+}
+
+.mw-feedback {
+  position: relative;
+  display: inline-block;
+}
+
+.mw-feedback-line {
+  width: 102%;
+  height: 0.35em;
+  left: -1%;
+  bottom: -0.22em;
+}
+
+.mw-divider {
+  width: 100%;
+  height: 1px;
+  background: #b9b9b9;
+  margin-top: clamp(55px, 5.1vw, 105px);
+  transform-origin: left center;
+}
+
+.mw-footer {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  padding-top: clamp(28px, 2.3vw, 48px);
+  font-size: clamp(15px, 1.16vw, 24px);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+
+.mw-company {
+  color: #393939;
+  max-width: 29em;
+}
+
+.mw-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85em;
+}
+
+.mw-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: #111;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.mw-contact a span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.mw-contact a:hover {
+  color: var(--blue);
+}
+
+.mw-contact a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+}
+
+.mw-link-arrow {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  transition: transform 0.25s ease;
+}
+
+.mw-contact a:hover .mw-link-arrow {
+  transform: translate(3px, -3px);
+}
+
+.mw-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2em;
+  row-gap: 0.5em;
+  font-size: 0.92em;
+}
+
+.mw-reveal {
+  will-change: opacity, transform;
+}
+
+/* ==========================================
+   FIGMA SELECTION CORNERS
+========================================== */
+
+.mw-selection-frame {
+  position: absolute;
+  inset: -48px -40px -36px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+
+.mw-corner {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-color: var(--blue);
+  border-style: solid;
+  border-width: 0;
+}
+
+.mw-corner::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1.4px solid var(--blue);
+}
+
+.mw-corner-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.mw-corner-tl::after {
+  top: -4px;
+  left: -4px;
+}
+
+.mw-corner-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.mw-corner-tr::after {
+  top: -4px;
+  right: -4px;
+}
+
+.mw-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.mw-corner-bl::after {
+  bottom: -4px;
+  left: -4px;
+}
+
+.mw-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.mw-corner-br::after {
+  bottom: -4px;
+  right: -4px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .mw-copy {
+    font-size: clamp(26px, 3vw, 34px);
+  }
+
+  .mw-profile {
+    width: 83%;
+  }
+
+  .mw-profile-main {
+    grid-template-columns: 39% 61%;
+  }
+
+  .mw-identity h2 {
+    font-size: 3.5vw;
+  }
+
+  .mw-identity p {
+    font-size: 1.8vw;
+  }
+
+  .mw-philosophy h3 {
+    font-size: 2.8vw;
+  }
+
+  .mw-principles li {
+    font-size: 2.15vw;
+  }
+
+  .mw-footer {
+    grid-template-columns: 52% 48%;
+  }
+
+  .mw-company {
+    padding-right: 2em;
+  }
+
+  .mw-links {
+    column-gap: 1.2em;
+  }
+
+  .mw-selection-frame {
+    inset: -38px -25px -28px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  #mw-story {
+    height: 650svh;
+  }
+
+  .mw-copy {
+    font-size: clamp(21px, 6.45vw, 32px);
+    letter-spacing: -0.055em;
+  }
+
+  .mw-hand {
+    font-size: 0.83em;
+  }
+
+  .mw-ask {
+    left: 36%;
+    top: -40%;
+  }
+
+  .mw-ask-arrow {
+    left: 54%;
+    top: -23%;
+    width: 2.65em;
+    height: 3.5em;
+  }
+
+  .mw-think {
+    right: auto;
+    left: -2%;
+    top: -65%;
+  }
+
+  .mw-think-arrow {
+    right: 100%;
+    top: -43%;
+    width: 1.15em;
+    height: 5.7em;
+  }
+
+  .mw-real {
+    left: 0;
+    top: 127%;
+  }
+
+  .mw-real-arrow {
+    top: 103%;
+    height: 1.7em;
+  }
+
+  .mw-pointer-icon {
+    width: 21px;
+  }
+
+  .mw-pointer-name {
+    font-size: 12px;
+    top: 15px;
+    left: 15px;
+    border-radius: 4px;
+  }
+
+  .mw-dotted-canvas {
+    --dot-radius: 145px;
+  }
+
+  .mw-profile {
+    width: 86%;
+    transform: none;
+  }
+
+  .mw-profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(30px, 5svh, 48px);
+  }
+
+  .mw-identity {
+    align-self: flex-start;
+    padding-top: clamp(57px, 9svh, 90px);
+  }
+
+  .mw-signature {
+    top: 0;
+    bottom: auto;
+    font-size: 25px;
+  }
+
+  .mw-signature-arrow {
+    left: 45px;
+    top: 27px;
+    bottom: auto;
+    height: clamp(28px, 5svh, 49px);
+    width: 26px;
+  }
+
+  .mw-identity h2 {
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+
+  .mw-identity p {
+    margin-top: 0.35em;
+    font-size: clamp(15px, 4.2vw, 20px);
+  }
+
+  .mw-philosophy h3 {
+    font-size: clamp(21px, 5.7vw, 29px);
+  }
+
+  .mw-philosophy h3 br {
+    display: none;
+  }
+
+  .mw-principles {
+    margin-top: 24px;
+    gap: 14px;
+  }
+
+  .mw-principles li {
+    grid-template-columns: 2.1em auto;
+    font-size: clamp(16px, 4.25vw, 22px);
+  }
+
+  .mw-divider {
+    margin-top: clamp(25px, 4svh, 45px);
+  }
+
+  .mw-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 22px;
+    font-size: clamp(13px, 3.5vw, 16px);
+  }
+
+  .mw-company {
+    padding-right: 0;
+  }
+
+  .mw-company br {
+    display: none;
+  }
+
+  .mw-contact {
+    gap: 10px;
+  }
+
+  .mw-links {
+    column-gap: 1.3em;
+    font-size: 0.95em;
+  }
+
+  .mw-selection-frame {
+    inset: -20px -14px;
+  }
+
+  .mw-corner {
+    width: 12px;
+    height: 12px;
+  }
+
+  .mw-corner::after {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 680px) {
+  .mw-profile-main {
+    gap: 20px;
+  }
+
+  .mw-identity {
+    padding-top: 54px;
+  }
+
+  .mw-identity h2 {
+    font-size: 27px;
+  }
+
+  .mw-identity p {
+    font-size: 14px;
+  }
+
+  .mw-philosophy h3 {
+    font-size: 19px;
+  }
+
+  .mw-principles {
+    margin-top: 15px;
+    gap: 9px;
+  }
+
+  .mw-principles li {
+    font-size: 15px;
+  }
+
+  .mw-divider {
+    margin-top: 20px;
+  }
+
+  .mw-footer {
+    padding-top: 15px;
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .mw-profile {
+    width: 84%;
+    transform: none;
+  }
+
+  .mw-profile-main {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    gap: 0;
+  }
+
+  .mw-identity {
+    align-self: center;
+    padding-top: 28px;
+  }
+
+  .mw-identity h2 {
+    font-size: 3.4vw;
+  }
+
+  .mw-identity p {
+    font-size: 1.8vw;
+  }
+
+  .mw-signature {
+    top: -30px;
+    bottom: auto;
+    font-size: 2.8vw;
+  }
+
+  .mw-signature-arrow {
+    top: -8px;
+    left: 5vw;
+    height: 30px;
+    width: 20px;
+    bottom: auto;
+  }
+
+  .mw-philosophy h3 {
+    font-size: 2.7vw;
+  }
+
+  .mw-principles {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .mw-principles li {
+    font-size: 2vw;
+  }
+
+  .mw-divider {
+    margin-top: 24px;
+  }
+
+  .mw-footer {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    padding-top: 15px;
+    gap: 0;
+    font-size: 1.5vw;
+  }
+
+  .mw-copy {
+    font-size: min(3vw, 5.6svh);
+  }
+
+  .mw-selection-frame {
+    inset: -30px -20px -18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="mw-story" aria-label="Aviraj Sharma, Director at MW Futuretech">
+
+  <div class="mw-stage">
+
+    <!-- CURSOR-FOLLOWING DOT GRID -->
+
+    <div class="mw-dotted-canvas" aria-hidden="true"></div>
+
+    <!-- FIRST SECTION -->
+
+    <div class="mw-screen mw-intro">
+
+      <div class="mw-copy">
+
+        <div class="mw-line">
+          Aviraj Sharma brings
+        </div>
+
+        <div class="mw-line">
+          together <span class="mw-word mw-select" id="mwResearch">research<svg
+            class="mw-ink mw-research-line"
+            viewBox="0 0 120 8"
+            preserveAspectRatio="none"
+            aria-hidden="true">
+            <path
+              id="mwResearchPath"
+              d="M2 4 C31 3.5 80 3.2 118 4.5"/>
+          </svg></span>, <span class="mw-select" id="mwDesign">design</span>
+        </div>
+
+        <div class="mw-line">
+          <span class="mw-select" id="mwThinking">thinking</span>, and technical
+        </div>
+
+        <div class="mw-line" id="mwIdeas">
+          delivery so ambitious ideas
+        </div>
+
+        <div class="mw-line">
+          can move from concept to
+        </div>
+
+        <div class="mw-line">
+          <span class="mw-word mw-select" id="mwProduct">product<svg
+            class="mw-ink mw-circle"
+            viewBox="0 0 140 56"
+            preserveAspectRatio="none"
+            aria-hidden="true">
+            <path
+              id="mwCirclePath"
+              d="M122 12
+                 C101 -1 53 -1 25 9
+                 C-5 19 -5 37 22 47
+                 C46 57 102 55 126 42
+                 C149 30 135 14 111 8
+                 C91 3 72 4 61 5"/>
+          </svg></span> with intent.
+        </div>
+
+        <!-- RESEARCH ANNOTATION -->
+
+        <span class="mw-hand mw-ask" aria-hidden="true">
+          Ask better questions.
+        </span>
+
+        <svg
+          class="mw-ink mw-ask-arrow"
+          viewBox="0 0 110 80"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+          <path
+            id="mwAskPath"
+            d="M105 3 C76 12 34 40 9 70"/>
+          <path
+            class="mw-tip"
+            id="mwAskTip"
+            d="M3 78 L8 62 L12 70 L20 73 Z"/>
+        </svg>
+
+        <!-- DESIGN THINKING ANNOTATION -->
+
+        <span class="mw-hand mw-think" aria-hidden="true">
+          Think differently.
+        </span>
+
+        <svg
+          class="mw-ink mw-think-arrow"
+          viewBox="0 0 34 20"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+          <path
+            id="mwThinkPath"
+            d="M1 12 Q15 10 26 10"/>
+          <path
+            class="mw-tip"
+            id="mwThinkTip"
+            d="M33 10 L21 3 L22 17 Z"/>
+        </svg>
+
+        <!-- PRODUCT ANNOTATION -->
+
+        <span class="mw-hand mw-real" aria-hidden="true">
+          Make it real.
+        </span>
+
+        <svg
+          class="mw-ink mw-real-arrow"
+          viewBox="0 0 25 40"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+          <path
+            id="mwRealPath"
+            d="M17 38 Q12 24 12 9"/>
+          <path
+            class="mw-tip"
+            id="mwRealTip"
+            d="M12 1 L5 14 L12 11 L19 14 Z"/>
+        </svg>
+
+      </div>
+
+    </div>
+
+    <!-- SECOND SECTION -->
+
+    <div class="mw-screen mw-outro" aria-hidden="true" inert>
+
+      <div class="mw-profile">
+
+        <!-- TEMPORARY FIGMA SELECTION HANDLES -->
+
+        <div class="mw-selection-frame" aria-hidden="true">
+          <span class="mw-corner mw-corner-tl"></span>
+          <span class="mw-corner mw-corner-tr"></span>
+          <span class="mw-corner mw-corner-bl"></span>
+          <span class="mw-corner mw-corner-br"></span>
+        </div>
+
+        <div class="mw-profile-content">
+
+          <div class="mw-profile-main">
+
+            <div class="mw-identity">
+
+              <span class="mw-hand mw-signature" aria-hidden="true">
+                Make it real.
+              </span>
+
+              <svg
+                class="mw-ink mw-signature-arrow"
+                viewBox="0 0 55 105"
+                preserveAspectRatio="none"
+                aria-hidden="true">
+                <path
+                  id="mwSignaturePath"
+                  d="M4 3 C28 29 40 60 40 92"/>
+                <path
+                  class="mw-tip"
+                  id="mwSignatureTip"
+                  d="M40 103 L31 84 L40 88 L49 83 Z"/>
+              </svg>
+
+              <h2 class="mw-reveal">Aviraj Sharma</h2>
+
+              <p class="mw-reveal">
+                Director, MW Futuretech
+              </p>
+
+            </div>
+
+            <div class="mw-philosophy">
+
+              <h3 class="mw-reveal">
+                At MW Futuretech, we build systems<br>
+                that adapt as markets change.
+              </h3>
+
+              <ol class="mw-principles">
+
+                <li class="mw-reveal">
+                  <span class="mw-number" aria-hidden="true">01</span>
+                  <span>
+                    Shorter <span class="mw-feedback">feedback loops<svg
+                      class="mw-ink mw-feedback-line"
+                      viewBox="0 0 250 12"
+                      preserveAspectRatio="none"
+                      aria-hidden="true">
+                      <path
+                        id="mwFeedbackPath"
+                        d="M2 4 C60 2 161 5 248 7"/>
+                    </svg></span>
+                  </span>
+                </li>
+
+                <li class="mw-reveal">
+                  <span class="mw-number" aria-hidden="true">02</span>
+                  <span>Sharper product decisions</span>
+                </li>
+
+                <li class="mw-reveal">
+                  <span class="mw-number" aria-hidden="true">03</span>
+                  <span>More thoughtful digital experiences</span>
+                </li>
+
+              </ol>
+
+            </div>
+
+          </div>
+
+          <div class="mw-divider"></div>
+
+          <div class="mw-footer">
+
+            <p class="mw-company mw-reveal">
+              MW Futuretech is a brand of Mushroom World FutureTech<br>
+              Private Limited, part of Mushroom World Group.
+            </p>
+
+            <div class="mw-contact mw-reveal">
+
+              <a href="mailto:info@mwfuturetech.com">
+                <span>info@mwfuturetech.com</span>
+                <span class="mw-link-arrow">↗</span>
+              </a>
+
+              <div class="mw-links">
+
+                <a href="/products">
+                  <span>Products</span>
+                  <span class="mw-link-arrow">↗</span>
+                </a>
+
+                <a href="/services">
+                  <span>Software &amp; AI</span>
+                  <span class="mw-link-arrow">↗</span>
+                </a>
+
+                <a href="/contact">
+                  <span>Enquiry form</span>
+                  <span class="mw-link-arrow">↗</span>
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CENTER CLICK EFFECT -->
+
+    <div class="mw-ripple" aria-hidden="true"></div>
+    <div class="mw-click-dot" aria-hidden="true"></div>
+
+    <!-- SHARED AVIRAJ CURSOR -->
+
+    <div class="mw-pointer" aria-hidden="true">
+
+      <svg class="mw-pointer-icon" viewBox="0 0 30 30">
+        <path
+          d="M2 2 L27 12 L15.3 15.4 L10.7 27 Z"
+          fill="#1037f5"
+          stroke="#ffffff"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+      </svg>
+
+      <div class="mw-pointer-name">
+        Aviraj Sharma
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(() => {
+
+  const root = document.querySelector("#mw-story");
+
+  const $ = selector => root.querySelector(selector);
+  const $$ = selector => [...root.querySelectorAll(selector)];
+
+  const stage = $(".mw-stage");
+  const intro = $(".mw-intro");
+  const outro = $(".mw-outro");
+  const copy = $(".mw-copy");
+  const lines = $$(".mw-line");
+
+  const pointer = $(".mw-pointer");
+  const pointerName = $(".mw-pointer-name");
+
+  const canvas = $(".mw-dotted-canvas");
+  const ripple = $(".mw-ripple");
+  const clickDot = $(".mw-click-dot");
+
+  const selectionFrame = $(".mw-selection-frame");
+  const profileContent = $(".mw-profile-content");
+
+  const divider = $(".mw-divider");
+  const reveals = $$(".mw-reveal");
+
+  const ask = $(".mw-ask");
+  const think = $(".mw-think");
+  const real = $(".mw-real");
+  const signature = $(".mw-signature");
+
+  const researchWord = $("#mwResearch");
+  const designWord = $("#mwDesign");
+  const thinkingWord = $("#mwThinking");
+  const productWord = $("#mwProduct");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  const clamp = (value, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, value));
+
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  const range = (value, start, end) =>
+    clamp((value - start) / (end - start));
+
+  const smooth = t => t * t * (3 - 2 * t);
+
+  const ease = (value, start, end) =>
+    smooth(range(value, start, end));
+
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  const point = (x, y) => ({ x, y });
+
+  const between = (a, b, t) => ({
+    x: mix(a.x, b.x, t),
+    y: mix(a.y, b.y, t)
+  });
+
+  const paths = {};
+
+  let W = 0;
+  let H = 0;
+  let mobile = false;
+  let positions = {};
+
+  let current = 0;
+  let target = 0;
+  let animationFrame = null;
+  let previousTime = 0;
+
+  let clickStart = null;
+  let clickElapsed = 0;
+  let clickComplete = false;
+
+  let cachedLabelWidth = 120;
+
+  const CLICK_POINT = 0.735;
+  const CLICK_DURATION = 700;
+
+  /* ==========================================
+     SETUP SVG DRAWING
+  ========================================== */
+
+  $$(".mw-ink path:not(.mw-tip)").forEach(path => {
+    const length = path.getTotalLength();
+
+    paths[path.id] = { path, length };
+
+    path.style.strokeDasharray = length;
+    path.style.strokeDashoffset = length;
+    path.style.opacity = 0;
+  });
+
+  function draw(id, progress) {
+    const item = paths[id];
+    const t = clamp(progress);
+
+    item.path.style.strokeDashoffset =
+      item.length * (1 - t);
+
+    item.path.style.opacity = t > 0 ? 1 : 0;
+  }
+
+  function showTip(id, progress) {
+    $("#" + id).style.opacity = clamp(progress);
+  }
+
+  function write(element, progress) {
+    const t = clamp(progress);
+
+    element.style.opacity = clamp(t * 9);
+
+    element.style.clipPath =
+      `inset(-15% ${(1 - t) * 105}% -20% -5%)`;
+  }
+
+  /* ==========================================
+     TEMPORARY WORD SELECTION
+  ========================================== */
+
+  function selectWord(
+    element,
+    progress,
+    start,
+    selected,
+    fadeStart,
+    fadeEnd
+  ) {
+    const amount = ease(progress, start, selected);
+
+    const visibility =
+      ease(progress, start, start + 0.003) *
+      (1 - ease(progress, fadeStart, fadeEnd));
+
+    const edge =
+      ease(progress, start, start + 0.003) *
+      (1 - ease(progress, selected, selected + 0.005));
+
+    element.style.setProperty(
+      "--selection-width",
+      `${amount * 108}%`
+    );
+
+    element.style.setProperty(
+      "--selection-opacity",
+      visibility
+    );
+
+    element.style.setProperty(
+      "--selection-edge",
+      edge
+    );
+  }
+
+  /* ==========================================
+     MEASURE CURSOR DESTINATIONS
+  ========================================== */
+
+  function getBox(element) {
+    const rect = element.getBoundingClientRect();
+    const base = stage.getBoundingClientRect();
+
+    return {
+      x: rect.left - base.left,
+      y: rect.top - base.top,
+      w: rect.width,
+      h: rect.height
+    };
+  }
+
+  function measure() {
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+
+    mobile = W <= 700 && H > W;
+
+    cachedLabelWidth = pointerName.offsetWidth;
+
+    const savedIntro = intro.style.transform;
+    const savedProfile = profileContent.style.transform;
+
+    intro.style.transform = "none";
+    profileContent.style.transform = "none";
+
+    const oldLines = lines.map(line => {
+      const previous = line.style.transform;
+
+      line.style.transform = "none";
+
+      return previous;
+    });
+
+    const oldReveals = reveals.map(element => {
+      const previous = element.style.transform;
+
+      element.style.transform = "none";
+
+      return previous;
+    });
+
+    const research = getBox(researchWord);
+    const design = getBox(designWord);
+    const thinking = getBox(thinkingWord);
+    const product = getBox(productWord);
+    const ideas = getBox($("#mwIdeas"));
+
+    const paragraph = getBox(copy);
+    const feedback = getBox($(".mw-feedback"));
+
+    const askBox = getBox(ask);
+    const thinkBox = getBox(think);
+    const realBox = getBox(real);
+    const signatureBox = getBox(signature);
+
+    positions = {
+      enter: point(
+        Math.min(
+          W - cachedLabelWidth - 35,
+          paragraph.x + paragraph.w + 90
+        ),
+        paragraph.y - 35
+      ),
+
+      researchSelectStart: point(
+        research.x,
+        research.y + research.h * 0.55
+      ),
+
+      researchSelectEnd: point(
+        research.x + research.w,
+        research.y + research.h * 0.55
+      ),
+
+      researchStart: point(
+        research.x,
+        research.y + research.h
+      ),
+
+      researchEnd: point(
+        research.x + research.w,
+        research.y + research.h
+      ),
+
+      designStart: point(
+        design.x,
+        design.y + design.h * 0.55
+      ),
+
+      designEnd: point(
+        design.x + design.w,
+        design.y + design.h * 0.55
+      ),
+
+      thinkingStart: point(
+        thinking.x,
+        thinking.y + thinking.h * 0.55
+      ),
+
+      thinkingEnd: point(
+        thinking.x + thinking.w,
+        thinking.y + thinking.h * 0.55
+      ),
+
+      productStart: point(
+        product.x,
+        product.y + product.h * 0.55
+      ),
+
+      productEnd: point(
+        product.x + product.w,
+        product.y + product.h * 0.55
+      ),
+
+      askStart: point(
+        askBox.x,
+        askBox.y + askBox.h * 0.7
+      ),
+
+      askEnd: point(
+        askBox.x + askBox.w,
+        askBox.y + askBox.h * 0.7
+      ),
+
+      thinkStart: point(
+        thinkBox.x,
+        thinkBox.y + thinkBox.h * 0.7
+      ),
+
+      thinkEnd: point(
+        thinkBox.x + thinkBox.w,
+        thinkBox.y + thinkBox.h * 0.7
+      ),
+
+      realStart: point(
+        realBox.x,
+        realBox.y + realBox.h * 0.7
+      ),
+
+      realEnd: point(
+        realBox.x + realBox.w,
+        realBox.y + realBox.h * 0.7
+      ),
+
+      rest: mobile
+        ? point(
+            Math.min(
+              W - cachedLabelWidth - 30,
+              paragraph.x + paragraph.w * 0.68
+            ),
+            paragraph.y + paragraph.h + 24
+          )
+        : point(
+            Math.min(
+              W - cachedLabelWidth - 35,
+              ideas.x + ideas.w + 20
+            ),
+            ideas.y + 10
+          ),
+
+      down: point(
+        W * (mobile ? 0.57 : 0.56),
+        H * 0.76
+      ),
+
+      center: point(W * 0.5, H * 0.5),
+
+      signatureStart: point(
+        signatureBox.x,
+        signatureBox.y + signatureBox.h * 0.65
+      ),
+
+      signatureEnd: point(
+        signatureBox.x + signatureBox.w,
+        signatureBox.y + signatureBox.h * 0.65
+      ),
+
+      feedbackStart: point(
+        feedback.x,
+        feedback.y + feedback.h + 5
+      ),
+
+      feedbackEnd: point(
+        feedback.x + feedback.w,
+        feedback.y + feedback.h + 5
+      ),
+
+      final: point(
+        Math.min(
+          W - cachedLabelWidth - 30,
+          feedback.x + feedback.w + (mobile ? 8 : W * 0.025)
+        ),
+        feedback.y + (mobile ? -24 : 0)
+      ),
+
+      paragraph
+    };
+
+    intro.style.transform = savedIntro;
+    profileContent.style.transform = savedProfile;
+
+    lines.forEach((line, i) => {
+      line.style.transform = oldLines[i];
+    });
+
+    reveals.forEach((element, i) => {
+      element.style.transform = oldReveals[i];
+    });
+
+    const thinkSvg = $(".mw-think-arrow");
+    const thinkPath = $("#mwThinkPath");
+
+    if (mobile) {
+      thinkSvg.setAttribute("viewBox", "0 0 34 120");
+
+      thinkPath.setAttribute(
+        "d",
+        "M28 2 C2 22 2 87 27 112"
+      );
+
+      $("#mwThinkTip").setAttribute(
+        "d",
+        "M33 118 L19 113 L28 109 L29 101 Z"
+      );
+    } else {
+      thinkSvg.setAttribute("viewBox", "0 0 34 20");
+
+      thinkPath.setAttribute(
+        "d",
+        "M1 12 Q15 10 26 10"
+      );
+
+      $("#mwThinkTip").setAttribute(
+        "d",
+        "M33 10 L21 3 L22 17 Z"
+      );
+    }
+
+    paths.mwThinkPath.length = thinkPath.getTotalLength();
+
+    thinkPath.style.strokeDasharray =
+      paths.mwThinkPath.length;
+  }
+
+  /* ==========================================
+     CURSOR FOLLOWS SVG STROKES
+  ========================================== */
+
+  function pathPoint(id, progress) {
+    const { path, length } = paths[id];
+
+    const location = path.getPointAtLength(
+      length * clamp(progress)
+    );
+
+    const matrix = path.getScreenCTM();
+
+    if (!matrix) return positions.center;
+
+    const result = new DOMPoint(
+      location.x,
+      location.y
+    ).matrixTransform(matrix);
+
+    const rect = stage.getBoundingClientRect();
+
+    return point(
+      result.x - rect.left,
+      result.y - rect.top
+    );
+  }
+
+  function move(a, b, progress, start, end, arc = 0) {
+    const t = ease(progress, start, end);
+    const position = between(a, b, t);
+
+    position.y -= Math.sin(Math.PI * t) * arc;
+
+    return position;
+  }
+
+  function handwriting(a, b, progress, start, end) {
+    const t = range(progress, start, end);
+
+    const position = between(a, b, t);
+
+    position.y +=
+      Math.sin(t * Math.PI * 10) *
+      Math.sin(t * Math.PI) * 1.7;
+
+    return position;
+  }
+
+  /* ==========================================
+     CREATION EFFECT — REAL MILLISECOND TIMING
+  ========================================== */
+
+  function renderCreation(ms) {
+    const press = ease(ms, 0, 80);
+    const release = ease(ms, 80, 200);
+
+    const compression =
+      1 - 0.23 * (press - release);
+
+    /* 80ms — Ripple */
+
+    const rippleProgress = range(ms, 80, 490);
+
+    ripple.style.opacity =
+      ms >= 80 && ms < 490
+        ? 0.65 * (1 - rippleProgress)
+        : 0;
+
+    ripple.style.transform =
+      `translate(-50%, -50%)
+       scale(${easeOut(rippleProgress) * 1.3})`;
+
+    clickDot.style.opacity =
+      ms >= 80 && ms < 310
+        ? 0.28 * (1 - range(ms, 80, 310))
+        : 0;
+
+    clickDot.style.transform =
+      `translate(-50%, -50%)
+       scale(${0.5 + range(ms, 80, 310) * 2.4})`;
+
+    /* 150ms — Four selection corners */
+
+    const frameIn = ease(ms, 150, 245);
+    const frameOut = ease(ms, 500, 550);
+
+    selectionFrame.style.opacity =
+      frameIn * (1 - frameOut);
+
+    selectionFrame.style.transform =
+      `scale(${0.945 + frameIn * 0.055})`;
+
+    /* 300ms — Profile switches on */
+
+    const appearance = ease(ms, 300, 540);
+
+    profileContent.style.opacity = appearance;
+
+    profileContent.style.transform =
+      `scale(${0.975 + appearance * 0.025})`;
+
+    profileContent.style.filter =
+      appearance >= 1
+        ? "none"
+        : `blur(${(1 - appearance) * 5}px)`;
+
+    const delays = [
+      300, 330, 310, 345,
+      370, 395, 425, 440
+    ];
+
+    reveals.forEach((element, i) => {
+      const start = delays[i] || 300;
+      const t = ease(ms, start, start + 165);
+
+      element.style.opacity = t;
+
+      element.style.transform =
+        `translate3d(0, ${(1 - t) * 10}px, 0)`;
+    });
+
+    divider.style.transform =
+      `scaleX(${ease(ms, 350, 560)})`;
+
+    outro.style.visibility =
+      ms >= 150 ? "visible" : "hidden";
+
+    outro.style.pointerEvents =
+      ms >= 550 ? "auto" : "none";
+
+    outro.setAttribute(
+      "aria-hidden",
+      ms >= 300 ? "false" : "true"
+    );
+
+    outro.inert = ms < 550;
+
+    return compression;
+  }
+
+  /* ==========================================
+     COMPLETE SCROLL ANIMATION
+  ========================================== */
+
+  function render(progress) {
+    const p = progress;
+    const P = positions;
+
+    /* 01 — WHITE SCREEN TO LARGER INTRO TEXT */
+
+    lines.forEach((line, i) => {
+      const start = 0.015 + i * 0.016;
+      const t = ease(p, start, start + 0.06);
+
+      line.style.opacity = t;
+
+      line.style.transform =
+        `translate3d(0, ${(1 - t) * 26}px, 0)`;
+
+      line.style.filter =
+        t >= 1 ? "none" : `blur(${(1 - t) * 5}px)`;
+    });
+
+    /* 02 — BLUE WORD SELECTIONS */
+
+    selectWord(
+      researchWord,
+      p,
+      0.166,
+      0.188,
+      0.257,
+      0.271
+    );
+
+    selectWord(
+      designWord,
+      p,
+      0.282,
+      0.294,
+      0.365,
+      0.378
+    );
+
+    selectWord(
+      thinkingWord,
+      p,
+      0.300,
+      0.313,
+      0.365,
+      0.378
+    );
+
+    selectWord(
+      productWord,
+      p,
+      0.391,
+      0.410,
+      0.453,
+      0.468
+    );
+
+    /* 03 — HANDWRITTEN ANNOTATIONS */
+
+    write(ask, range(p, 0.201, 0.231));
+
+    draw("mwAskPath", range(p, 0.231, 0.248));
+
+    showTip("mwAskTip", range(p, 0.244, 0.249));
+
+    draw("mwResearchPath", range(p, 0.252, 0.267));
+
+    write(think, range(p, 0.324, 0.352));
+
+    draw("mwThinkPath", range(p, 0.352, 0.369));
+
+    showTip("mwThinkTip", range(p, 0.365, 0.370));
+
+    draw("mwCirclePath", range(p, 0.417, 0.457));
+
+    write(real, range(p, 0.466, 0.493));
+
+    draw("mwRealPath", range(p, 0.493, 0.510));
+
+    showTip("mwRealTip", range(p, 0.506, 0.511));
+
+    /* 04 — FIRST SECTION LEAVES */
+
+    const leave = ease(p, 0.555, 0.650);
+
+    intro.style.transform =
+      `translate3d(0, ${-leave * H * 0.95}px, 0)`;
+
+    intro.style.opacity =
+      1 - ease(p, 0.565, 0.645);
+
+    intro.style.visibility =
+      p >= 0.655 ? "hidden" : "visible";
+
+    intro.setAttribute(
+      "aria-hidden",
+      p >= 0.645 ? "true" : "false"
+    );
+
+    /* 05 — CURSOR CHOREOGRAPHY */
+
+    let position = P.enter;
+    let cursorScale = 1;
+
+    const cursorOpacity =
+      ease(p, 0.143, 0.159) *
+      (1 - ease(p, 0.940, 0.967));
+
+    if (p < 0.166) {
+
+      position = move(
+        P.enter,
+        P.researchSelectStart,
+        p, 0.145, 0.166, 20
+      );
+
+    } else if (p < 0.188) {
+
+      position = move(
+        P.researchSelectStart,
+        P.researchSelectEnd,
+        p, 0.166, 0.188
+      );
+
+    } else if (p < 0.201) {
+
+      position = move(
+        P.researchSelectEnd,
+        P.askStart,
+        p, 0.188, 0.201, 16
+      );
+
+    } else if (p < 0.231) {
+
+      position = handwriting(
+        P.askStart,
+        P.askEnd,
+        p, 0.201, 0.231
+      );
+
+    } else if (p < 0.248) {
+
+      position = pathPoint(
+        "mwAskPath",
+        range(p, 0.231, 0.248)
+      );
+
+    } else if (p < 0.252) {
+
+      position = move(
+        pathPoint("mwAskPath", 1),
+        P.researchStart,
+        p, 0.248, 0.252
+      );
+
+    } else if (p < 0.267) {
+
+      position = pathPoint(
+        "mwResearchPath",
+        range(p, 0.252, 0.267)
+      );
+
+    } else if (p < 0.282) {
+
+      position = move(
+        P.researchEnd,
+        P.designStart,
+        p, 0.267, 0.282, 10
+      );
+
+    } else if (p < 0.294) {
+
+      position = move(
+        P.designStart,
+        P.designEnd,
+        p, 0.282, 0.294
+      );
+
+    } else if (p < 0.300) {
+
+      position = move(
+        P.designEnd,
+        P.thinkingStart,
+        p, 0.294, 0.300, 10
+      );
+
+    } else if (p < 0.313) {
+
+      position = move(
+        P.thinkingStart,
+        P.thinkingEnd,
+        p, 0.300, 0.313
+      );
+
+    } else if (p < 0.324) {
+
+      position = move(
+        P.thinkingEnd,
+        P.thinkStart,
+        p, 0.313, 0.324, 25
+      );
+
+    } else if (p < 0.352) {
+
+      position = handwriting(
+        P.thinkStart,
+        P.thinkEnd,
+        p, 0.324, 0.352
+      );
+
+    } else if (p < 0.369) {
+
+      position = pathPoint(
+        "mwThinkPath",
+        range(p, 0.352, 0.369)
+      );
+
+    } else if (p < 0.391) {
+
+      position = move(
+        pathPoint("mwThinkPath", 1),
+        P.productStart,
+        p, 0.369, 0.391, 14
+      );
+
+    } else if (p < 0.410) {
+
+      position = move(
+        P.productStart,
+        P.productEnd,
+        p, 0.391, 0.410
+      );
+
+    } else if (p < 0.417) {
+
+      position = move(
+        P.productEnd,
+        pathPoint("mwCirclePath", 0),
+        p, 0.410, 0.417
+      );
+
+    } else if (p < 0.457) {
+
+      position = pathPoint(
+        "mwCirclePath",
+        range(p, 0.417, 0.457)
+      );
+
+    } else if (p < 0.466) {
+
+      position = move(
+        pathPoint("mwCirclePath", 1),
+        P.realStart,
+        p, 0.457, 0.466
+      );
+
+    } else if (p < 0.493) {
+
+      position = handwriting(
+        P.realStart,
+        P.realEnd,
+        p, 0.466, 0.493
+      );
+
+    } else if (p < 0.510) {
+
+      position = pathPoint(
+        "mwRealPath",
+        range(p, 0.493, 0.510)
+      );
+
+    } else if (p < 0.538) {
+
+      position = move(
+        pathPoint("mwRealPath", 1),
+        P.rest,
+        p, 0.510, 0.538, 26
+      );
+
+    } else if (p < 0.560) {
+
+      position = P.rest;
+
+    } else if (p < 0.630) {
+
+      position = move(
+        P.rest,
+        P.down,
+        p, 0.560, 0.630, -15
+      );
+
+    } else if (p < 0.710) {
+
+      position = move(
+        P.down,
+        P.center,
+        p, 0.630, 0.710, 12
+      );
+
+    } else if (p < 0.755) {
+
+      position = P.center;
+
+    } else if (p < 0.797) {
+
+      position = move(
+        P.center,
+        P.signatureStart,
+        p, 0.755, 0.797, 35
+      );
+
+    } else if (p < 0.836) {
+
+      position = handwriting(
+        P.signatureStart,
+        P.signatureEnd,
+        p, 0.797, 0.836
+      );
+
+    } else if (p < 0.864) {
+
+      position = pathPoint(
+        "mwSignaturePath",
+        range(p, 0.836, 0.864)
+      );
+
+    } else if (p < 0.886) {
+
+      position = move(
+        pathPoint("mwSignaturePath", 1),
+        P.feedbackStart,
+        p, 0.864, 0.886, 38
+      );
+
+    } else if (p < 0.917) {
+
+      position = pathPoint(
+        "mwFeedbackPath",
+        range(p, 0.886, 0.917)
+      );
+
+    } else {
+
+      position = move(
+        P.feedbackEnd,
+        P.final,
+        p, 0.917, 0.936, 8
+      );
+
+    }
+
+    /* 06 — CURSOR-FOLLOWING DOT GRID */
+
+    const canvasEntry = ease(p, 0.560, 0.625);
+
+    const canvasExit =
+      1 - ease(clickElapsed, 0, 150);
+
+    canvas.style.opacity =
+      canvasEntry * canvasExit;
+
+    canvas.style.setProperty(
+      "--pointer-x",
+      `${position.x}px`
+    );
+
+    canvas.style.setProperty(
+      "--pointer-y",
+      `${position.y}px`
+    );
+
+    /* 07 — CURSOR GROWS BEFORE CLICK */
+
+    const grow = ease(p, 0.570, 0.700);
+    const shrink = ease(p, 0.755, 0.800);
+
+    const growthAmount = mobile ? 0.28 : 0.48;
+
+    cursorScale =
+      1 + grow * growthAmount -
+      shrink * growthAmount;
+
+    /* 08 — TIMED CREATION EFFECT */
+
+    const compression =
+      renderCreation(clickElapsed);
+
+    cursorScale *= compression;
+
+    /* KEEP LABEL INSIDE SCREEN */
+
+    const labelSpace =
+      (cachedLabelWidth + 30) * cursorScale;
+
+    const paragraph = P.paragraph;
+
+    const cursorOnLeft =
+      position.x < paragraph.x + paragraph.w * 0.3;
+
+    const nearText =
+      p > 0.155 &&
+      p < 0.535 &&
+      position.y > paragraph.y - 12 &&
+      position.y < paragraph.y + paragraph.h;
+
+    const flip =
+      position.x + labelSpace > W - 12 ||
+      (
+        nearText &&
+        cursorOnLeft &&
+        position.x > labelSpace + 12
+      );
+
+    const above =
+      nearText &&
+      position.y > paragraph.y + paragraph.h * 0.18 &&
+      position.y < paragraph.y + paragraph.h * 0.65 &&
+      !cursorOnLeft;
+
+    pointerName.classList.toggle("mw-flip", flip);
+
+    pointerName.classList.toggle(
+      "mw-above",
+      above && position.y > 45
+    );
+
+    pointer.style.opacity = cursorOpacity;
+
+    pointer.style.transform =
+      `translate3d(${position.x}px, ${position.y}px, 0)
+       scale(${cursorScale})`;
+
+    /* 09 — SECOND SECTION ANNOTATIONS */
+
+    write(
+      signature,
+      range(p, 0.797, 0.836)
+    );
+
+    draw(
+      "mwSignaturePath",
+      range(p, 0.836, 0.864)
+    );
+
+    showTip(
+      "mwSignatureTip",
+      range(p, 0.858, 0.865)
+    );
+
+    draw(
+      "mwFeedbackPath",
+      range(p, 0.886, 0.917)
+    );
+
+    if (p >= 0.967) {
+      pointer.style.opacity = 0;
+    }
+  }
+
+  /* ==========================================
+     SCROLL ENGINE
+  ========================================== */
+
+  function readScroll() {
+    const rect = root.getBoundingClientRect();
+
+    const travel =
+      root.offsetHeight - stage.clientHeight;
+
+    target = clamp(
+      -rect.top / Math.max(1, travel)
+    );
+  }
+
+  function tick(time) {
+    const deltaTime = Math.min(
+      50,
+      time - (previousTime || time - 16.67)
+    );
+
+    previousTime = time;
+
+    /* Reset when scrolling back */
+
+    if (target < CLICK_POINT - 0.005) {
+      clickStart = null;
+      clickElapsed = 0;
+      clickComplete = false;
+    }
+
+    const difference = target - current;
+
+    const smoothing =
+      1 - Math.exp(-deltaTime / 78);
+
+    const maxStep =
+      deltaTime * 0.00038;
+
+    const next =
+      current + clamp(
+        difference * smoothing,
+        -maxStep,
+        maxStep
+      );
+
+    /*
+      Hold the cursor at the center until
+      the 700ms creation sequence finishes.
+    */
+
+    if (
+      target >= CLICK_POINT &&
+      next >= CLICK_POINT - 0.0001 &&
+      !clickComplete
+    ) {
+      current = CLICK_POINT;
+
+      if (clickStart === null) {
+        clickStart = time;
+      }
+
+      clickElapsed = clamp(
+        time - clickStart,
+        0,
+        CLICK_DURATION
+      );
+
+      if (clickElapsed >= CLICK_DURATION) {
+        clickComplete = true;
+        clickElapsed = CLICK_DURATION;
+      }
+
+    } else {
+
+      current = next;
+
+      if (Math.abs(target - current) < 0.00008) {
+        current = target;
+      }
+
+    }
+
+    if (clickComplete) {
+      clickElapsed = CLICK_DURATION;
+    }
+
+    render(current);
+
+    const stillMoving =
+      Math.abs(target - current) > 0.00001;
+
+    const stillCreating =
+      clickStart !== null && !clickComplete;
+
+    if (stillMoving || stillCreating) {
+      animationFrame = requestAnimationFrame(tick);
+    } else {
+      animationFrame = null;
+      previousTime = 0;
+    }
+  }
+
+  function schedule() {
+    if (reducedMotion.matches) return;
+
+    readScroll();
+
+    if (animationFrame === null) {
+      animationFrame = requestAnimationFrame(tick);
+    }
+  }
+
+  function resize() {
+    if (reducedMotion.matches) return;
+
+    measure();
+    readScroll();
+
+    if (target < CLICK_POINT) {
+      current = target;
+      clickStart = null;
+      clickElapsed = 0;
+      clickComplete = false;
+    } else if (clickComplete) {
+      current = target;
+      clickElapsed = CLICK_DURATION;
+    }
+
+    render(current);
+    schedule();
+  }
+
+  /* ==========================================
+     REDUCED MOTION ACCESSIBILITY
+  ========================================== */
+
+  function showReducedMotion() {
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+    }
+
+    root.style.height = "auto";
+
+    stage.style.position = "relative";
+    stage.style.height = "auto";
+    stage.style.overflow = "visible";
+
+    [intro, outro].forEach(screen => {
+      screen.style.position = "relative";
+      screen.style.minHeight = "100svh";
+      screen.style.opacity = 1;
+      screen.style.visibility = "visible";
+      screen.style.transform = "none";
+      screen.style.filter = "none";
+      screen.style.pointerEvents = "auto";
+
+      screen.setAttribute("aria-hidden", "false");
+
+      screen.inert = false;
+    });
+
+    profileContent.style.opacity = 1;
+    profileContent.style.transform = "none";
+    profileContent.style.filter = "none";
+
+    [...lines, ...reveals].forEach(element => {
+      element.style.opacity = 1;
+      element.style.transform = "none";
+      element.style.filter = "none";
+    });
+
+    [ask, think, real, signature].forEach(element => {
+      write(element, 1);
+    });
+
+    Object.keys(paths).forEach(id => {
+      draw(id, 1);
+    });
+
+    $$(".mw-tip").forEach(element => {
+      element.style.opacity = 1;
+    });
+
+    divider.style.transform = "scaleX(1)";
+
+    pointer.style.display = "none";
+    canvas.style.display = "none";
+    selectionFrame.style.display = "none";
+    ripple.style.display = "none";
+    clickDot.style.display = "none";
+  }
+
+  /* ==========================================
+     INITIALISE
+  ========================================== */
+
+  function init() {
+    measure();
+
+    if (reducedMotion.matches) {
+      showReducedMotion();
+      return;
+    }
+
+    readScroll();
+
+    current = target;
+
+    if (current >= CLICK_POINT) {
+      clickComplete = true;
+      clickElapsed = CLICK_DURATION;
+    }
+
+    render(current);
+
+    window.addEventListener(
+      "scroll",
+      schedule,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "resize",
+      resize,
+      { passive: true }
+    );
+
+    window.addEventListener("pageshow", resize);
+
+    if (document.fonts) {
+      document.fonts.ready.then(resize);
+    }
+  }
+
+  init();
+
+})();
+</script>
+
+</body>
+</html>

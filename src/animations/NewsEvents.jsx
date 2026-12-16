@@ -2,6 +2,31 @@ import { useEffect, useRef, useState } from 'react'
 import NewsJournal from './NewsJournal'
 import './NewsEvents.css'
 
+// The last usable frame still shows the hands. Cache the compressed files so
+// remounts share downloads without keeping the decoded bitmaps in memory.
+const LAST_HANDS_FRAME = 48
+let frameDownloads
+
+function downloadScrollFrames() {
+  frameDownloads ??= (async () => {
+    const response = await fetch('/videos/hands-frames/manifest.json')
+    if (!response.ok) throw new Error('Could not load the hero frame manifest')
+    const { count } = await response.json()
+    const downloads = Array.from({ length: Math.min(count, LAST_HANDS_FRAME + 1) }, async (_, index) => {
+      const name = String(index).padStart(3, '0')
+      const frame = await fetch(`/videos/hands-frames/${name}.png`)
+      if (!frame.ok) throw new Error(`Could not load hero frame ${name}`)
+      return frame.blob()
+    })
+    Promise.all(downloads).catch(() => { frameDownloads = undefined })
+    return downloads
+  })().catch(error => {
+    frameDownloads = undefined
+    throw error
+  })
+  return frameDownloads
+}
+
 /**
  * Sticky hero where the human/robot handshake plays once, then scrubs on scroll.
  *
@@ -43,9 +68,6 @@ export default function NewsEvents() {
     if (!ctx) return cancelIntro
     // The fingertips reach their closest point at this frame in the supplied clip.
     const contactTime = 3.65
-    // The supplied frame sequence and the clip itself both end on blank frames,
-    // so scrubbing stops on the last frame that still shows the hands.
-    const LAST_HANDS_FRAME = '048'
     let phase = 'approach'
     let started = false
     let holdScroll = 0
@@ -54,20 +76,15 @@ export default function NewsEvents() {
     let scrollFrames = []
     let lastScrollFrame = -1
     let scrubPending = false
-    // Decode the departure once; scrolling only draws already decoded bitmaps.
-    // The supplied frames already carry an alpha channel with the studio white
-    // removed, so no per-frame pixel work is needed at all.
     const prepareFrames = async () => {
-      const response = await fetch('/videos/hands-frames/manifest.json')
-      const { count } = await response.json()
-      const decoded = await Promise.all(Array.from({ length: count }, async (_, index) => {
-        const name = String(index).padStart(3, '0')
-        if (name > LAST_HANDS_FRAME) return null
-        const frame = await fetch('/videos/hands-frames/' + name + '.png')
-        return createImageBitmap(await frame.blob())
+      const downloads = await downloadScrollFrames()
+      if (disposed) return
+      const decoded = await Promise.allSettled(downloads.map(async download => {
+        const blob = await download
+        return disposed ? null : createImageBitmap(blob)
       }))
-      const usable = decoded.filter(Boolean)
-      if (disposed) usable.forEach(image => image.close())
+      const usable = decoded.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : [])
+      if (disposed || usable.length !== downloads.length) usable.forEach(image => image.close())
       else {
         scrollFrames = usable
         setScrubReady(true)
