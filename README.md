@@ -138,3 +138,16 @@ Reviewed notes from MW Futuretech Editorial, each with worked examples and prima
 - [Test the shipped journey, not just the new lockfile](https://www.mwfuturetech.com/news-events/dependency-updates-test-the-shipped-path)
 - [A restore test should end with usable business work](https://www.mwfuturetech.com/news-events/backup-restore-business-workflow-rehearsal)
 - [The next page needs an ordering contract](https://www.mwfuturetech.com/news-events/pagination-ordering-changing-record-lists)
+
+## Engineering reading — 16 December 2026
+
+Practical interface and reliability guides from MW Futuretech Editorial:
+
+- [A booking needs a shared moment, not just a time label](https://www.mwfuturetech.com/news-events/appointment-time-zone-contract)
+- [A familiar number still needs its unit and meaning](https://www.mwfuturetech.com/news-events/localized-numbers-units-product-contract)
+- [Signing out should end the session’s authority](https://www.mwfuturetech.com/news-events/logout-session-revocation-shared-devices)
+- [An API schema change needs a consumer-side review](https://www.mwfuturetech.com/news-events/api-schema-change-client-compatibility)
+- [A browser update should protect unfinished work](https://www.mwfuturetech.com/news-events/service-worker-update-unsaved-work)
+- [Search permissions must survive indexing and replay](https://www.mwfuturetech.com/news-events/search-index-permission-change-lifecycle)
+- [A reliability percentage needs an honest denominator](https://www.mwfuturetech.com/news-events/service-objectives-denominator-user-journey)
+- [A chart needs an explanation people can inspect](https://www.mwfuturetech.com/news-events/chart-summary-data-table-equivalent)

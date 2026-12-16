@@ -1,0 +1,49 @@
+{
+  "checkedDate": "2026-12-16",
+  "property": "https://www.mwfuturetech.com/",
+  "source": "Authenticated Chrome using company account",
+  "performance": {
+    "selection": "3 months",
+    "availableChartDates": "2026-12-07 to 2026-12-14",
+    "clicks": 9,
+    "impressions": 133,
+    "ctr": "6.8%",
+    "aggregateAveragePosition": 8.2,
+    "avirajQuery": {
+      "query": "aviraj sharma",
+      "clicks": 0,
+      "impressions": 5
+    }
+  },
+  "indexingOverview": {
+    "indexed": 21,
+    "notIndexed": 32
+  },
+  "fieldCoreWebVitals": "No data on mobile or desktop",
+  "sitemaps": [
+    {
+      "path": "/sitemap-pages.xml",
+      "status": "Success",
+      "discovered": 21,
+      "lastRead": "2026-12-14"
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": "Success",
+      "discovered": 25,
+      "lastRead": "2026-12-15"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": "Success",
+      "discovered": 46,
+      "lastRead": "2026-12-15"
+    }
+  ],
+  "exactSecondaryRemoval": {
+    "url": "https://www.mwfuturetech.com/director/shakeel-jamadar",
+    "requested": "2026-12-09",
+    "status": "Temporarily removed"
+  },
+  "limits": "Before publication today; sitemap discovery is delayed, not proof of indexing. Aggregate average position is not a rank for the director query. No broader removal or keyword variant page created."
+}
