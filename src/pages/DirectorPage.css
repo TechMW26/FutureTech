@@ -1,0 +1,11 @@
+#root:has(.page-live > .aviraj-director-page) {
+  --director-page-background: #f1efed;
+  --page-footer-background: var(--director-page-background);
+}
+
+.aviraj-director-page,
+.aviraj-director-page #mw-story,
+.aviraj-director-page .mw-stage,
+#root:has(.page-live > .aviraj-director-page) .site-footer__card {
+  background-color: var(--director-page-background);
+}

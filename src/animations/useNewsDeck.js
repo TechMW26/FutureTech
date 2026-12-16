@@ -27,28 +27,41 @@ export default function useNewsDeck(itemCount, resetKey) {
     let frame = 0, last = 0, current = 0, target = 0
     let distance = 600, stickyTop = 90, stageHeight = 560, enabled = false
     const groups = batches.current.slice(0, pageCount)
+    const paintedPoses = []
+    let paintedFront = -1
     active.current = 0
 
-    const resetGroups = () => groups.forEach(group => {
-      if (!group) return
-      group.removeAttribute('style'); group.inert = false
-      group.removeAttribute('aria-hidden'); group.classList.remove('is-behind')
-    })
+    const resetGroups = () => {
+      paintedPoses.length = 0
+      paintedFront = -1
+      groups.forEach(group => {
+        if (!group) return
+        group.removeAttribute('style'); group.inert = false
+        group.removeAttribute('aria-hidden'); group.classList.remove('is-behind')
+      })
+    }
     const apply = () => {
       if (!enabled) return
       const front = Math.min(pageCount - 1, Math.max(0, Math.floor(current + .52)))
       groups.forEach((group, index) => {
         if (!group) return
         const pose = newsBatchPose(current, index, stageHeight)
-        group.style.transform = `translate3d(0, ${pose.y}px, ${pose.z}px) scale(${pose.scale})`
-        group.style.opacity = String(pose.opacity)
-        group.style.zIndex = String(index + 1)
-        group.style.setProperty('--batch-blur', `${pose.blur}px`)
-        group.style.pointerEvents = front === index ? 'auto' : 'none'
-        group.inert = front !== index
-        group.setAttribute('aria-hidden', String(front !== index))
-        group.classList.toggle('is-behind', index < front)
+        const previous = paintedPoses[index]
+        if (!previous || pose.y !== previous.y || pose.z !== previous.z || pose.scale !== previous.scale) {
+          group.style.transform = `translate3d(0, ${pose.y}px, ${pose.z}px) scale(${pose.scale})`
+        }
+        if (pose.opacity !== previous?.opacity) group.style.opacity = String(pose.opacity)
+        if (pose.blur !== previous?.blur) group.style.setProperty('--batch-blur', `${pose.blur}px`)
+        if (!previous) group.style.zIndex = String(index + 1)
+        if (paintedFront === -1 || (front === index) !== (paintedFront === index)) {
+          group.style.pointerEvents = front === index ? 'auto' : 'none'
+          group.inert = front !== index
+          group.setAttribute('aria-hidden', String(front !== index))
+        }
+        if ((index < front) !== (index < paintedFront)) group.classList.toggle('is-behind', index < front)
+        paintedPoses[index] = pose
       })
+      paintedFront = front
       if (active.current !== front) { active.current = front; setActivePage(front) }
     }
     const animate = (now) => {

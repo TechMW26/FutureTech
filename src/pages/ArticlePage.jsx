@@ -73,7 +73,7 @@ export default function ArticlePage() {
 
   return <main className="mw-article">
     <div className="article-main article-status">
-      <Link className="article-back" to="/news-events">← News &amp; Events</Link>
+      <Link className="article-back" to="/news-events#news-journal">← News &amp; Events</Link>
       {data.slug !== slug ? <FormSkeleton label="Loading story…" /> : <>
         <h1>{data.error ? 'Story unavailable' : 'Story not found'}</h1>
         <p>{data.error ? 'Please try again shortly.' : 'This story may have moved or is no longer published.'}</p>

@@ -5,31 +5,66 @@ import './NewsJournal.css'
 import BlogCover from '../components/BlogCover.jsx'
 import { articleMarkup } from '../seo/articleMarkup.js'
 import { useInitialPosts } from '../seo/PostContext.js'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import useNewsDeck from './useNewsDeck'
 import { groupNews } from './NewsDeckMotion'
 
 const FILTERS = ['All', 'News', 'Events']
+let cachedJournalStories
 
 export default function NewsJournal() {
-  const initial = useInitialPosts()
+  const { hash } = useLocation()
+  const navigationType = useNavigationType()
+  const [returnPosition] = useState(() => navigationType === 'POP' ? window.history.state?.newsJournalPosition : null)
+  const initialPosts = useInitialPosts()
+  const initial = cachedJournalStories ?? initialPosts
   const [journalStories, setStories] = useState(initial)
-  const [loadState, setLoadState] = useState(initial.length ? 'ready' : 'loading')
+  const [loadState, setLoadState] = useState(cachedJournalStories || initialPosts.length ? 'ready' : 'loading')
   useEffect(() => {
     const controller = new AbortController()
-    siteRequest('/api/posts?view=summary', undefined, { signal: controller.signal }).then(data => { setStories(data.posts); setLoadState('ready') }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
+    siteRequest('/api/posts?view=summary', undefined, { signal: controller.signal }).then(data => {
+      if (controller.signal.aborted) return
+      cachedJournalStories = data.posts
+      setStories(data.posts)
+      setLoadState('ready')
+    }).catch(() => { if (!controller.signal.aborted && !cachedJournalStories) setLoadState('error') })
     return () => controller.abort()
   }, [])
   const filterJournal = category => journalStories.filter(story => category === 'All' || story.category === category)
-  const [filter, setFilter] = useState('All')
+  const [filter, setFilter] = useState(returnPosition?.filter ?? 'All')
   const [selected, setSelected] = useState(null)
   const root = useRef(null)
+  const restoredPosition = useRef(false)
   const dialog = useRef(null)
   const opener = useRef(null)
   const stories = filterJournal(filter)
   const newsDeck = useNewsDeck(stories.length, filter)
   const { stage, setBatch, pageSize } = newsDeck
   const storyGroups = groupNews(stories, pageSize)
+
+  useEffect(() => {
+    const journal = root.current
+    if (restoredPosition.current || (!returnPosition && hash !== '#news-journal')) return
+    if (returnPosition && loadState === 'loading') return
+    const frame = requestAnimationFrame(() => {
+      restoredPosition.current = true
+      if (returnPosition && stories.length) {
+        window.scrollBy({ top: journal.getBoundingClientRect().top + returnPosition.offset, behavior: 'instant' })
+      } else {
+        journal.scrollIntoView({ behavior: 'instant' })
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash, loadState, returnPosition, stories.length])
+
+  const rememberPosition = event => {
+    if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return
+    // Save the position on the listing entry before the article link pushes a new entry.
+    window.history.replaceState({
+      ...window.history.state,
+      newsJournalPosition: { filter, offset: -root.current.getBoundingClientRect().top },
+    }, '')
+  }
 
   useLayoutEffect(() => {
     const host = root.current
@@ -129,12 +164,18 @@ export default function NewsJournal() {
                           {story.category === 'Events' ? 'View event' : 'Read update'}<ArrowUpRight size={16} aria-hidden="true" />
                         </span>
                       </div>
-                      <button
+                      {story.category === 'Events' ? <button
+                        type="button"
                         className="organisation-card-link"
                         aria-labelledby={`organisation-${story.id}`}
                         aria-haspopup="dialog"
                         onClick={event => { opener.current = event.currentTarget; setSelected(story) }}
-                      />
+                      /> : <Link
+                        className="organisation-card-link"
+                        aria-labelledby={`organisation-${story.id}`}
+                        to={story.link}
+                        onClick={rememberPosition}
+                      />}
                     </div>
                   </article>
                 ))}

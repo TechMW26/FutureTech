@@ -9,7 +9,7 @@ export default function ArticleLayout({ post, content, rootRef, Cover, Link }) {
   const routeLink = (path, label, props) => Link
     ? h(Link, { ...props, to: path }, label)
     : h('a', { ...props, href: path }, label)
-  const back = routeLink('/news-events', '← News & Events', { className: 'article-back' })
+  const back = routeLink('/news-events#news-journal', '← News & Events', { className: 'article-back' })
 
   return h('div', { id: 'article-top', className: 'mw-article', ref: rootRef },
     h('div', { className: 'article-progress', 'aria-hidden': true }),
