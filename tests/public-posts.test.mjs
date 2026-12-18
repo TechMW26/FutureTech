@@ -13,7 +13,7 @@ test('summary lists omit long bodies while article and legacy API reads remain c
     await seedEditorial(db)
     const full = await publishedPosts({ limit: 100 })
     const summary = await publishedPosts({ limit: 100, summaryOnly: true })
-    assert.equal(full.posts.length, 41)
+    assert.equal(full.posts.length, 45)
     assert.deepEqual(summary.posts.map(p => p.slug), full.posts.map(p => p.slug))
     for (const post of summary.posts) {
       assert.equal(post.body, undefined)

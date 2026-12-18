@@ -151,3 +151,11 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [Search permissions must survive indexing and replay](https://www.mwfuturetech.com/news-events/search-index-permission-change-lifecycle)
 - [A reliability percentage needs an honest denominator](https://www.mwfuturetech.com/news-events/service-objectives-denominator-user-journey)
 - [A chart needs an explanation people can inspect](https://www.mwfuturetech.com/news-events/chart-summary-data-table-equivalent)
+
+
+### Engineering reading — 18 December 2026
+
+- [Font fallback metrics and a readable first view](https://www.mwfuturetech.com/news-events/font-fallback-metrics-before-brand-animation)
+- [Query plans before additional database indexes](https://www.mwfuturetech.com/news-events/query-plan-before-another-database-index)
+- [Checksum manifests and the limits of integrity evidence](https://www.mwfuturetech.com/news-events/checksum-manifest-file-integrity-boundary)
+- [Complete product video captions and transcripts](https://www.mwfuturetech.com/news-events/product-video-captions-transcript-complete-message)

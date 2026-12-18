@@ -15,7 +15,7 @@ let cachedJournalStories
 export default function NewsJournal() {
   const { hash } = useLocation()
   const navigationType = useNavigationType()
-  const [returnPosition] = useState(() => navigationType === 'POP' ? window.history.state?.newsJournalPosition : null)
+  const [returnPosition] = useState(() => typeof window !== 'undefined' && navigationType === 'POP' ? window.history.state?.newsJournalPosition : null)
   const initialPosts = useInitialPosts()
   const initial = cachedJournalStories ?? initialPosts
   const [journalStories, setStories] = useState(initial)
