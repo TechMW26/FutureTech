@@ -16,6 +16,8 @@ import decemberSixteen from '../content/editorial/2026-12-16.json' with { type: 
 
 import decemberEighteen from '../content/editorial/2026-12-18.json' with { type: 'json' }
 
+import decemberNineteen from '../content/editorial/2026-12-19.json' with { type: 'json' }
+
 const releases = [
   ['editorial-2026-12-08', firstBatch],
   ['editorial-2026-12-09', decemberNine],
@@ -25,6 +27,7 @@ const releases = [
   ['editorial-2026-12-15', decemberFifteen],
   ['editorial-2026-12-16', decemberSixteen],
   ['editorial-2026-12-18', decemberEighteen],
+  ['editorial-2026-12-19', decemberNineteen],
 ]
 
 // Reviewed release content, inserted once. Never overwrite an editor's revision,

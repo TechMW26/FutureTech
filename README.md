@@ -159,3 +159,15 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [Query plans before additional database indexes](https://www.mwfuturetech.com/news-events/query-plan-before-another-database-index)
 - [Checksum manifests and the limits of integrity evidence](https://www.mwfuturetech.com/news-events/checksum-manifest-file-integrity-boundary)
 - [Complete product video captions and transcripts](https://www.mwfuturetech.com/news-events/product-video-captions-transcript-complete-message)
+
+
+### Engineering reading — 19 December 2026
+
+- [A working preview is not a completed domain handover](https://www.mwfuturetech.com/news-events/domain-handover-dns-alias-readiness)
+- [Cancelling a progress dialog does not undo a server job](https://www.mwfuturetech.com/news-events/cancel-batch-jobs-partial-effects)
+- [A device command needs a reported result, not a green send button](https://www.mwfuturetech.com/news-events/device-command-requested-reported-state)
+- [An office map should remain useful when location permission is denied](https://www.mwfuturetech.com/news-events/office-location-map-permission-fallback)
+- [A local draft needs a recovery contract, not just a Saved label](https://www.mwfuturetech.com/news-events/browser-draft-recovery-storage-quota)
+- [Spreadsheet exports need a literal-text boundary](https://www.mwfuturetech.com/news-events/spreadsheet-export-literal-text-boundary)
+- [Delivery evidence and human acknowledgement are different states](https://www.mwfuturetech.com/news-events/notification-delivery-human-acknowledgement)
+- [A browser worker still needs an interaction contract](https://www.mwfuturetech.com/news-events/browser-worker-results-responsive-interface)
