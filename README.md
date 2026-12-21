@@ -171,3 +171,15 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [Spreadsheet exports need a literal-text boundary](https://www.mwfuturetech.com/news-events/spreadsheet-export-literal-text-boundary)
 - [Delivery evidence and human acknowledgement are different states](https://www.mwfuturetech.com/news-events/notification-delivery-human-acknowledgement)
 - [A browser worker still needs an interaction contract](https://www.mwfuturetech.com/news-events/browser-worker-results-responsive-interface)
+
+
+### Engineering reading — 21 December 2026
+
+- [A theme needs a meaning contract, not just a palette](https://www.mwfuturetech.com/news-events/semantic-color-tokens-theme-contrast)
+- [Conditional requests need a clear representation owner](https://www.mwfuturetech.com/news-events/conditional-requests-representation-ownership)
+- [The visible page and the ready interaction are different milestones](https://www.mwfuturetech.com/news-events/server-html-hydration-interaction-gap)
+- [An import preview should account for every row](https://www.mwfuturetech.com/news-events/import-preview-row-reconciliation)
+- [Timeouts need an owner for the complete request](https://www.mwfuturetech.com/news-events/request-deadline-budget-upstream-calls)
+- [Responsive images need a contract with the layout](https://www.mwfuturetech.com/news-events/responsive-images-candidate-layout-contract)
+- [A traffic map should show the limits of its evidence](https://www.mwfuturetech.com/news-events/traffic-geography-uncertainty-map)
+- [Keyboard shortcuts should respect the input they do not own](https://www.mwfuturetech.com/news-events/keyboard-shortcuts-editing-composition)
