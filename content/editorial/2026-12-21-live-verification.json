@@ -1,0 +1,150 @@
+{
+  "timestamp": "2026-12-21T12:31:39.327Z",
+  "publishedCount": 61,
+  "minimumWords": 2201,
+  "changedExisting": [],
+  "articles": [
+    {
+      "slug": "semantic-color-tokens-theme-contrast",
+      "url": "https://www.mwfuturetech.com/news-events/semantic-color-tokens-theme-contrast",
+      "status": 200,
+      "words": 2258,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "conditional-requests-representation-ownership",
+      "url": "https://www.mwfuturetech.com/news-events/conditional-requests-representation-ownership",
+      "status": 200,
+      "words": 2248,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "server-html-hydration-interaction-gap",
+      "url": "https://www.mwfuturetech.com/news-events/server-html-hydration-interaction-gap",
+      "status": 200,
+      "words": 2259,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "import-preview-row-reconciliation",
+      "url": "https://www.mwfuturetech.com/news-events/import-preview-row-reconciliation",
+      "status": 200,
+      "words": 2344,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "request-deadline-budget-upstream-calls",
+      "url": "https://www.mwfuturetech.com/news-events/request-deadline-budget-upstream-calls",
+      "status": 200,
+      "words": 2318,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "responsive-images-candidate-layout-contract",
+      "url": "https://www.mwfuturetech.com/news-events/responsive-images-candidate-layout-contract",
+      "status": 200,
+      "words": 2454,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 12,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "traffic-geography-uncertainty-map",
+      "url": "https://www.mwfuturetech.com/news-events/traffic-geography-uncertainty-map",
+      "status": 200,
+      "words": 2260,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "keyboard-shortcuts-editing-composition",
+      "url": "https://www.mwfuturetech.com/news-events/keyboard-shortcuts-editing-composition",
+      "status": 200,
+      "words": 2380,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/insights",
+      "status": 200,
+      "allEight": false
+    },
+    {
+      "path": "/news-events",
+      "status": 200,
+      "allEight": false
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "allEight": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "allEight": true
+    }
+  ]
+}
