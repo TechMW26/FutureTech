@@ -183,3 +183,11 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [Responsive images need a contract with the layout](https://www.mwfuturetech.com/news-events/responsive-images-candidate-layout-contract)
 - [A traffic map should show the limits of its evidence](https://www.mwfuturetech.com/news-events/traffic-geography-uncertainty-map)
 - [Keyboard shortcuts should respect the input they do not own](https://www.mwfuturetech.com/news-events/keyboard-shortcuts-editing-composition)
+
+
+### Engineering notes — 22 December 2026
+
+- [A discovery inventory needs a publication lifecycle](https://www.mwfuturetech.com/news-events/discovery-inventory-publication-lifecycle) — Separate publication, public delivery, sitemap membership and indexing evidence through a practical journal review.
+- [A live event stream needs a recovery contract](https://www.mwfuturetech.com/news-events/event-stream-reconnect-replay-contract) — Design snapshot boundaries, replay, duplicate handling and honest recovery states for a proposed service queue.
+- [Reordering should work beyond the drag gesture](https://www.mwfuturetech.com/news-events/reorder-controls-beyond-dragging) — Define equivalent controls, stable focus, draft orders and conflict recovery for a proposed editorial collection.
+- [A share preview is a small public promise](https://www.mwfuturetech.com/news-events/share-preview-publication-contract) — Review titles, cover delivery, server HTML and external cache boundaries without overstating what platforms display.

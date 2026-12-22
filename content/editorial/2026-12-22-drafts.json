@@ -1,0 +1,50 @@
+{
+  "status": "unpublished-outlines",
+  "reason": "These four candidates do not yet meet the researched longform publication gate. They are not included in the release migration.",
+  "candidates": [
+    {
+      "slug": "link-check-destination-meaning",
+      "title": "A successful link check needs a destination check",
+      "outline": [
+        "HEAD versus GET boundaries",
+        "Authentication pages returning success",
+        "Bounded allowlisted link inventory",
+        "Meaning and status are different evidence"
+      ],
+      "remaining": "Primary-source review and original full-length examples incomplete."
+    },
+    {
+      "slug": "download-response-filename-contract",
+      "title": "A download filename is not a successful export",
+      "outline": [
+        "Content type and disposition",
+        "Error HTML under a file suffix",
+        "Unicode filenames",
+        "Authorized response before browser save"
+      ],
+      "remaining": "Primary-source review, overlap check and full body incomplete."
+    },
+    {
+      "slug": "history-restoration-page-freshness",
+      "title": "Returning through browser history needs a freshness policy",
+      "outline": [
+        "Restored document state",
+        "pageshow and persisted",
+        "Revalidate actions without losing context",
+        "Separate session privacy and saved UI"
+      ],
+      "remaining": "Primary-source review, overlap check and full body incomplete."
+    },
+    {
+      "slug": "preview-production-data-isolation",
+      "title": "A preview deployment needs a separate write boundary",
+      "outline": [
+        "Environment identity",
+        "Backend allowlists",
+        "Sample data ownership",
+        "Release checks without production mutations"
+      ],
+      "remaining": "Provider-specific claims and original full body require further review."
+    }
+  ]
+}
