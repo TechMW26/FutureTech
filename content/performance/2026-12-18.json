@@ -1,0 +1,181 @@
+{
+  "timestamp": "2026-12-18T08:20:21.967Z",
+  "bundles": [
+    {
+      "file": "assets/index-4RXkmNMh.js",
+      "bytes": 238153,
+      "gzipBytes": 74782
+    },
+    {
+      "file": "assets/HomePage-DWmabTZx.js",
+      "bytes": 60890,
+      "gzipBytes": 23357
+    }
+  ],
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "headersMs": 387,
+      "totalMs": 391,
+      "bytes": 68376,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    },
+    {
+      "path": "/work",
+      "status": 200,
+      "headersMs": 325,
+      "totalMs": 326,
+      "bytes": 33395,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "headersMs": 298,
+      "totalMs": 300,
+      "bytes": 11609,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "headersMs": 41,
+      "totalMs": 42,
+      "bytes": 74567,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/posts?limit=8",
+      "status": 200,
+      "headersMs": 889,
+      "totalMs": 1270,
+      "bytes": 244712,
+      "cache": "public, max-age=30",
+      "edge": "MISS"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 478,
+      "totalMs": 517,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "MISS"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 105,
+      "totalMs": 171,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/admin",
+      "status": 503,
+      "headersMs": 297,
+      "totalMs": 297,
+      "bytes": 49,
+      "cache": "no-store",
+      "edge": "MISS"
+    }
+  ],
+  "failures": [],
+  "beforeRelease": {
+    "timestamp": "2026-12-18T08:15:36.167Z",
+    "bundles": [
+      {
+        "file": "assets/index-4RXkmNMh.js",
+        "bytes": 238153,
+        "gzipBytes": 74782
+      },
+      {
+        "file": "assets/HomePage-DWmabTZx.js",
+        "bytes": 60890,
+        "gzipBytes": 23357
+      }
+    ],
+    "requests": [
+      {
+        "path": "/",
+        "status": 200,
+        "headersMs": 688,
+        "totalMs": 694,
+        "bytes": 68376,
+        "cache": "no-cache, no-store, must-revalidate",
+        "edge": "HIT"
+      },
+      {
+        "path": "/work",
+        "status": 200,
+        "headersMs": 85,
+        "totalMs": 86,
+        "bytes": 33395,
+        "cache": "no-cache, no-store, must-revalidate",
+        "edge": "HIT"
+      },
+      {
+        "path": "/contact",
+        "status": 200,
+        "headersMs": 58,
+        "totalMs": 58,
+        "bytes": 11609,
+        "cache": "no-cache, no-store, must-revalidate",
+        "edge": "HIT"
+      },
+      {
+        "path": "/insights",
+        "status": 200,
+        "headersMs": 58,
+        "totalMs": 59,
+        "bytes": 74567,
+        "cache": "no-cache, no-store, must-revalidate",
+        "edge": "HIT"
+      },
+      {
+        "path": "/api/posts?limit=8",
+        "status": 200,
+        "headersMs": 989,
+        "totalMs": 1366,
+        "bytes": 244581,
+        "cache": "public, max-age=30",
+        "edge": "MISS"
+      },
+      {
+        "path": "/directors/aviraj-sharma-hero.webp",
+        "status": 200,
+        "headersMs": 69,
+        "totalMs": 170,
+        "bytes": 248868,
+        "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+        "edge": "HIT"
+      },
+      {
+        "path": "/directors/aviraj-sharma-hero.webp",
+        "status": 200,
+        "headersMs": 92,
+        "totalMs": 147,
+        "bytes": 248868,
+        "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+        "edge": "HIT"
+      },
+      {
+        "path": "/api/admin",
+        "status": 503,
+        "headersMs": 326,
+        "totalMs": 326,
+        "bytes": 49,
+        "cache": "no-store",
+        "edge": "MISS"
+      }
+    ],
+    "failures": []
+  },
+  "usageScopeNote": "Provider usage was inspected only for the accessible backend project; custom-domain project usage is not included."
+}

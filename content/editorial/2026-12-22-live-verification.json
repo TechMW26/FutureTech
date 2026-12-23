@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-12-22T03:46:24.533Z",
+  "publishedCount": 65,
+  "minimumWords": 2201,
+  "changedExisting": [],
+  "articles": [
+    {
+      "slug": "discovery-inventory-publication-lifecycle",
+      "url": "https://www.mwfuturetech.com/news-events/discovery-inventory-publication-lifecycle",
+      "status": 200,
+      "words": 2269,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "event-stream-reconnect-replay-contract",
+      "url": "https://www.mwfuturetech.com/news-events/event-stream-reconnect-replay-contract",
+      "status": 200,
+      "words": 2297,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "reorder-controls-beyond-dragging",
+      "url": "https://www.mwfuturetech.com/news-events/reorder-controls-beyond-dragging",
+      "status": 200,
+      "words": 2272,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "share-preview-publication-contract",
+      "url": "https://www.mwfuturetech.com/news-events/share-preview-publication-contract",
+      "status": 200,
+      "words": 2272,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "includesAllFour": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "includesAllFour": true
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "includesAllFour": false
+    },
+    {
+      "path": "/news-events",
+      "status": 200,
+      "includesAllFour": false
+    }
+  ],
+  "seo": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/director/aviraj-sharma",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/director/shakeel-jamadar",
+      "status": 200,
+      "robots": "noindex, follow, nosnippet, noimageindex"
+    },
+    {
+      "path": "/this-route-does-not-exist-daily-22",
+      "status": 404,
+      "robots": null
+    }
+  ]
+}

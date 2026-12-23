@@ -1,0 +1,142 @@
+{
+  "timestamp": "2026-12-20T13:23:24.468Z",
+  "publishedCount": 53,
+  "minimumWords": 2201,
+  "changedExisting": [],
+  "articles": [
+    {
+      "slug": "domain-handover-dns-alias-readiness",
+      "url": "https://www.mwfuturetech.com/news-events/domain-handover-dns-alias-readiness",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2209,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "cancel-batch-jobs-partial-effects",
+      "url": "https://www.mwfuturetech.com/news-events/cancel-batch-jobs-partial-effects",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2251,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "device-command-requested-reported-state",
+      "url": "https://www.mwfuturetech.com/news-events/device-command-requested-reported-state",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2228,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "office-location-map-permission-fallback",
+      "url": "https://www.mwfuturetech.com/news-events/office-location-map-permission-fallback",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2346,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "browser-draft-recovery-storage-quota",
+      "url": "https://www.mwfuturetech.com/news-events/browser-draft-recovery-storage-quota",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2235,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "spreadsheet-export-literal-text-boundary",
+      "url": "https://www.mwfuturetech.com/news-events/spreadsheet-export-literal-text-boundary",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2236,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "notification-delivery-human-acknowledgement",
+      "url": "https://www.mwfuturetech.com/news-events/notification-delivery-human-acknowledgement",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2245,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "browser-worker-results-responsive-interface",
+      "url": "https://www.mwfuturetech.com/news-events/browser-worker-results-responsive-interface",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2254,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "readingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/insights",
+      "status": 200,
+      "allEight": false
+    },
+    {
+      "path": "/news-events",
+      "status": 200,
+      "allEight": false
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "allEight": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "allEight": true
+    }
+  ]
+}

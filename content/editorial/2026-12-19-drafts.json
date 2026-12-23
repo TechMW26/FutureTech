@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "domain-handover-dns-alias-readiness",
+    "title": "A working preview is not a completed domain handover",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "cancel-batch-jobs-partial-effects",
+    "title": "Cancelling a progress dialog does not undo a server job",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "device-command-requested-reported-state",
+    "title": "A device command needs a reported result, not a green send button",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "office-location-map-permission-fallback",
+    "title": "An office map should remain useful when location permission is denied",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "browser-draft-recovery-storage-quota",
+    "title": "A local draft needs a recovery contract, not just a Saved label",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "spreadsheet-export-literal-text-boundary",
+    "title": "Spreadsheet exports need a literal-text boundary",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "notification-delivery-human-acknowledgement",
+    "title": "Delivery evidence and human acknowledgement are different states",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  },
+  {
+    "slug": "browser-worker-results-responsive-interface",
+    "title": "A browser worker still needs an interaction contract",
+    "status": "draft",
+    "review": "passed longform, sources, duplication, targets and cover checks",
+    "publication": "blocked by GitHub reauthentication",
+    "reviewedBatch": "content/editorial/2026-12-19.json"
+  }
+]

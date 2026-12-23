@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "domain-handover-dns-alias-readiness",
+    "title": "A working preview is not a completed domain handover",
+    "status": "draft",
+    "reviewNeeded": "Needs a full 2200-word worked handover and independently tested DNS, alias and certificate failure cases. Do not publish this outline.",
+    "source": "https://vercel.com/docs/domains/working-with-domains",
+    "outline": [
+      "Separate registrar, DNS, hosting project and public alias ownership.",
+      "Use a fictional transition with an unchanged preview and a moved canonical host.",
+      "Record expected apex and www behavior, certificate readiness and private route boundaries.",
+      "Verify the intended public response separately from provider configuration.",
+      "Avoid universal propagation deadlines or any live-domain ownership claim."
+    ]
+  },
+  {
+    "slug": "cancel-batch-jobs-partial-effects",
+    "title": "Cancelling a progress dialog does not undo a server job",
+    "status": "draft",
+    "reviewNeeded": "Needs a reviewed 2200-word example of job cancellation and partial durable effects, distinct from the existing request-abort and retry guides.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+    "outline": [
+      "Separate browser request abort, cancellation request and confirmed server cancellation.",
+      "Define safe stopping points in a fictional inventory batch.",
+      "Model already committed records and retry ownership explicitly.",
+      "Specify permissions, audit events and honest status recovery.",
+      "Do not suggest that AbortController reverses completed server effects."
+    ]
+  },
+  {
+    "slug": "device-command-requested-reported-state",
+    "title": "A device command needs a reported result, not a green send button",
+    "status": "draft",
+    "reviewNeeded": "Needs a complete 2200-word scenario and review of reordered acknowledgements and physical-state uncertainty. No claim about any deployed company installation.",
+    "source": "https://docs.aws.amazon.com/iot/latest/developerguide/device-shadow-document.html",
+    "outline": [
+      "Distinguish requested state, transport acknowledgement and last reported device state.",
+      "Use a fictional non-safety-critical display setting.",
+      "Associate responses with command and configuration versions.",
+      "Define offline expiry and operator handover behavior.",
+      "Preserve uncertainty rather than equating cloud acceptance with physical success."
+    ]
+  },
+  {
+    "slug": "office-location-map-permission-fallback",
+    "title": "An office map should remain useful when location permission is denied",
+    "status": "draft",
+    "reviewNeeded": "Needs a substantive 2200-word location journey with verified current office facts, manual destination access and accessibility checks.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API",
+    "outline": [
+      "Keep a readable office address and ordinary directions link available.",
+      "Ask for visitor location only within a clear optional action.",
+      "Handle denied, unavailable and inaccurate coordinates without inventing precision.",
+      "Test keyboard access and a map-provider failure.",
+      "Verify office details before including them in any published example."
+    ]
+  }
+]

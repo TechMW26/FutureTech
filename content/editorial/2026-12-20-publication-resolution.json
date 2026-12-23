@@ -1,0 +1,17 @@
+{
+  "preparedBatch": "content/editorial/2026-12-19.json",
+  "preparedOn": "2026-12-19",
+  "publishedOn": "2026-12-20",
+  "state": "published-verified",
+  "releaseCommit": "9b9f6f6811db9027f6fa339cc4b3e76808cc1613",
+  "slugs": [
+    "domain-handover-dns-alias-readiness",
+    "cancel-batch-jobs-partial-effects",
+    "device-command-requested-reported-state",
+    "office-location-map-permission-fallback",
+    "browser-draft-recovery-storage-quota",
+    "spreadsheet-export-literal-text-boundary",
+    "notification-delivery-human-acknowledgement",
+    "browser-worker-results-responsive-interface"
+  ]
+}

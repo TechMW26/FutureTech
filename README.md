@@ -150,3 +150,43 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [Search permissions must survive indexing and replay](https://www.mwfuturetech.com/news-events/search-index-permission-change-lifecycle)
 - [A reliability percentage needs an honest denominator](https://www.mwfuturetech.com/news-events/service-objectives-denominator-user-journey)
 - [A chart needs an explanation people can inspect](https://www.mwfuturetech.com/news-events/chart-summary-data-table-equivalent)
+
+
+### Engineering reading — 18 December 2026
+
+- [Font fallback metrics and a readable first view](https://www.mwfuturetech.com/news-events/font-fallback-metrics-before-brand-animation)
+- [Query plans before additional database indexes](https://www.mwfuturetech.com/news-events/query-plan-before-another-database-index)
+- [Checksum manifests and the limits of integrity evidence](https://www.mwfuturetech.com/news-events/checksum-manifest-file-integrity-boundary)
+- [Complete product video captions and transcripts](https://www.mwfuturetech.com/news-events/product-video-captions-transcript-complete-message)
+
+
+### Engineering reading — 19 December 2026
+
+- [A working preview is not a completed domain handover](https://www.mwfuturetech.com/news-events/domain-handover-dns-alias-readiness)
+- [Cancelling a progress dialog does not undo a server job](https://www.mwfuturetech.com/news-events/cancel-batch-jobs-partial-effects)
+- [A device command needs a reported result, not a green send button](https://www.mwfuturetech.com/news-events/device-command-requested-reported-state)
+- [An office map should remain useful when location permission is denied](https://www.mwfuturetech.com/news-events/office-location-map-permission-fallback)
+- [A local draft needs a recovery contract, not just a Saved label](https://www.mwfuturetech.com/news-events/browser-draft-recovery-storage-quota)
+- [Spreadsheet exports need a literal-text boundary](https://www.mwfuturetech.com/news-events/spreadsheet-export-literal-text-boundary)
+- [Delivery evidence and human acknowledgement are different states](https://www.mwfuturetech.com/news-events/notification-delivery-human-acknowledgement)
+- [A browser worker still needs an interaction contract](https://www.mwfuturetech.com/news-events/browser-worker-results-responsive-interface)
+
+
+### Engineering reading — 21 December 2026
+
+- [A theme needs a meaning contract, not just a palette](https://www.mwfuturetech.com/news-events/semantic-color-tokens-theme-contrast)
+- [Conditional requests need a clear representation owner](https://www.mwfuturetech.com/news-events/conditional-requests-representation-ownership)
+- [The visible page and the ready interaction are different milestones](https://www.mwfuturetech.com/news-events/server-html-hydration-interaction-gap)
+- [An import preview should account for every row](https://www.mwfuturetech.com/news-events/import-preview-row-reconciliation)
+- [Timeouts need an owner for the complete request](https://www.mwfuturetech.com/news-events/request-deadline-budget-upstream-calls)
+- [Responsive images need a contract with the layout](https://www.mwfuturetech.com/news-events/responsive-images-candidate-layout-contract)
+- [A traffic map should show the limits of its evidence](https://www.mwfuturetech.com/news-events/traffic-geography-uncertainty-map)
+- [Keyboard shortcuts should respect the input they do not own](https://www.mwfuturetech.com/news-events/keyboard-shortcuts-editing-composition)
+
+
+### Engineering notes — 22 December 2026
+
+- [A discovery inventory needs a publication lifecycle](https://www.mwfuturetech.com/news-events/discovery-inventory-publication-lifecycle) — Separate publication, public delivery, sitemap membership and indexing evidence through a practical journal review.
+- [A live event stream needs a recovery contract](https://www.mwfuturetech.com/news-events/event-stream-reconnect-replay-contract) — Design snapshot boundaries, replay, duplicate handling and honest recovery states for a proposed service queue.
+- [Reordering should work beyond the drag gesture](https://www.mwfuturetech.com/news-events/reorder-controls-beyond-dragging) — Define equivalent controls, stable focus, draft orders and conflict recovery for a proposed editorial collection.
+- [A share preview is a small public promise](https://www.mwfuturetech.com/news-events/share-preview-publication-contract) — Review titles, cover delivery, server HTML and external cache boundaries without overstating what platforms display.

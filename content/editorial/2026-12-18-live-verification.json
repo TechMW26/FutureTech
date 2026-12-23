@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-18T08:19:58.009Z",
+  "catalog": 45,
+  "minimumWords": 2201,
+  "changedExisting": [],
+  "articles": [
+    {
+      "slug": "font-fallback-metrics-before-brand-animation",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2222,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "minutes": 11,
+      "displayedReadingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "query-plan-before-another-database-index",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2222,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "minutes": 11,
+      "displayedReadingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "checksum-manifest-file-integrity-boundary",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2229,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "minutes": 11,
+      "displayedReadingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    },
+    {
+      "slug": "product-video-captions-transcript-complete-message",
+      "status": 200,
+      "exactDatabaseBody": true,
+      "words": 2284,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "minutes": 11,
+      "displayedReadingTime": true,
+      "imageStatus": 200,
+      "imageType": "image/webp"
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/insights",
+      "status": 200,
+      "newSlugsPresent": false
+    },
+    {
+      "path": "/news-events",
+      "status": 200,
+      "newSlugsPresent": false
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "newSlugsPresent": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "newSlugsPresent": true
+    }
+  ]
+}
