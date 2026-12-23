@@ -63,7 +63,6 @@ All static assets live in the **`/public`** directory and are referenced by abso
 | Team member photos            | [`public/team/`](./public/team) (`.png` + `.webp` per member)             |
 | Director photos & cards       | [`public/directors/`](./public/directors)                                 |
 | Footer social / logo icons    | [`public/footer/`](./public/footer)                                       |
-| Contact page media            | [`public/contact/`](./public/contact)                                     |
 | Work/mockup screenshots       | [`public/mockup/`](./public/mockup)                                       |
 | 3D models (meshopt `.glb`)    | [`public/models/`](./public/models)                                       |
 | Sound effects                 | [`public/sounds/`](./public/sounds)                                       |

@@ -17,7 +17,7 @@ const groups = [
       ],
     },
     {
-      title: 'What does your business do and what industry is it in?',
+      title: 'What does your business\ndo and what industry is it in?',
       fields: [{ name: 'business', label: 'Business and industry', placeholder: 'Tell us what your business does', multiline: true, maxLength: 800 }],
     },
     {
@@ -28,27 +28,27 @@ const groups = [
   ],
   [
     {
-      title: 'Which of our products are you interested in?',
+      title: 'Which of our products\nare you interested in?',
       name: 'products',
       options: ['Talio', 'MIRA AI', 'Mayalogy', 'Other'],
       multiple: true,
     },
     {
-      title: 'Which tools or software do you currently use?',
+      title: 'Which tools or software\ndo you currently use?',
       fields: [{ name: 'tools', label: 'Current tools or software', placeholder: 'List your tools, or enter “None”', multiline: true, maxLength: 600 }],
     },
     {
-      title: 'How many people or locations will use it?',
+      title: 'How many people or\nlocations will use it?',
       fields: [{ name: 'rollout', label: 'Number of people or locations', placeholder: 'e.g. 50 people across 3 locations', maxLength: 200 }],
     },
   ],
   [
     {
-      title: 'When do you need it, and is there a reason for that date?',
+      title: 'When do you need it, and is\nthere a reason for that date?',
       fields: [{ name: 'timing', label: 'Target date and reason', placeholder: 'Share your target date and why, or enter “Flexible”', multiline: true, maxLength: 800 }],
     },
     {
-      title: 'What would you like to do next?',
+      title: 'What would you like\nto do next?',
       name: 'nextAction',
       options: ['Book a demo', 'Start a trial', 'Get pricing', 'Talk to our team'],
     },
@@ -60,7 +60,7 @@ const questions = groups.flatMap((group, index) => group.map(question => ({ ...q
 function QuestionFields({ question, values, onChange }) {
   if (question.fields) {
     return (
-      <div className={question.fields.length > 1 ? 'contact-fields contact-fields--details' : 'contact-fields'}>
+      <div className="contact-fields">
         {question.fields.map(({ name, label, placeholder = label, multiline, ...attributes }) => {
           const Field = multiline ? 'textarea' : 'input'
           return (
@@ -198,8 +198,6 @@ export default function LetsTalk() {
         <ContactFluidBackground />
         <div className="contact-frame">
           <h1 id="contact-title" className="contact-sr-only">Let’s talk</h1>
-          <p className="contact-kicker">One question at a <strong>time</strong></p>
-
           {sent ? (
             <div className="contact-card contact-card--notice">
               <span className="contact-success"><Check size={23} aria-hidden="true" /></span>
@@ -209,7 +207,10 @@ export default function LetsTalk() {
           ) : (
             <form className="contact-card" onSubmit={next}>
               <div className="contact-progress">
-                <p>Step {question.group} of {groups.length}</p>
+                <div className="contact-progress__labels">
+                  <p>One question at a time</p>
+                  <p>Step {question.group} of {groups.length}</p>
+                </div>
                 <progress className="contact-sr-only" value={index + 1} max={questions.length} aria-label={`Question ${index + 1} of ${questions.length}`} />
                 <div className="contact-progress__track" aria-hidden="true">
                   <span style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
@@ -232,13 +233,13 @@ export default function LetsTalk() {
                     <ArrowLeft size={16} aria-hidden="true" /> Back
                   </button>
                 )}
-                <button type="submit" className="contact-next" disabled={pending}>
+                <button type="submit" className={`contact-next${lastQuestion ? ' contact-next--submit' : ''}`} disabled={pending}>
                   {pending ? 'Sending…' : lastQuestion ? 'Send enquiry' : 'Next'} <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </div>
+              <p className="contact-privacy"><Link to="/privacy">Privacy policy</Link></p>
             </form>
           )}
-          {!sent && <p className="contact-privacy"><Link to="/privacy">Privacy policy</Link></p>}
         </div>
       </section>
       <section className="contact-details" aria-label="Contact details">

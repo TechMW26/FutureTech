@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import template from '../../Futuretech Website- Sections and Animations/directorcontent.html?raw'
+import template from './directorcontent.html?raw'
 import { mountDirectorStory } from '../animations/directorStory.js'
 
 const styles = template.match(/<style>([\s\S]*?)<\/style>/)[1]
