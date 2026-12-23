@@ -36,7 +36,6 @@ FutureTech/
 │   ├── team/               #   Team member photos
 │   ├── directors/          #   Director photos & cards
 │   ├── footer/             #   Footer social / logo icons
-│   ├── contact/            #   Contact page media
 │   ├── mockup/             #   Work/mockup screenshots
 │   ├── models/             #   Meshopt-compressed GLB 3D models
 │   ├── sounds/             #   Audio assets
