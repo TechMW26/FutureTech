@@ -1,6 +1,86 @@
 {
   "rewrites": [
     {
+      "source": "/api/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/admin"
+    },
+    {
+      "source": "/api/enquiries",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/enquiries"
+    },
+    {
+      "source": "/api/traffic",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/traffic"
+    },
+    {
+      "source": "/api/site-settings",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/site-settings"
+    },
+    {
+      "source": "/api/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/admin"
+    },
+    {
+      "source": "/api/enquiries",
+      "has": [
+        {
+          "type": "host",
+          "value": "mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/enquiries"
+    },
+    {
+      "source": "/api/traffic",
+      "has": [
+        {
+          "type": "host",
+          "value": "mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/traffic"
+    },
+    {
+      "source": "/api/site-settings",
+      "has": [
+        {
+          "type": "host",
+          "value": "mwfuturetech.com"
+        }
+      ],
+      "destination": "https://mwfuturetech.vercel.app/api/site-settings"
+    },
+    {
       "source": "/director/shakti-sagar",
       "destination": "/seo-pages/director--shakti-sagar.html"
     },

@@ -53,7 +53,9 @@ export function requireSameOrigin(req) {
   const origin = req.headers.origin
   if (!origin) return
   const protocol = process.env.VERCEL || req.socket?.encrypted ? 'https:' : 'http:'
-  if (origin !== `${protocol}//${req.headers.host}`) {
+  const publishingOrigin = process.env.VERCEL && req.headers.host === 'mwfuturetech.vercel.app' &&
+    ['https://www.mwfuturetech.com', 'https://mwfuturetech.com'].includes(origin)
+  if (origin !== `${protocol}//${req.headers.host}` && !publishingOrigin) {
     throw new HttpError(403, 'This request must come from this site.')
   }
 }
