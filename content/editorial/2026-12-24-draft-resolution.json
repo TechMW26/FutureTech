@@ -1,0 +1,29 @@
+{
+  "status": "reviewed-for-release",
+  "source": "2026-12-22-drafts.json",
+  "resolutionDate": "2026-12-24",
+  "release": "editorial-2026-12-24",
+  "resolvedCandidates": [
+    {
+      "slug": "link-check-destination-meaning",
+      "reviewedBody": "articles-2026-12-24/link-check-destination-meaning.md",
+      "canonical": "https://www.mwfuturetech.com/news-events/link-check-destination-meaning"
+    },
+    {
+      "slug": "download-response-filename-contract",
+      "reviewedBody": "articles-2026-12-24/download-response-filename-contract.md",
+      "canonical": "https://www.mwfuturetech.com/news-events/download-response-filename-contract"
+    },
+    {
+      "slug": "history-restoration-page-freshness",
+      "reviewedBody": "articles-2026-12-24/history-restoration-page-freshness.md",
+      "canonical": "https://www.mwfuturetech.com/news-events/history-restoration-page-freshness"
+    },
+    {
+      "slug": "preview-production-data-isolation",
+      "reviewedBody": "articles-2026-12-24/preview-production-data-isolation.md",
+      "canonical": "https://www.mwfuturetech.com/news-events/preview-production-data-isolation"
+    }
+  ],
+  "note": "All four earlier outlines now have complete sourced longform bodies in the December 24 batch. The December 22 draft file remains a historical snapshot. This preparation record alone does not establish live publication."
+}

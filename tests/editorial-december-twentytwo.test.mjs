@@ -31,7 +31,7 @@ test('complete seeded catalog meets reading minimum and later staff edits surviv
   await db.execute('CREATE TABLE posts(id TEXT PRIMARY KEY,slug TEXT UNIQUE,title TEXT,summary TEXT,body TEXT,category TEXT,image TEXT,image_alt TEXT,status TEXT,published_at TEXT,created_at TEXT,updated_at TEXT,version INTEGER NOT NULL DEFAULT 1)')
   await db.execute('CREATE TABLE content_releases(id TEXT PRIMARY KEY,applied_at TEXT)')
   await seedEditorial(db)
-  const rows=(await db.execute('SELECT * FROM posts')).rows;assert.equal(rows.length,65)
+  const rows=(await db.execute('SELECT * FROM posts')).rows;assert.equal(rows.length,73)
   assert.ok(rows.every(p=>articleWordCount(p.body)>=2200))
   await db.execute({sql:"UPDATE posts SET body='Staff revision',status='archived' WHERE slug=?",args:[batch[0].slug]})
   await seedEditorial(db)

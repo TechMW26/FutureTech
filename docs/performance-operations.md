@@ -17,3 +17,9 @@ December 11 live verification: the media probe returned Vercel HIT and the new o
 ## Mandatory branch integration before publication
 
 The earlier AGENTS.md instructions were revoked. The separate user requirement remains: before every GitHub push or production deploy, fetch and inspect all canonical remote branches, merge outstanding changes, resolve conflicts without regressing user requirements, test the combined tree, and fetch again immediately before publication. Do not release from main alone without checking colleagues’ branches.
+
+## Editorial release initialization budget (24 December 2026)
+
+Editorial releases accumulate daily. Initialization now reads the small release ledger once before checking the content batches, instead of making a separate sequential lookup for every batch. The three guarded historical artwork/longform migrations retain their own checks. All insert-once writes and exact-body migration guards remain unchanged.
+
+With the 73-record reviewed catalog and a fully applied ledger, a local instrumented run measured 15 database execute calls before consolidation and four afterward, with zero write batches on rerun and an archived staff revision preserved. The regression test enforces a four-read completed-ledger budget and unchanged records. These are database API-call counts, not remote cold-start latency, field Web Vitals, traffic capacity or dollar savings. Evidence: `content/performance/2026-12-24-ledger-budget.json`. Missing releases still run their reviewed migrations; never skip initialization to make this measurement look faster.

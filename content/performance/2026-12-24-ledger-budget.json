@@ -1,0 +1,16 @@
+{
+  "context": "Local in-memory completed-ledger initialization with all 73 reviewed records and a staff-owned archived revision. Counts describe database API calls, not measured network latency or billing.",
+  "before": {
+    "completeLedgerStartupExecuteCalls": 15,
+    "completeLedgerStartupBatchCalls": 0,
+    "postCount": 73,
+    "staffEditPreserved": true
+  },
+  "after": {
+    "completeLedgerStartupExecuteCalls": 4,
+    "completeLedgerStartupBatchCalls": 0,
+    "postCount": 73,
+    "staffEditPreserved": true
+  },
+  "limitation": "No field Web Vitals, remote cold-start latency, traffic capacity or dollar savings established."
+}

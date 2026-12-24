@@ -190,3 +190,15 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [A live event stream needs a recovery contract](https://www.mwfuturetech.com/news-events/event-stream-reconnect-replay-contract) — Design snapshot boundaries, replay, duplicate handling and honest recovery states for a proposed service queue.
 - [Reordering should work beyond the drag gesture](https://www.mwfuturetech.com/news-events/reorder-controls-beyond-dragging) — Define equivalent controls, stable focus, draft orders and conflict recovery for a proposed editorial collection.
 - [A share preview is a small public promise](https://www.mwfuturetech.com/news-events/share-preview-publication-contract) — Review titles, cover delivery, server HTML and external cache boundaries without overstating what platforms display.
+
+
+### Engineering notes — 24 December 2026
+
+- [A successful link check needs a destination check](https://www.mwfuturetech.com/news-events/link-check-destination-meaning) — Build a bounded link inventory that checks visitor promises, redirects, access states and the destination itself.
+- [A download filename is not a successful export](https://www.mwfuturetech.com/news-events/download-response-filename-contract) — Review artifact scope, response types, current authorization and honest delivery states before offering a file.
+- [Returning through browser history needs a freshness policy](https://www.mwfuturetech.com/news-events/history-restoration-page-freshness) — Preserve reading context while reconciling data, permissions and unfinished work when a document returns.
+- [A preview deployment needs a separate write boundary](https://www.mwfuturetech.com/news-events/preview-production-data-isolation) — Map resources, credentials and background effects so a demonstration does not accidentally become a production write.
+- [A transactional outbox preserves intent, not completed delivery](https://www.mwfuturetech.com/news-events/transactional-outbox-business-event-boundary) — Separate the local business commit, publication attempts and downstream effects through a repair-request scenario.
+- [Autofill works better when every field has a clear purpose](https://www.mwfuturetech.com/news-events/form-autofill-purpose-review) — Review semantic hints, visible labels, corrections and multi-step state without making unsupported browser promises.
+- [A shared dashboard URL should describe a useful view](https://www.mwfuturetech.com/news-events/shareable-filter-url-state) — Define filter vocabulary, history behavior and access boundaries so copied links survive reloads and fresh sessions.
+- [A foreign key needs a relationship lifecycle](https://www.mwfuturetech.com/news-events/foreign-key-relationship-lifecycle) — Connect ownership, deletion rules, optional references and concurrent writes to the records people expect to survive.
