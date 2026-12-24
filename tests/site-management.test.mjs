@@ -11,10 +11,10 @@ process.env.GEMINI_API_KEY = 'test-provider-secret'
 process.env.FAQ_AI_ENABLED = 'true'
 delete process.env.VERCEL
 const { siteDb } = await import('../server/site-db.js')
-const { default: admin } = await import('../api/admin.js')
+const { default: admin } = await import('../api/publishing-admin.js')
 const { default: posts } = await import('../api/posts.js')
-const { default: traffic } = await import('../api/traffic.js')
-const { default: enquiries } = await import('../api/enquiries.js')
+const { default: traffic } = await import('../api/publishing-traffic.js')
+const { default: enquiries } = await import('../api/publishing-enquiries.js')
 const { default: faq } = await import('../api/ai-search.js')
 const { FAQ_PROMPTS } = await import('../src/data/faq.js')
 const db = await siteDb()

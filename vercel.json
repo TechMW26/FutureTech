@@ -81,6 +81,22 @@
       "destination": "https://mwfuturetech.vercel.app/api/site-settings"
     },
     {
+      "source": "/api/admin",
+      "destination": "/api/publishing-admin"
+    },
+    {
+      "source": "/api/enquiries",
+      "destination": "/api/publishing-enquiries"
+    },
+    {
+      "source": "/api/traffic",
+      "destination": "/api/publishing-traffic"
+    },
+    {
+      "source": "/api/site-settings",
+      "destination": "/api/publishing-site-settings"
+    },
+    {
       "source": "/director/shakti-sagar",
       "destination": "/seo-pages/director--shakti-sagar.html"
     },
