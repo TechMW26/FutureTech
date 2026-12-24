@@ -1,5 +1,5 @@
 {
-  "status": "reviewed-for-release",
+  "status": "published-verified",
   "source": "2026-12-22-drafts.json",
   "resolutionDate": "2026-12-24",
   "release": "editorial-2026-12-24",
@@ -25,5 +25,6 @@
       "canonical": "https://www.mwfuturetech.com/news-events/preview-production-data-isolation"
     }
   ],
-  "note": "All four earlier outlines now have complete sourced longform bodies in the December 24 batch. The December 22 draft file remains a historical snapshot. This preparation record alone does not establish live publication."
+  "note": "All four earlier outlines are completed and verified live in the eight-article December 24 release. The December 22 draft file is historical; do not republish these topics.",
+  "releaseCommit": "ee1c1440f215cc01174ab985beb85e2263352b86"
 }

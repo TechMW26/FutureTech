@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-12-24T06:39:29.411Z",
+  "retries": [],
+  "publishedCount": 73,
+  "minimumWords": 2201,
+  "changedExisting": [],
+  "articles": [
+    {
+      "slug": "link-check-destination-meaning",
+      "url": "https://www.mwfuturetech.com/news-events/link-check-destination-meaning",
+      "status": 200,
+      "words": 2334,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "download-response-filename-contract",
+      "url": "https://www.mwfuturetech.com/news-events/download-response-filename-contract",
+      "status": 200,
+      "words": 2336,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "history-restoration-page-freshness",
+      "url": "https://www.mwfuturetech.com/news-events/history-restoration-page-freshness",
+      "status": 200,
+      "words": 2291,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "preview-production-data-isolation",
+      "url": "https://www.mwfuturetech.com/news-events/preview-production-data-isolation",
+      "status": 200,
+      "words": 2265,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "transactional-outbox-business-event-boundary",
+      "url": "https://www.mwfuturetech.com/news-events/transactional-outbox-business-event-boundary",
+      "status": 200,
+      "words": 2295,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "form-autofill-purpose-review",
+      "url": "https://www.mwfuturetech.com/news-events/form-autofill-purpose-review",
+      "status": 200,
+      "words": 2235,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "shareable-filter-url-state",
+      "url": "https://www.mwfuturetech.com/news-events/shareable-filter-url-state",
+      "status": 200,
+      "words": 2336,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    },
+    {
+      "slug": "foreign-key-relationship-lifecycle",
+      "url": "https://www.mwfuturetech.com/news-events/foreign-key-relationship-lifecycle",
+      "status": 200,
+      "words": 2233,
+      "exactDatabaseBody": true,
+      "fullRenderedBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "minutes": 11,
+      "readingTime": true,
+      "coverStatus": 200,
+      "coverType": "image/webp"
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "includesAllEight": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "includesAllEight": true
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "includesAllEight": false
+    },
+    {
+      "path": "/news-events",
+      "status": 200,
+      "includesAllEight": false
+    }
+  ],
+  "seo": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/director/aviraj-sharma",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "path": "/director/shakeel-jamadar",
+      "status": 200,
+      "robots": "noindex, follow, nosnippet, noimageindex"
+    },
+    {
+      "path": "/this-route-does-not-exist-daily-24",
+      "status": 404,
+      "robots": null
+    }
+  ]
+}
