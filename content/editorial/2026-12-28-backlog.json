@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-28",
+  "status": "unpublished-outlines",
+  "publishedThisRun": 1,
+  "shortfall": 7,
+  "reason": "One reviewed 2369-word article was published. These seven remain unfinished outlines requiring complete original bodies, final primary-source and overlap review and individual covers. This is an editorial shortfall, not an access or provider blocker.",
+  "candidates": [
+    {
+      "slug": "savepoint-partial-operation-contract",
+      "title": "A savepoint needs a business rollback boundary",
+      "scenario": "A fictional batch maintenance correction",
+      "outline": [
+        "Define whole-operation versus item-level acceptance",
+        "Rehearse rollback and the final outer commit",
+        "Prevent a partial save message from implying a completed transaction"
+      ],
+      "primaryReference": "https://www.postgresql.org/docs/16/sql-savepoint.html",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "problem-details-client-recovery",
+      "title": "An API problem needs a useful recovery contract",
+      "scenario": "A fictional request workflow with validation and temporary service failures",
+      "outline": [
+        "Separate stable problem identity from occurrence text",
+        "Keep private diagnostics out of public error detail",
+        "Test clients against unknown extension fields"
+      ],
+      "primaryReference": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "range-media-seek-response",
+      "title": "A media seek needs the right response boundary",
+      "scenario": "A fictional product-film player",
+      "outline": [
+        "Rehearse partial and complete representation responses",
+        "Define behavior for an invalid or unsupported range",
+        "Check playback controls without downloading every media file"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "websocket-session-access-lifecycle",
+      "title": "A socket connection needs a current access policy",
+      "scenario": "A fictional collaborative operations board",
+      "outline": [
+        "Separate browser-origin checking from identity",
+        "Recheck authorization when membership changes",
+        "Distinguish connection restoration from authorized state synchronization"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "async-status-announcement-ownership",
+      "title": "An asynchronous status message needs an announcement owner",
+      "scenario": "A fictional background report preparation screen",
+      "outline": [
+        "Choose which progress changes matter to a reader",
+        "Preserve focus while explaining completion and failure",
+        "Test with assistive technology instead of inferring speech from markup"
+      ],
+      "primaryReference": "https://www.w3.org/WAI/WCAG21/Understanding/status-messages",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "crawl-index-exclusion-evidence",
+      "title": "A search exclusion needs evidence from the right boundary",
+      "scenario": "A fictional retired profile and public journal",
+      "outline": [
+        "Distinguish crawl permissions, indexing signals and temporary removal",
+        "Keep a crawler able to read intended noindex",
+        "Report individual observed URLs without making universal search promises"
+      ],
+      "primaryReference": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "csp-report-review-before-enforcement",
+      "title": "A security policy rollout needs a useful report review",
+      "scenario": "A fictional interactive marketing site",
+      "outline": [
+        "Inventory approved resource loading before policy changes",
+        "Minimize sensitive data collected by reports",
+        "Test real feature paths before adopting an enforcement policy"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    }
+  ]
+}

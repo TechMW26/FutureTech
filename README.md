@@ -202,3 +202,5 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [Autofill works better when every field has a clear purpose](https://www.mwfuturetech.com/news-events/form-autofill-purpose-review) — Review semantic hints, visible labels, corrections and multi-step state without making unsupported browser promises.
 - [A shared dashboard URL should describe a useful view](https://www.mwfuturetech.com/news-events/shareable-filter-url-state) — Define filter vocabulary, history behavior and access boundaries so copied links survive reloads and fresh sessions.
 - [A foreign key needs a relationship lifecycle](https://www.mwfuturetech.com/news-events/foreign-key-relationship-lifecycle) — Connect ownership, deletion rules, optional references and concurrent writes to the records people expect to survive.
+
+- [A data table needs relationships that survive reading by cell](https://www.mwfuturetech.com/news-events/accessible-table-header-relationships) — Preserve header context, units and meaningful comparison on narrow screens.

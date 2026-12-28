@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-28T03:56:43.047Z",
+  "bundles": [
+    {
+      "file": "assets/index-ja9aLxMr.js",
+      "bytes": 238153,
+      "gzipBytes": 74781
+    },
+    {
+      "file": "assets/HomePage-DQHRI0td.js",
+      "bytes": 60890,
+      "gzipBytes": 23355
+    }
+  ],
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "headersMs": 131,
+      "totalMs": 134,
+      "bytes": 68376,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/work",
+      "status": 200,
+      "headersMs": 34,
+      "totalMs": 36,
+      "bytes": 33395,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "headersMs": 33,
+      "totalMs": 33,
+      "bytes": 11589,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "headersMs": 43,
+      "totalMs": 45,
+      "bytes": 121656,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/posts?limit=8",
+      "status": 200,
+      "headersMs": 881,
+      "totalMs": 1280,
+      "bytes": 251088,
+      "cache": "public, max-age=30",
+      "edge": "MISS"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 31,
+      "totalMs": 82,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "HIT"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 87,
+      "totalMs": 140,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/admin",
+      "status": 401,
+      "headersMs": 2194,
+      "totalMs": 2195,
+      "bytes": 32,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    }
+  ],
+  "failures": []
+}
