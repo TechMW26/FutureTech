@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "account": "aviraj.sharma@mushroomworldgroup.com",
+  "property": "https://www.mwfuturetech.com/",
+  "performance": {
+    "period": "3 months Web",
+    "chartRange": "2026-12-07 through 2026-12-27",
+    "lastUpdated": "3.5 hours ago",
+    "clicks": 14,
+    "impressions": 469,
+    "ctr": "3%",
+    "averagePosition": 8.3,
+    "avirajSharmaQuery": {
+      "clicks": 1,
+      "impressions": 7
+    }
+  },
+  "overview": {
+    "indexed": 93,
+    "notIndexed": 11,
+    "fieldCoreWebVitals": "No data mobile or desktop"
+  },
+  "sitemaps": [
+    {
+      "path": "/sitemap-pages.xml",
+      "status": "Success",
+      "lastRead": "2026-12-27",
+      "discovered": 21
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": "Success",
+      "lastRead": "2026-12-28",
+      "discovered": 74
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": "Success",
+      "lastRead": "2026-12-24",
+      "discovered": 95
+    }
+  ],
+  "secondaryProfileRemoval": {
+    "url": "https://www.mwfuturetech.com/director/shakeel-jamadar",
+    "requested": "2026-12-09",
+    "status": "Temporarily removed"
+  },
+  "limits": [
+    "Discovered and indexed property counts do not prove each article is indexed",
+    "Temporary removal is not permanent deletion",
+    "No new Search Console submission today"
+  ]
+}

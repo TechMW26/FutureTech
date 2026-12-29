@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-29",
+  "anonymous": 401,
+  "login": 200,
+  "sections": [
+    {
+      "section": "submissions",
+      "status": 200,
+      "noStore": true,
+      "count": 5
+    },
+    {
+      "section": "posts",
+      "status": 200,
+      "noStore": true,
+      "count": 75
+    },
+    {
+      "section": "traffic",
+      "status": 200,
+      "noStore": true,
+      "count": 19
+    }
+  ],
+  "logout": 200
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-29",
+  "status": "unpublished-outlines",
+  "publishedThisRun": 2,
+  "shortfall": 6,
+  "reason": "Two reviewed original guides meet the word, source, artwork and overlap checks. Five earlier topics and one new topic remain unpublished outlines without completed 2200-word bodies or final reviews. This is an editorial shortfall, not a permission or provider blocker.",
+  "candidates": [
+    {
+      "slug": "range-media-seek-response",
+      "title": "A media seek needs the right response boundary",
+      "scenario": "A fictional product-film player",
+      "outline": [
+        "Rehearse partial and complete representation responses",
+        "Define behavior for an invalid or unsupported range",
+        "Check playback controls without downloading every media file"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "websocket-session-access-lifecycle",
+      "title": "A socket connection needs a current access policy",
+      "scenario": "A fictional collaborative operations board",
+      "outline": [
+        "Separate browser-origin checking from identity",
+        "Recheck authorization when membership changes",
+        "Distinguish connection restoration from authorized state synchronization"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "async-status-announcement-ownership",
+      "title": "An asynchronous status message needs an announcement owner",
+      "scenario": "A fictional background report preparation screen",
+      "outline": [
+        "Choose which progress changes matter to a reader",
+        "Preserve focus while explaining completion and failure",
+        "Test with assistive technology instead of inferring speech from markup"
+      ],
+      "primaryReference": "https://www.w3.org/WAI/WCAG21/Understanding/status-messages",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "crawl-index-exclusion-evidence",
+      "title": "A search exclusion needs evidence from the right boundary",
+      "scenario": "A fictional retired profile and public journal",
+      "outline": [
+        "Distinguish crawl permissions, indexing signals and temporary removal",
+        "Keep a crawler able to read intended noindex",
+        "Report individual observed URLs without making universal search promises"
+      ],
+      "primaryReference": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "csp-report-review-before-enforcement",
+      "title": "A security policy rollout needs a useful report review",
+      "scenario": "A fictional interactive marketing site",
+      "outline": [
+        "Inventory approved resource loading before policy changes",
+        "Minimize sensitive data collected by reports",
+        "Test real feature paths before adopting an enforcement policy"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP",
+      "remaining": [
+        "Write and review at least 2200 substantive words",
+        "Review overlap against all 73 current guides",
+        "Validate factual claims and proportionate source attribution",
+        "Create and verify individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "print-report-scope-and-state",
+      "title": "A printed report needs to say which view it captured",
+      "scenario": "A fictional filtered service report printed from a browser",
+      "outline": [
+        "Preserve report scope, units and generated time",
+        "Keep essential meaning when interactive controls disappear",
+        "Review pagination and restricted content in the delivered print representation"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing",
+      "remaining": [
+        "Full original body of at least 2200 words",
+        "Final source and overlap review",
+        "Individual themed cover",
+        "Publication checks"
+      ]
+    }
+  ]
+}

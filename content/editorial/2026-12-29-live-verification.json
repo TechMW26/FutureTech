@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-29T03:36:19.747Z",
+  "published": 76,
+  "minimumWords": 2201,
+  "previous74Unchanged": true,
+  "articles": [
+    {
+      "url": "https://www.mwfuturetech.com/news-events/savepoint-partial-operation-contract",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "words": 2273,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/problem-details-client-recovery",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "words": 2387,
+      "minutes": 11
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "containsNewArticles": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "containsNewArticles": true
+    },
+    {
+      "path": "/unavailable-editorial-test-29",
+      "status": 404
+    }
+  ]
+}

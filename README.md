@@ -204,3 +204,6 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [A foreign key needs a relationship lifecycle](https://www.mwfuturetech.com/news-events/foreign-key-relationship-lifecycle) — Connect ownership, deletion rules, optional references and concurrent writes to the records people expect to survive.
 
 - [A data table needs relationships that survive reading by cell](https://www.mwfuturetech.com/news-events/accessible-table-header-relationships) — Preserve header context, units and meaningful comparison on narrow screens.
+
+- [A savepoint needs a business rollback boundary](https://www.mwfuturetech.com/news-events/savepoint-partial-operation-contract)
+- [An API problem needs a useful recovery contract](https://www.mwfuturetech.com/news-events/problem-details-client-recovery)
