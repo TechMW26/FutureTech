@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-30T03:37:46.015Z",
+  "published": 78,
+  "minimumWords": 2201,
+  "previous76Unchanged": true,
+  "articles": [
+    {
+      "url": "https://www.mwfuturetech.com/news-events/range-media-seek-response",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "words": 2216,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/async-status-announcement-ownership",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "words": 2344,
+      "minutes": 11
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "containsNewArticles": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "containsNewArticles": true
+    },
+    {
+      "path": "/unavailable-editorial-test-30",
+      "status": 404
+    }
+  ]
+}

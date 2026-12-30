@@ -207,3 +207,6 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 
 - [A savepoint needs a business rollback boundary](https://www.mwfuturetech.com/news-events/savepoint-partial-operation-contract)
 - [An API problem needs a useful recovery contract](https://www.mwfuturetech.com/news-events/problem-details-client-recovery)
+
+- [A media seek needs the right response boundary](https://www.mwfuturetech.com/news-events/range-media-seek-response)
+- [An asynchronous status message needs an announcement owner](https://www.mwfuturetech.com/news-events/async-status-announcement-ownership)
