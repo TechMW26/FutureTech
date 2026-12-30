@@ -1,0 +1,3285 @@
+/* Orchestrator promo · dark only. Rasa Brand 2026 tokens.
+
+   Embeddable: every rule is scoped to #orchestrator-page (the container the
+   page mounts into), so nothing here styles the host page. The only rules
+   outside the container are the @font-face and @property registrations
+   (prefixed so they cannot clash) and the scroll lock on <html> / <body>
+   while the page is mounted (html.orchestrator-page-lock). See HANDOFF.md. */
+
+/* STK Bureau web fonts (src/fonts, converted from the licensed OTFs). The
+   family names are prefixed ("Orchestrator STK ...") so they never replace
+   or get replaced by a host site's own STK Bureau @font-face rules. */
+@font-face { font-family: "Orchestrator STK Bureau Sans"; src: url("fonts/STKBureauSans-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orchestrator STK Bureau Sans"; src: url("fonts/STKBureauSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orchestrator STK Bureau Sans Mono"; src: url("fonts/STKBureauSansMono-Regular.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orchestrator STK Bureau Serif"; src: url("fonts/STKBureauSerif-BookItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+
+#orchestrator-page {
+  color-scheme: dark;
+  --taupe-50: #FFFBF5;
+  --taupe-100: #FAF6F0;
+  --taupe-200: #F3EEE7;
+  --taupe-300: #C8C0B6;
+  --taupe-400: #ABA49C;
+  --taupe-500: #888077;
+  --taupe-600: #696157;
+  --taupe-700: #524A43;
+  --taupe-800: #3A312C;
+  --taupe-900: #2B2523;
+  --taupe-950: #181210;
+  --pink-200: #F6BDD3;
+  --pink-400: #E85A91;
+  --lavender: #C8B7E7;
+  /* Iteration 19: brand gold/original, only for the external agent (MCP). */
+  --gold: #F6E668;
+  --coral: #FFB28C;
+
+  --pink-300: #EF8BB2;
+
+  --font-sans: "Orchestrator STK Bureau Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Orchestrator STK Bureau Sans Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-serif: "Orchestrator STK Bureau Serif", Georgia, serif;
+
+  /* Fluid from 1440 through 1920 to 2560, fixed above 2560. promo.js
+     (dims) sets every value below on the container; these are the 1440 values. */
+  --margin: 56px;
+  --hero-size: 84px;
+  --hero-lh: 92px;
+  --hero-sub: 17px;
+  --hero-sub-lh: 24px;
+  --hero-sub-w: 430px;
+  --h2: 50px;
+  --h2-lh: 54px;
+  --body: 17px;
+  --body-lh: 24px;
+  --body-w: 430px;
+  --copy: 470px;
+  --ui: 13px;
+  --ui-lh: 18px;
+  --bubble: 14px;
+  --bubble-lh: 21px;
+  --bubble-w: 290px;
+  --tag: 12px;
+  --node-label: 11px;
+  --progress: 12px;
+  --progress-lh: 16px;
+  --pill: 44px;
+  --play: 28px;
+  --back: 34px;
+  --conv: 340px;
+  --s: 1;
+  --gap: calc(12px * var(--s));
+  --header: 92px;
+  --bottom: 48px;
+
+  /* Motion system: promo.js registers these three curves as GSAP
+     CustomEases ("ease-out", "ease-in-out", "ease-in") and reads the
+     durations, so GSAP timelines and the CSS hover states share one set.
+     All motion runs through GSAP; CSS transitions are for hover / focus
+     states only. Appearing: ease-out; moving: ease-in-out; leaving only:
+     ease-in. Related elements stagger by 60 to 120ms. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --dur-ui: 200ms; /* small UI */
+  --dur-item: 450ms; /* bubbles, cards, tags */
+  --dur-chapter: 700ms; /* chapter transitions, camera */
+  --dur-morph: 900ms; /* large morphs */
+  --stagger: 60ms;
+}
+
+/* The container: a full-viewport layer (the page is full-screen, one
+   chapter per gesture). Fixed, so it does not depend on where the host puts
+   the element. `all: initial` first, so nothing the host sets on <body>
+   (font, line-height, colour, letter-spacing, ...) is inherited; then the
+   values the standalone page had on <body>. */
+#orchestrator-page {
+  all: initial;
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--taupe-950);
+  color: var(--taupe-300);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Isolation from host styles. Every element inside the container goes back
+   to the browser's defaults (`all: revert`), at the specificity of the
+   container's id, so host rules on elements (h1, p, a, button, ...) and on
+   class names this page also uses (.btn, .body, .stage, ...) lose, while
+   promo.css's own rules (always the id plus a class) still win. This is the
+   environment the standalone page was designed in. SVG and its children are
+   left out: `all` would also drop their presentation attributes (d, fill,
+   stroke). Host rules with !important, or on #orchestrator-page itself,
+   still apply. */
+#orchestrator-page :where(*:not(svg, svg *)),
+#orchestrator-page :where(*:not(svg, svg *))::before,
+#orchestrator-page :where(*:not(svg, svg *))::after {
+  all: revert;
+}
+#orchestrator-page :where(svg) {
+  max-width: none;
+  max-height: none;
+  vertical-align: baseline;
+}
+
+#orchestrator-page * {
+  box-sizing: border-box;
+}
+
+#orchestrator-page :where(a) {
+  color: inherit;
+}
+
+/* The one rule outside the container: while the page is mounted, promo.js
+   adds .orchestrator-page-lock to <html> so the host document cannot scroll
+   or rubber-band underneath the full-screen chapters. */
+html.orchestrator-page-lock,
+html.orchestrator-page-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* ---------------------------------------------------------- the Grid */
+
+#orchestrator-page .stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--taupe-950);
+}
+
+#orchestrator-page .stage canvas {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Chapters 10 and 11 step away from the Grid: promo.js (stageLook) dims,
+   blurs and scales the canvas and its labels with GSAP. */
+
+/* Soft Taupe 950 behind the copy column so it reads over the Grid. */
+#orchestrator-page .stage-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Solid behind the copy, fading out just past it; soft fades at the
+     right edge and the bottom so the Grid never ends in a hard crop. */
+  background:
+    linear-gradient(90deg,
+      rgb(24 18 16 / 0.94) 0,
+      rgb(24 18 16 / 0.86) calc(var(--margin) + var(--copy) - 40px),
+      rgb(24 18 16 / 0) calc(var(--margin) + var(--copy) + 140px)),
+    linear-gradient(270deg, rgb(24 18 16 / 0.9) 0, rgb(24 18 16 / 0) 14vw),
+    linear-gradient(0deg, rgb(24 18 16 / 0.95) 0, rgb(24 18 16 / 0) 26vh);
+}
+
+/* Hero and CTA: the Grid emerges from under the copy block. Opaque Taupe
+   950 down to the block's bottom (--fade-top), transparent 160px lower. */
+#orchestrator-page .stage-topfade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    var(--taupe-950) 0,
+    var(--taupe-950) var(--fade-top, 50vh),
+    rgb(24 18 16 / 0) calc(var(--fade-top, 50vh) + 160px));
+  opacity: 0;
+}
+
+/* Hero and CTA shade: crossfaded with the chapter shade by promo.js. */
+#orchestrator-page .stage-shade.is-centred-shade {
+  opacity: 0;
+  background:
+    linear-gradient(270deg, rgb(24 18 16 / 0.9) 0, rgb(24 18 16 / 0) 14vw),
+    linear-gradient(90deg, rgb(24 18 16 / 0.9) 0, rgb(24 18 16 / 0) 14vw),
+    linear-gradient(0deg, rgb(24 18 16 / 0.95) 0, rgb(24 18 16 / 0) 22vh);
+}
+
+/* Hero fade-in from dark. */
+#orchestrator-page .stage-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--taupe-950);
+  pointer-events: none;
+}
+
+/* Until the fonts are in, only the background shows (promo.js boot). */
+#orchestrator-page.is-booting .site-header,
+#orchestrator-page.is-booting .bottom-row {
+  opacity: 0;
+}
+
+/* CSS2D labels from the visualizer (same as html/styles.css). */
+#orchestrator-page .grid-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#orchestrator-page .grid-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--taupe-600);
+  font-family: var(--font-sans);
+  font-size: var(--node-label);
+  font-weight: 500;
+  line-height: calc(var(--node-label) * 14 / 11);
+  white-space: nowrap;
+  transition: color var(--dur-ui) var(--ease-in-out), background-color var(--dur-ui) var(--ease-in-out), padding var(--dur-ui) var(--ease-in-out),
+    font-size var(--dur-ui) var(--ease-in-out), opacity var(--dur-item) var(--ease-in-out);
+}
+
+#orchestrator-page .grid-label::after {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  width: 0;
+  height: 14px;
+  content: "";
+  border-left: 1px dashed var(--taupe-700);
+  opacity: 0.6;
+  transform: translateX(-0.5px);
+}
+
+#orchestrator-page .grid-label.is-covered,
+#orchestrator-page .zone-label.is-covered {
+  opacity: 0;
+}
+
+#orchestrator-page .grid-label.is-lit,
+#orchestrator-page .grid-label.is-focus {
+  padding: 4px 8px;
+  background: var(--taupe-800);
+  color: var(--taupe-100);
+  font-size: var(--tag);
+}
+
+#orchestrator-page .grid-label.is-lit::after {
+  opacity: 1;
+}
+
+#orchestrator-page .grid-label.is-lit::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink-400);
+  content: "";
+}
+
+#orchestrator-page .grid-label.kind-memory::before {
+  background: var(--lavender);
+}
+
+#orchestrator-page .grid-label.is-gold::before {
+  background: var(--gold);
+}
+
+#orchestrator-page .grid-label.is-dim {
+  opacity: 0.3;
+}
+
+#orchestrator-page .is-enhanced .grid-label:not(.is-lit):not(.is-focus):not(.is-anchor) {
+  opacity: 0;
+}
+
+/* Hero and CTA (Iteration 17): a node within 150px of the cursor (or a
+   held finger) shows its label; promo.js toggles .is-near. */
+#orchestrator-page .is-enhanced .grid-label.is-near:not(.is-lit):not(.is-focus):not(.is-covered) {
+  opacity: 1;
+  transition-duration: var(--dur-ui);
+}
+
+#orchestrator-page .zone-label {
+  padding: 2px 4px;
+  color: var(--taupe-500);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity var(--dur-ui) var(--ease-in-out);
+}
+
+#orchestrator-page .zone-label.is-tinted {
+  color: var(--lavender);
+}
+
+/* Iteration 19: "Outside your agent" in gold at 70% (the outline stays). */
+#orchestrator-page .zone-label.is-gold {
+  color: rgb(246 230 104 / 0.7);
+}
+
+
+/* ------------------------------------------------------------ header */
+
+#orchestrator-page .site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  height: var(--header);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: calc(var(--header) * 28 / 92) var(--margin) 0;
+  pointer-events: none;
+}
+
+#orchestrator-page .site-header > * {
+  pointer-events: auto;
+}
+
+#orchestrator-page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--header) * 28 / 92);
+  height: calc(var(--header) * 32 / 92);
+  color: var(--taupe-100);
+  text-decoration: none;
+}
+
+#orchestrator-page .logo {
+  width: calc(var(--header) * 68 / 92);
+  height: calc(var(--header) * 32 / 92);
+  /* rasa.com's site CSS has its own .logo (old blue, negative margin, flex) */
+  display: block;
+  margin: 0;
+  color: inherit;
+}
+
+/* Centred on the logo's rectangle (the top 24.3/32 of its height), not on
+   the whole logo with the speech-bubble tail: the label's centre sits at
+   38% of the logo height, 12% above the middle. */
+#orchestrator-page .brand-name {
+  position: relative;
+  top: calc(var(--header) * 32 / 92 * -0.12);
+}
+
+/* Header button label: the short one is for the mobile layout. */
+#orchestrator-page .se-short {
+  display: none;
+}
+
+#orchestrator-page .brand-name,
+#orchestrator-page .progress-label {
+  margin: 0;
+  color: var(--taupe-300);
+  font-family: var(--font-mono);
+  font-size: var(--progress);
+  font-weight: 400;
+  line-height: var(--progress-lh);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#orchestrator-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ------------------------------------------------------------ buttons */
+
+#orchestrator-page .btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--ui) * 9 / 13 - 1px) calc(var(--ui) * 16 / 13 - 1px);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--ui);
+  font-weight: 500;
+  line-height: var(--ui-lh);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out), filter var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .btn-lg {
+  padding: calc(var(--ui) * 11 / 13 - 1px) calc(var(--ui) * 20 / 13 - 1px);
+}
+
+#orchestrator-page .btn-primary {
+  background: var(--taupe-100);
+  color: var(--taupe-950);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+#orchestrator-page .btn-primary:hover,
+#orchestrator-page .btn-primary:focus-visible {
+  background: var(--taupe-300); /* the cream fill dims (Taupe 100 → 300), no lift */
+  color: var(--taupe-950);
+}
+
+#orchestrator-page .btn-outline {
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .btn-text {
+  padding-right: 0;
+  padding-left: 0;
+  border: 0;
+  color: var(--taupe-200);
+}
+
+#orchestrator-page .btn-text::after {
+  position: absolute;
+  right: 0;
+  bottom: calc(50% - 0.8em);
+  left: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .btn-text:hover,
+#orchestrator-page .btn-text:focus-visible {
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .btn-text:hover::after,
+#orchestrator-page .btn-text:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Text roll (promo.js addRoll): the label and its duplicate below it, in
+   an overflow-hidden box; GSAP slides both up by one line on hover. */
+#orchestrator-page .roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+#orchestrator-page .roll-a,
+#orchestrator-page .roll-b {
+  display: block;
+}
+
+#orchestrator-page .roll-b {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+#orchestrator-page .btn:focus-visible,
+#orchestrator-page .glass:focus-visible {
+  outline: 2px solid rgb(232 90 145 / 0.5);
+  outline-offset: 2px;
+}
+
+/* Glass: one recipe for the walkthrough pill / Back to start, outline
+   buttons and Replay. A faint cream gradient over a strong blur, a hairline
+   border and an inner top highlight; on hover the fill and border brighten
+   and a radial sheen follows the pointer (--mx / --my, set in promo.js). */
+#orchestrator-page .glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(255 251 245 / 0.12);
+  background: linear-gradient(180deg, rgb(255 251 245 / 0.07), rgb(255 251 245 / 0.03));
+  box-shadow: inset 0 1px 0 rgb(255 251 245 / 0.1), 0 8px 24px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  transition: border-color var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
+}
+
+/* Hover fill: a second gradient layer that fades in (gradients do not
+   transition). */
+#orchestrator-page .glass::after,
+#orchestrator-page .glass::before,
+#orchestrator-page .btn-primary::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .glass::after {
+  background: linear-gradient(180deg, rgb(255 251 245 / 0.03), rgb(255 251 245 / 0.02));
+}
+
+#orchestrator-page .glass::before {
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgb(255 251 245 / 0.08), transparent 70%);
+}
+
+#orchestrator-page .btn-primary::before {
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.35), transparent 70%);
+}
+
+#orchestrator-page .glass:hover,
+#orchestrator-page .glass:focus-visible {
+  border-color: rgb(255 251 245 / 0.2);
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .glass:hover::after,
+#orchestrator-page .glass:focus-visible::after,
+#orchestrator-page .glass:hover::before,
+#orchestrator-page .glass:focus-visible::before,
+#orchestrator-page .btn-primary:hover::before,
+#orchestrator-page .btn-primary:focus-visible::before {
+  opacity: 1;
+}
+
+/* The bottom-right pill: "Watch the walkthrough" in the hero, "Back to
+   start" everywhere else. One element; promo.js eases its width and
+   height, the icon and label crossfade inside it. */
+#orchestrator-page .pill {
+  display: inline-flex;
+  height: var(--pill);
+  align-items: center;
+  padding: 0 calc(var(--pill) * 20 / 50) 0 calc((var(--pill) - var(--play)) / 2);
+  gap: calc(var(--pill) * 12 / 50);
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--taupe-200);
+  font-size: var(--ui);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .pill[data-mode="back"] {
+  height: var(--back);
+  padding: 0 calc(var(--back) * 16 / 36) 0 calc(var(--back) * 24 / 36 - var(--play) / 2);
+  gap: calc(var(--back) * 16 / 36 - var(--play) / 2);
+}
+
+#orchestrator-page .pill-icon {
+  position: relative;
+  display: grid;
+  width: var(--play);
+  height: var(--play);
+  flex: none;
+  place-items: center;
+}
+
+#orchestrator-page .pill-icon > * {
+  grid-area: 1 / 1;
+}
+
+#orchestrator-page .play {
+  display: grid;
+  width: var(--play);
+  height: var(--play);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--taupe-100);
+}
+
+#orchestrator-page .play svg {
+  width: 45%;
+  fill: var(--taupe-950);
+}
+
+#orchestrator-page .pill .arrow {
+  width: calc(var(--back) * 16 / 36);
+  height: calc(var(--back) * 16 / 36);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0; /* promo.js (setPill) turns the play icon into the arrow */
+}
+
+#orchestrator-page .pill-label {
+  position: relative;
+  display: block;
+}
+
+#orchestrator-page .pill-text {
+  display: block;
+}
+
+/* The inactive label leaves the flow (its opacity is GSAP's). */
+#orchestrator-page .pill[data-mode="watch"] .is-back,
+#orchestrator-page .pill[data-mode="back"] .is-watch {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ------------------------------------------------------- bottom row */
+
+#orchestrator-page .bottom-row {
+  position: fixed;
+  right: var(--margin);
+  bottom: var(--bottom);
+  left: var(--margin);
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+#orchestrator-page .bottom-row > * > * {
+  pointer-events: auto;
+}
+
+/* Hero ↔ chapters: one bottom row. In the hero the track leaves the flow,
+   so the label row sits on the baseline; promo.js animates the change with
+   Flip (label row, pill size) and GSAP (track draw, Replay, label). */
+#orchestrator-page .progress {
+  position: relative;
+}
+
+#orchestrator-page .progress-track {
+  transform-origin: left center;
+}
+
+#orchestrator-page .bottom-row[data-mode="hero"] .progress-head {
+  margin-bottom: 0;
+}
+
+#orchestrator-page .bottom-row[data-mode="hero"] .progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+#orchestrator-page .bottom-left {
+  position: relative;
+  --track-w: min(calc(429px * var(--s)), calc(100vw - 2 * var(--margin)));
+}
+
+#orchestrator-page .progress-head {
+  /* The label row; 8px above the line (Figma "Chapter progress"). */
+  display: flex;
+  width: var(--track-w);
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+#orchestrator-page .progress-label {
+  position: relative;
+  letter-spacing: 0.04em;
+  white-space: pre;
+}
+
+/* Iteration 16: the label is the chapter menu's button (chevron 12px,
+   turns 180° when open; hover brightens to Taupe 50). */
+#orchestrator-page .chapter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#orchestrator-page .chapter-button:hover,
+#orchestrator-page .chapter-button[aria-expanded="true"] {
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .chapter-button:focus-visible {
+  outline: 2px solid rgb(232 90 145 / 0.5);
+  outline-offset: 4px;
+}
+
+#orchestrator-page .label-slot {
+  position: relative;
+  display: inline-block;
+}
+
+#orchestrator-page .chevron {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* Chapter menu: a glass popover above the progress row (desktop). promo.js
+   positions it and runs its motion (GSAP). */
+#orchestrator-page .chapter-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: rgb(0 0 0 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+}
+
+#orchestrator-page .chapter-menu {
+  position: fixed;
+  z-index: 40;
+  width: 320px;
+  padding: 8px;
+  border: 1px solid rgb(255 251 245 / 0.1);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(43 37 35 / 0.82), rgb(24 18 16 / 0.86));
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  transform-origin: 20% 100%;
+}
+
+#orchestrator-page .menu-grab {
+  display: none;
+}
+
+#orchestrator-page .menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#orchestrator-page .menu-item {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--taupe-50);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  gap: 10px;
+  grid-template-columns: 26px 1fr 16px;
+  line-height: 20px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#orchestrator-page .menu-num {
+  color: var(--taupe-400);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+#orchestrator-page .menu-item.is-up {
+  color: var(--taupe-400);
+}
+
+#orchestrator-page .menu-item.is-up .menu-num {
+  color: var(--taupe-500);
+}
+
+#orchestrator-page .menu-item.is-current {
+  background: rgb(255 251 245 / 0.06);
+  font-weight: 500;
+  font-synthesis: none;
+}
+
+#orchestrator-page .menu-item:hover {
+  background: rgb(255 251 245 / 0.05);
+}
+
+#orchestrator-page .menu-item:focus-visible {
+  outline: 2px solid rgb(232 90 145 / 0.5);
+  outline-offset: -2px;
+}
+
+#orchestrator-page .menu-mark {
+  display: grid;
+  place-items: center;
+}
+
+#orchestrator-page .menu-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink-400);
+}
+
+#orchestrator-page .menu-check {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--pink-400);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+#orchestrator-page .label-text {
+  display: block;
+}
+
+/* Chapter number (rolls) and name (crossfades): stacked old / new. */
+#orchestrator-page .label-num,
+#orchestrator-page .label-name {
+  display: inline-grid;
+  vertical-align: top;
+}
+
+#orchestrator-page .label-num {
+  overflow: clip;
+}
+
+#orchestrator-page .label-num > *,
+#orchestrator-page .label-name > * {
+  grid-area: 1 / 1;
+}
+
+#orchestrator-page .label-text.is-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Replay: the same glass pill as Back to start (height, icon, padding,
+   Sans 13/18 Medium), 16px after the end of the line, vertically centred
+   on the progress row (label + 8px + line). Out of the flow, so the row
+   keeps the label's and the line's height and nothing moves around it. */
+#orchestrator-page .replay {
+  position: absolute;
+  bottom: calc((var(--progress-lh) + 10px - var(--back)) / 2);
+  left: calc(var(--track-w) + 16px);
+  display: inline-flex;
+  height: var(--back);
+  align-items: center;
+  gap: calc(var(--back) * 8 / 36);
+  padding: 0 calc(var(--back) * 16 / 36);
+  border-radius: 999px;
+  color: var(--taupe-200);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--ui);
+  font-weight: 500;
+  line-height: var(--ui-lh);
+  white-space: nowrap;
+  transition: color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .replay svg {
+  width: calc(var(--back) * 16 / 36);
+  height: calc(var(--back) * 16 / 36);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .replay:hover svg {
+  transform: rotate(-60deg);
+}
+
+#orchestrator-page .replay:focus-visible {
+  outline: 2px solid rgb(232 90 145 / 0.5);
+  outline-offset: 2px;
+}
+
+/* Chapter progress: one continuous line (Taupe 700, 2px) with a Pink 400
+   fill showing the current chapter's animation progress (promo.js sets it
+   each frame from the chapter time). Not clickable. */
+#orchestrator-page .progress-track {
+  position: relative;
+  width: var(--track-w);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--taupe-700);
+}
+
+#orchestrator-page .progress-track .fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--pink-400);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+#orchestrator-page .copy-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Chapter copy: vertically centred between the header and the bottom row. */
+#orchestrator-page .copy {
+  position: absolute;
+  top: var(--header);
+  bottom: calc(var(--bottom) + 48px);
+  left: var(--margin);
+  display: flex;
+  width: var(--copy);
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* No CSS transform or transition on the copy: GSAP alone moves its lines. */
+#orchestrator-page .copy-inner {
+  pointer-events: auto;
+}
+
+#orchestrator-page .headline {
+  margin: 0;
+  color: var(--taupe-100);
+  font-family: var(--font-sans);
+  font-size: var(--h2);
+  font-weight: 500; /* STK Bureau Sans Medium (the 500 @font-face) */
+  font-synthesis: none; /* never a faux bold or faux italic */
+  letter-spacing: -0.02em;
+  line-height: var(--h2-lh);
+  text-wrap: balance;
+}
+
+#orchestrator-page .headline em {
+  /* The accent: STK Bureau Serif Book Italic at the headline's size; its
+     own box so it can settle after its line (SplitText reveal). */
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* SplitText line masks: a little room for descenders and the italic
+   overhang, so the wipe never crops a glyph. */
+#orchestrator-page .headline .line-mask {
+  margin: 0 -0.08em -0.12em;
+  padding: 0 0.08em 0.12em;
+}
+
+#orchestrator-page .body {
+  max-width: var(--body-w);
+  margin: calc(var(--body) * 1.1) 0 0;
+  color: var(--taupe-300);
+  font-size: var(--body);
+  line-height: var(--body-lh);
+  text-wrap: pretty;
+}
+
+/* Hero and CTA: one centred block over the Grid, placed from the top
+   (promo.js sets --hero-top / --cta-top from the viewport height). */
+#orchestrator-page .copy.is-hero,
+#orchestrator-page .copy.is-cta {
+  top: 0;
+  right: var(--margin);
+  bottom: auto;
+  width: auto;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+}
+
+#orchestrator-page .copy.is-hero {
+  padding-top: var(--hero-top, 138px);
+}
+
+#orchestrator-page .copy.is-cta {
+  padding-top: var(--cta-top, 186px);
+}
+
+#orchestrator-page .copy.is-hero .headline {
+  max-width: 9.5em;
+  margin: 0 auto;
+  font-size: var(--hero-size);
+  line-height: var(--hero-lh);
+  letter-spacing: -0.03em;
+}
+
+/* CTA headline: same size as the chapter headlines (50/54 at 1440), two
+   balanced lines, at most 700px wide at 1440. */
+#orchestrator-page .copy.is-cta .headline {
+  max-width: calc(var(--h2) * 14);
+  margin: 0 auto;
+}
+
+#orchestrator-page .copy.is-hero .body,
+#orchestrator-page .copy.is-cta .body {
+  max-width: var(--hero-sub-w);
+  margin: var(--hero-gap, calc(var(--hero-sub) * 27 / 17)) auto 0;
+  font-size: var(--hero-sub);
+  line-height: var(--hero-sub-lh);
+}
+
+#orchestrator-page .copy.is-cta .body {
+  max-width: var(--cta-sub-w, 551px);
+  margin-top: calc(22px * var(--s));
+}
+
+/* A body line break ("\n" in story.js): promo.js only inserts it above
+   768px wide. */
+
+#orchestrator-page .copy.is-cta .actions {
+  margin-top: calc(32px * var(--s));
+}
+
+/* Scroll cue: only the arrow (Figma "Scroll hint"), 32×32 at 1440 → 36 at
+   1920, centred 36px under the subtitle. */
+#orchestrator-page .hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--hint, 32px);
+  height: var(--hint, 32px);
+  margin: calc(36px * var(--s)) auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--taupe-300);
+  cursor: pointer;
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .hint:hover,
+#orchestrator-page .hint:focus-visible {
+  color: var(--taupe-100);
+}
+
+#orchestrator-page .hint:focus-visible {
+  outline: 2px solid rgb(232 90 145 / 0.5);
+}
+
+#orchestrator-page .hint svg {
+  width: 100%;
+  height: 100%;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(1.3px * var(--s));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#orchestrator-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: calc(var(--body) * 1.6);
+}
+
+/* ------------------------------------------------ conversation column */
+
+#orchestrator-page .conversation {
+  /* A feed: the column starts 80px above its first item so items leaving
+     upwards dissolve through a soft mask instead of clipping. */
+  position: fixed;
+  top: calc(var(--header) + 24px - 80px);
+  right: var(--margin);
+  z-index: 12;
+  display: flex;
+  width: var(--conv);
+  flex-direction: column;
+  gap: var(--gap);
+  padding-top: 80px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 80px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 80px);
+}
+
+#orchestrator-page .conversation > * {
+  flex: none;
+  will-change: opacity, transform;
+}
+
+#orchestrator-page .bubble {
+  max-width: min(88%, calc(var(--bubble-w) + 36px * var(--s)));
+  padding: calc(12px * var(--s)) calc(18px * var(--s));
+  border-radius: calc(16px * var(--s));
+  font-size: var(--bubble);
+  line-height: var(--bubble-lh);
+}
+
+#orchestrator-page .bubble.is-user {
+  align-self: flex-end;
+  border-bottom-right-radius: calc(4px * var(--s));
+  background: var(--taupe-700);
+  color: var(--taupe-100);
+}
+
+#orchestrator-page .bubble.is-agent {
+  align-self: flex-start;
+  border-bottom-left-radius: calc(4px * var(--s));
+  border: 1px solid var(--taupe-800);
+  background: var(--taupe-900);
+  color: var(--taupe-200);
+}
+
+#orchestrator-page .bubble-text {
+  display: block;
+}
+
+/* A link inside a reply (07 "here"): the bubble's own colour, a 1px
+   underline 3px below; on hover the underline brightens to Taupe 50. */
+#orchestrator-page .bubble-link {
+  color: inherit;
+  pointer-events: auto;
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .bubble-link:hover,
+#orchestrator-page .bubble-link:focus-visible {
+  text-decoration-color: var(--taupe-50);
+}
+
+#orchestrator-page .bubble-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid rgb(232 90 145 / 0.5);
+  outline-offset: 2px;
+}
+
+#orchestrator-page .bubble-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: var(--pink-300);
+  font-family: var(--font-mono);
+  font-size: calc(10px * var(--s));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#orchestrator-page .bubble-label::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  content: "";
+  background: var(--pink-400);
+}
+
+#orchestrator-page .bubble-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--taupe-800);
+  border-radius: 999px;
+  color: var(--taupe-300);
+  font-size: var(--tag);
+}
+
+#orchestrator-page .bubble-source svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* ---------------------------------------------------------- cards */
+
+#orchestrator-page .card {
+  border: 1px solid var(--taupe-800);
+  border-radius: 10px;
+  background: rgb(43 37 35 / 0.92);
+  color: var(--taupe-200);
+}
+
+#orchestrator-page .card p {
+  margin: 0;
+}
+
+#orchestrator-page .card .lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sequence graph (04). */
+#orchestrator-page .graph {
+  padding: calc(12px * var(--s));
+}
+
+#orchestrator-page .graph-title {
+  padding-bottom: 10px;
+  color: var(--taupe-400);
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--s));
+}
+
+#orchestrator-page .graph-nodes {
+  display: grid;
+  gap: calc(14px * var(--s));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#orchestrator-page .graph-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(8px * var(--s)) 10px;
+  border: 1px solid var(--taupe-800);
+  border-radius: 6px;
+  background: var(--taupe-950);
+  color: var(--taupe-500);
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--s));
+}
+
+/* Running ring: fades in around the running step (promo.js morphs every
+   state change with GSAP), never jumps. */
+#orchestrator-page .graph-ring {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--pink-400);
+  border-radius: 9px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#orchestrator-page .graph-node[data-state="running"] .graph-ring {
+  opacity: 0.45;
+}
+
+#orchestrator-page .graph-node + .graph-node::before {
+  position: absolute;
+  top: calc(-14px * var(--s) - 1px);
+  left: 50%;
+  height: calc(14px * var(--s));
+  border-left: 1px solid var(--taupe-700);
+  content: "";
+}
+
+#orchestrator-page .graph-icon {
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+
+#orchestrator-page .graph-id {
+  flex: 1;
+}
+
+#orchestrator-page .graph-state {
+  display: grid;
+  justify-items: end;
+  font-family: var(--font-sans);
+  font-size: calc(11px * var(--s));
+}
+
+/* State labels crossfade (stacked). */
+#orchestrator-page .graph-state > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+
+#orchestrator-page .graph-node[data-state="pending"] .is-pending,
+#orchestrator-page .graph-node[data-state="running"] .is-running,
+#orchestrator-page .graph-node[data-state="done"] .is-done {
+  opacity: 1;
+}
+
+#orchestrator-page .graph-node[data-state="running"] {
+  border-color: var(--pink-400);
+  color: var(--taupe-100);
+}
+
+#orchestrator-page .graph-node[data-state="running"] .graph-state {
+  color: var(--pink-300);
+}
+
+#orchestrator-page .graph-node[data-state="done"] {
+  border-color: var(--taupe-700);
+  color: var(--taupe-200);
+}
+
+#orchestrator-page .graph-node[data-state="done"] .graph-state {
+  color: var(--taupe-300);
+}
+
+/* skill.md card (05). */
+#orchestrator-page .skill-md {
+  padding: calc(14px * var(--s));
+  font-size: var(--tag);
+  line-height: calc(var(--tag) * 16 / 12);
+}
+
+#orchestrator-page .skill-md .file {
+  margin-bottom: 8px;
+  color: var(--taupe-400);
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--s));
+}
+
+#orchestrator-page .skill-md .desc {
+  color: var(--taupe-100);
+  font-weight: 500;
+}
+
+#orchestrator-page .skill-md .lines li {
+  color: var(--taupe-300);
+}
+
+#orchestrator-page .skill-md .lines li::before {
+  content: "— ";
+  color: var(--taupe-600);
+}
+
+#orchestrator-page .skill-md .tool {
+  margin-top: 8px;
+  color: var(--taupe-300);
+}
+
+/* ---------------------------------------------------------- overlays */
+
+#orchestrator-page .overlays,
+#orchestrator-page .overlay-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#orchestrator-page .pin,
+#orchestrator-page .hop-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+#orchestrator-page .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--taupe-800);
+  border-radius: 999px;
+  background: rgb(24 18 16 / 0.85);
+  color: var(--taupe-300);
+  font-size: var(--tag);
+  line-height: calc(var(--tag) * 16 / 12);
+  white-space: nowrap;
+}
+
+#orchestrator-page .check-tag {
+  border-color: var(--pink-400);
+  color: var(--taupe-100);
+}
+
+#orchestrator-page .ineligible-tag {
+  color: var(--taupe-500);
+  font-size: calc(11px * var(--s));
+}
+
+/* Chapter 07: document chips travelling from Knowledge to the Orchestrator. */
+#orchestrator-page .doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--taupe-700);
+  border-radius: 6px;
+  background: var(--taupe-900);
+  color: var(--taupe-200);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+#orchestrator-page .doc-chip svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: var(--taupe-300);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+#orchestrator-page .hop-number {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  place-items: center;
+  border: 1px solid var(--pink-400);
+  border-radius: 50%;
+  background: var(--taupe-950);
+  color: var(--taupe-100);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Trace chips (09): one per span along the frozen journey. */
+#orchestrator-page .trace-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--taupe-700);
+  border-radius: 6px;
+  background: var(--taupe-900);
+  color: var(--taupe-50);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+#orchestrator-page .trace-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink-400);
+}
+
+#orchestrator-page .trace-dot.is-gold {
+  background: var(--gold);
+}
+
+#orchestrator-page .trace-ms {
+  color: var(--taupe-500);
+}
+
+/* Node labels (Iteration 16): one per lit node, its events inside it.
+   Name line: Pink 400 dot (Lavender for memory) + Sans Medium 12/16,
+   Taupe 50; events below, indented 12px, Mono 10/13, newest Taupe 300,
+   older Taupe 500. promo.js places them (solver), grows them (Flip) and
+   fades them; no CSS transitions. */
+#orchestrator-page .node-label {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px 7px 8px;
+  border: 1px solid var(--taupe-700);
+  border-radius: 6px;
+  background: rgb(43 37 35 / 0.92);
+  white-space: nowrap;
+}
+
+/* Iteration 20: labels and trace chips follow their nodes every frame at
+   sub-pixel precision (translate3d); will-change only while the camera
+   moves. */
+#orchestrator-page .node-label,
+#orchestrator-page .trace-chip {
+  will-change: auto;
+}
+
+#orchestrator-page.cam-moving .node-label,
+#orchestrator-page.cam-moving .trace-chip {
+  will-change: transform;
+}
+
+#orchestrator-page .node-label.is-measure {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+#orchestrator-page .nl-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--taupe-50);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-synthesis: none;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+#orchestrator-page .nl-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pink-400);
+}
+
+#orchestrator-page .node-label.is-memory .nl-dot {
+  background: var(--lavender);
+}
+
+#orchestrator-page .node-label.is-external .nl-dot {
+  background: var(--gold);
+}
+
+/* Iteration 19: an MCP event line starts with a gold dot. */
+#orchestrator-page .nl-ev-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 1px;
+}
+
+#orchestrator-page .nl-events {
+  overflow: hidden;
+  padding-left: 12px;
+}
+
+#orchestrator-page .nl-ev {
+  color: var(--taupe-300);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 13px;
+}
+
+#orchestrator-page .nl-ev:first-child {
+  margin-top: 4px;
+}
+
+#orchestrator-page .nl-ev.is-old,
+#orchestrator-page .nl-more {
+  color: var(--taupe-500);
+}
+
+#orchestrator-page .nl-more {
+  margin-left: 2ch;
+}
+
+/* Mobile last resort: the label collapses to its 8px dot; a tap shows the
+   name. */
+#orchestrator-page .node-label.is-collapsed {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+#orchestrator-page .node-label.is-collapsed .nl-events,
+#orchestrator-page .node-label.is-collapsed .nl-name {
+  display: none;
+}
+
+#orchestrator-page .node-label.is-collapsed .nl-dot {
+  width: 8px;
+  height: 8px;
+}
+
+#orchestrator-page .node-label.is-collapsed.is-revealed {
+  padding: 4px 8px;
+  border-color: var(--taupe-700);
+  background: rgb(43 37 35 / 0.92);
+}
+
+#orchestrator-page .node-label.is-collapsed.is-revealed .nl-name {
+  display: inline;
+}
+
+/* Leader line from a stepped-out label (or 09 chip) to its node. */
+#orchestrator-page .nl-leader {
+  fill: none;
+  stroke: var(--taupe-600);
+  stroke-dasharray: 2 2;
+  stroke-width: 1;
+  opacity: 0;
+}
+
+/* The merged label replaces the lit node's Grid label. */
+#orchestrator-page.merged-labels .grid-label.is-lit,
+#orchestrator-page.merged-labels .grid-label.is-focus {
+  opacity: 0 !important;
+}
+
+/* ?debug=stage: occupied areas (pink) and lit shapes (lavender). */
+#orchestrator-page .stage-debug {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+#orchestrator-page .stage-debug > div {
+  position: absolute;
+  border: 1px dashed;
+}
+
+#orchestrator-page .debug-area { border-color: rgb(232 90 145 / 0.8); background: rgb(232 90 145 / 0.06); }
+#orchestrator-page .debug-lit { border-color: rgb(200 183 231 / 0.9); }
+#orchestrator-page .debug-line { border-color: rgb(255 178 140 / 0.6); }
+/* ?debug=labels: tried spots (faint), chosen spots, leader spots, lines. */
+#orchestrator-page .debug-try { border-color: rgb(200 192 182 / 0.12); }
+#orchestrator-page .debug-spot { border-color: rgb(120 220 160 / 0.9); }
+#orchestrator-page .debug-leader { border-color: rgb(255 210 90 / 0.9); }
+#orchestrator-page .debug-own { border-color: rgb(120 200 255 / 0.9); border-style: solid; }
+#orchestrator-page .label-debug .debug-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#orchestrator-page .label-debug .debug-svg line { stroke: rgb(255 178 140 / 0.55); stroke-width: 1; }
+
+/* Front views (10, 11) over the receded Grid. */
+#orchestrator-page .front-view {
+  position: absolute;
+  top: 50%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#orchestrator-page .folders-view {
+  display: grid;
+  justify-items: center;
+  gap: 56px;
+}
+
+#orchestrator-page .folder-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#orchestrator-page .folder {
+  padding: calc(16px * var(--s));
+  font-size: var(--tag);
+  transform: translateY(var(--rise, 0));
+}
+
+#orchestrator-page .folder-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px !important;
+  color: var(--taupe-100);
+  font-family: var(--font-mono);
+}
+
+#orchestrator-page .folder-path svg {
+  width: 14px;
+  height: 12px;
+  fill: none;
+  stroke: var(--pink-400);
+}
+
+#orchestrator-page .folder .lines li {
+  padding: 3px 0 3px 14px;
+  color: var(--taupe-300);
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--s));
+}
+
+#orchestrator-page .owner {
+  margin-top: 12px !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--taupe-800);
+  color: var(--taupe-400);
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--s));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#orchestrator-page .shared-tool {
+  display: inline-flex;
+  gap: 10px;
+  justify-self: start;
+  margin-left: 12%;
+  padding: 8px 12px;
+  font-size: var(--tag);
+  transform: translateY(var(--rise, 0));
+}
+
+#orchestrator-page .shared-tool .note {
+  color: var(--taupe-500);
+}
+
+#orchestrator-page .shared-tool .note-short {
+  display: none;
+}
+
+/* The "reached by name" connector (Iteration 18): 1.5px, 4/4 dashes, round
+   caps, Taupe 500; promo.js keeps it 6px clear of the card and the pill. */
+#orchestrator-page .owner-line {
+  fill: none;
+  stroke: var(--taupe-500);
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+/* Chapter 10 on mobile (Iteration 18, Figma "10 Ownership · 390"): the
+   cards stacked and centred (card_activation, connector, the shared tool
+   pill centred under it, 20px, appointments). Natural sizes; promo.js
+   scales the group to 82%, so 44 / 29 / 24px here are 36 / 24 / 20px on
+   screen. */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 501px) {
+  #orchestrator-page .folders-view {
+    gap: 0;
+  }
+
+  #orchestrator-page .folder-row {
+    display: contents;
+  }
+
+  #orchestrator-page .folders-view .folder {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  #orchestrator-page .folders-view .folder:first-child {
+    order: 1;
+  }
+
+  /* Figma rows are 24px apart at 82%. */
+  #orchestrator-page .folders-view .folder .lines li {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  #orchestrator-page .folders-view .shared-tool {
+    order: 2;
+    box-sizing: border-box;
+    align-items: center;
+    justify-self: center;
+    gap: 4px;
+    height: 29px;
+    margin: 44px 0 24px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  #orchestrator-page .folders-view .folder:nth-child(2) {
+    order: 3;
+  }
+
+  #orchestrator-page .shared-tool .folder-name,
+  #orchestrator-page .shared-tool .note-short {
+    color: var(--taupe-400);
+  }
+
+  #orchestrator-page .shared-tool .note {
+    display: none;
+  }
+
+  #orchestrator-page .shared-tool .note-short {
+    display: inline;
+  }
+}
+
+/* Chapter 11: the phase caption over one centred column of recycled
+   cards scrolling up endlessly (promo.js moves the wrapper, places every
+   card and sets its focus); soft 120px masks top and bottom. */
+#orchestrator-page .convos-view {
+  top: var(--header);
+  bottom: var(--bottom);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* "SIMULATED · v1.4 → v1.5": Mono 12, quiet; each part swaps in its own
+   box (the version rolls, the words crossfade, the width eases). */
+#orchestrator-page .convo-caption {
+  flex: none;
+  margin: 0;
+  color: var(--taupe-400);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+  text-align: center;
+  white-space: pre;
+  opacity: 0;
+}
+
+#orchestrator-page .cap-box {
+  display: inline-grid;
+  justify-items: start;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+#orchestrator-page .cap-box > * {
+  grid-area: 1 / 1;
+  white-space: pre;
+}
+
+#orchestrator-page .cap-next {
+  color: var(--lavender);
+}
+
+#orchestrator-page .convo-col {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+}
+
+/* Reduced motion: one still cycle, tighter, no mask (promo.js scales the
+   stack to fit). */
+#orchestrator-page .convos-view.is-still .convo-col {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#orchestrator-page .convos-view.is-still .convo-track {
+  transform-origin: top center;
+}
+
+#orchestrator-page .convos-view.is-still .convo {
+  padding: calc(10px * var(--s)) calc(14px * var(--s));
+}
+
+#orchestrator-page .convos-view.is-still .convo-tags {
+  margin-bottom: 6px;
+}
+
+/* The cards' frame: each card is placed by its own transform (promo.js). */
+#orchestrator-page .convo-track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+#orchestrator-page .convo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(14px * var(--s)) calc(16px * var(--s));
+  box-sizing: border-box;
+  opacity: 0.45;
+  transform: scale(0.98);
+  will-change: transform, opacity; /* permanent: never toggled */
+}
+
+#orchestrator-page .convo.is-reviewed {
+  border-color: var(--lavender);
+}
+
+#orchestrator-page .convo-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Figma "Card / Simulated conversation": phase tag, then the "into next
+   version" tag on flagged live cards. */
+#orchestrator-page .convo-tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#orchestrator-page .convo-phase,
+#orchestrator-page .convo-next {
+  padding: 1px 6px;
+  border: 1px solid var(--taupe-700);
+  border-radius: 4px;
+  color: var(--taupe-400);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  line-height: 14px;
+}
+
+#orchestrator-page .convo-next {
+  border-color: rgb(200 183 231 / 0.45);
+  color: var(--lavender);
+}
+
+#orchestrator-page .convo-next[hidden] {
+  display: none;
+}
+
+#orchestrator-page .convo-user {
+  color: var(--taupe-100);
+  font-size: calc(15px * var(--s));
+  line-height: calc(22px * var(--s));
+}
+
+#orchestrator-page .convo-reply {
+  margin-top: 4px !important;
+  color: var(--taupe-400);
+  font-size: calc(14px * var(--s));
+  line-height: calc(20px * var(--s));
+}
+
+/* The part of a reply that points to something ("a quote"): styled as the
+   07 "here" link, in the reply's own colour (`link` in the story pool). */
+#orchestrator-page .convo-link {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* The result mark pops in as its card passes the focus band. */
+#orchestrator-page .convo-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4); /* promo.js pops it in with GSAP at the focus band */
+}
+
+#orchestrator-page .convo-mark.is-pass { background: var(--pink-400); }
+#orchestrator-page .convo-mark.is-fail { background: var(--coral); }
+#orchestrator-page .convo-mark.is-review { background: var(--lavender); }
+
+/* The collapsed sequence pill only shows in the mobile layout. */
+#orchestrator-page .graph-pill {
+  display: none;
+}
+
+/* ------------------------------------------------- contact form pop-up */
+
+/* Iteration 17 (Figma "Contact form pop-up", Components "Form field",
+   "Checkbox", "Contact form", "Contact form · Success"). contact-form.js
+   builds it and animates it with GSAP. Desktop and tablet: a centred card
+   over the page, dimmed to 72% and slightly blurred. Mobile (.is-sheet): a
+   bottom sheet. */
+#orchestrator-page .cf-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+#orchestrator-page .cf-root[hidden],
+#orchestrator-page .cf-root [hidden] {
+  display: none !important;
+}
+
+#orchestrator-page .cf-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(24 18 16 / 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+#orchestrator-page .cf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  outline: none;
+}
+
+#orchestrator-page .cf-panel {
+  position: relative;
+  display: flex;
+  width: 520px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--taupe-500);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgb(43 37 35 / 0.95), rgb(24 18 16 / 0.96));
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  color: var(--taupe-300);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+#orchestrator-page .cf-panel.is-done {
+  width: 440px;
+}
+
+#orchestrator-page .cf-grab {
+  display: none;
+}
+
+#orchestrator-page .cf-scroll {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#orchestrator-page .cf-view[hidden] {
+  display: none;
+}
+
+/* The form: 28 32 32, 20px between rows. */
+#orchestrator-page .cf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 28px 32px 32px;
+}
+
+#orchestrator-page .cf-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#orchestrator-page .cf-titles {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#orchestrator-page .cf-title,
+#orchestrator-page .cf-done-title {
+  margin: 0;
+  color: var(--taupe-50);
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-synthesis: none;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 30px;
+  outline: none;
+}
+
+#orchestrator-page .cf-intro {
+  margin: 0;
+  color: var(--taupe-300);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+#orchestrator-page .cf-close {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(255 251 245 / 0.14);
+  border-radius: 999px;
+  background: rgb(255 251 245 / 0.06);
+  color: var(--taupe-200);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .cf-close:hover {
+  border-color: rgb(255 251 245 / 0.24);
+  background: rgb(255 251 245 / 0.1);
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .cf-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+
+#orchestrator-page .cf-row {
+  display: flex;
+  gap: 12px;
+}
+
+#orchestrator-page .cf-row > .cf-field {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Form field: label Sans 13/18 Taupe 300; input 44px, radius 8, Taupe 950,
+   1px Taupe 700; focus Pink 400 with a 3px ring at 25%; error Coral 300
+   and a Coral 12/16 message. */
+#orchestrator-page .cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#orchestrator-page .cf-label {
+  color: var(--taupe-300);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#orchestrator-page .cf-input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--taupe-700);
+  border-radius: 8px;
+  outline: none;
+  background: var(--taupe-950);
+  box-shadow: 0 0 0 0 rgb(232 90 145 / 0);
+  color: var(--taupe-50);
+  caret-color: var(--taupe-50);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  transition: border-color var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#orchestrator-page .cf-input:hover {
+  border-color: var(--taupe-600);
+}
+
+#orchestrator-page .cf-input:focus {
+  border-color: var(--pink-400);
+  box-shadow: 0 0 0 3px rgb(232 90 145 / 0.25);
+}
+
+#orchestrator-page .cf-field.is-error .cf-input {
+  border-color: var(--coral);
+}
+
+#orchestrator-page .cf-field.is-error .cf-input:focus {
+  box-shadow: 0 0 0 3px rgb(255 178 140 / 0.2);
+}
+
+#orchestrator-page .cf-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--taupe-950) inset;
+  -webkit-text-fill-color: var(--taupe-50);
+}
+
+#orchestrator-page .cf-error {
+  margin: 0;
+  color: var(--coral);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#orchestrator-page .cf-privacy {
+  margin: 0;
+  color: var(--taupe-400);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+#orchestrator-page .cf-link {
+  color: var(--taupe-300);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .cf-link:hover {
+  color: var(--taupe-50);
+}
+
+/* Checkbox 18px, radius 4: off Taupe 500 outline; on Pink 400 fill with a
+   dark check. The native input stays on top (invisible) for keyboard,
+   screen readers and clicks. */
+#orchestrator-page .cf-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#orchestrator-page .cf-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  color: var(--taupe-50);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#orchestrator-page .cf-checkbox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+#orchestrator-page .cf-box {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--taupe-500);
+  border-radius: 4px;
+  background: var(--taupe-950);
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .cf-box svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: var(--taupe-950);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .cf-check:hover .cf-box {
+  border-color: var(--taupe-300);
+}
+
+#orchestrator-page .cf-checkbox:checked + .cf-box {
+  border-color: var(--pink-400);
+  background: var(--pink-400);
+}
+
+#orchestrator-page .cf-checkbox:checked + .cf-box svg {
+  opacity: 1;
+}
+
+#orchestrator-page .cf-checkbox:focus-visible + .cf-box {
+  box-shadow: 0 0 0 3px rgb(232 90 145 / 0.35);
+}
+
+#orchestrator-page .cf-unsub {
+  margin: 0;
+  color: var(--taupe-500);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+#orchestrator-page .cf-failed {
+  margin: 0;
+  color: var(--coral);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Buttons: the cream primary (full-width Submit), the outline Close, the
+   text link; the cream dims to Taupe 300 on hover (as .btn-primary). */
+#orchestrator-page .cf-submit,
+#orchestrator-page .cf-btn {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-synthesis: none;
+  font-weight: 500;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+}
+
+#orchestrator-page .cf-submit,
+#orchestrator-page .cf-btn-primary {
+  width: 100%;
+  background: var(--taupe-100);
+  color: var(--taupe-950);
+}
+
+#orchestrator-page .cf-submit:hover,
+#orchestrator-page .cf-btn-primary:hover {
+  background: var(--taupe-300);
+}
+
+#orchestrator-page .cf-submit:disabled {
+  cursor: progress;
+  background: var(--taupe-300);
+}
+
+#orchestrator-page .cf-btn-outline {
+  width: 100%;
+  border-color: var(--taupe-600);
+  background: transparent;
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .cf-btn-outline:hover {
+  border-color: var(--taupe-400);
+  background: rgb(255 251 245 / 0.04);
+}
+
+#orchestrator-page .cf-btn-text {
+  min-height: 0;
+  padding: 4px 0;
+  background: none;
+  color: var(--taupe-50);
+}
+
+#orchestrator-page .cf-btn-text:hover {
+  color: var(--taupe-300);
+}
+
+#orchestrator-page .cf-submit:focus-visible,
+#orchestrator-page .cf-btn:focus-visible,
+/* Walkthrough video pop-up (video-popup.js): the contact form's shell
+   (72% dim with a 4px blur, dark glass card, Taupe 500 outline, radius 16,
+   the round close button) around a 16:9 YouTube player, up to 960px wide.
+   The close button sits just above the card's top-right corner, so it never
+   covers the player's own controls; beside it on a phone in landscape. */
+#orchestrator-page .vp-root {
+  --vp-margin: 24px;
+  --vp-close: 44px; /* 32px button + 12px gap */
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+#orchestrator-page .vp-root[hidden] {
+  display: none !important;
+}
+
+#orchestrator-page .vp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(24 18 16 / 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+#orchestrator-page .vp {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--vp-margin);
+  outline: none;
+}
+
+#orchestrator-page .vp-panel {
+  position: relative;
+  width: min(960px, calc(100vw - 2 * var(--vp-margin)), calc((100vh - 2 * var(--vp-margin) - 2 * var(--vp-close)) * 16 / 9));
+  width: min(960px, calc(100vw - 2 * var(--vp-margin)), calc((100dvh - 2 * var(--vp-margin) - 2 * var(--vp-close)) * 16 / 9));
+  border: 1px solid var(--taupe-500);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgb(43 37 35 / 0.95), rgb(24 18 16 / 0.96));
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+#orchestrator-page .vp-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  background: #000;
+}
+
+#orchestrator-page .vp-player {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#orchestrator-page .vp-close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+}
+
+/* Tablet and mobile: 16px side margins. */
+@media (max-width: 899px) {
+  #orchestrator-page .vp-root {
+    --vp-margin: 16px;
+  }
+}
+
+/* A phone in landscape: the video takes the screen's height, the close
+   button moves beside the card's top-right corner. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #orchestrator-page .vp {
+    padding: var(--vp-margin) calc(var(--vp-margin) + env(safe-area-inset-right, 0px)) var(--vp-margin) calc(var(--vp-margin) + env(safe-area-inset-left, 0px));
+  }
+
+  #orchestrator-page .vp-panel {
+    width: min(960px, calc(100vw - 2 * var(--vp-margin) - 2 * var(--vp-close) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc((100vh - 2 * var(--vp-margin)) * 16 / 9));
+    width: min(960px, calc(100vw - 2 * var(--vp-margin) - 2 * var(--vp-close) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc((100dvh - 2 * var(--vp-margin)) * 16 / 9));
+  }
+
+  #orchestrator-page .vp-close {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 12px);
+  }
+}
+
+#orchestrator-page .cf-close:focus-visible,
+#orchestrator-page .cf-link:focus-visible {
+  outline: 2px solid rgb(232 90 145 / 0.6);
+  outline-offset: 2px;
+}
+
+#orchestrator-page .cf-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+}
+
+#orchestrator-page .cf-submit.is-sending .cf-spinner {
+  display: inline-flex;
+}
+
+#orchestrator-page .cf-spinner svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+/* Success (Figma "Success · final (desktop)"): content centred, a solid
+   72px Rasa green badge with a dark green check, "Request sent" 26/32, one
+   line, Close (outline) and Read the docs (cream) side by side. */
+#orchestrator-page .cf-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 40px 36px;
+  text-align: center;
+}
+
+#orchestrator-page .cf-badge {
+  display: inline-flex;
+  width: 72px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #72DAB7;
+}
+
+#orchestrator-page .cf-badge svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #296F62;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+#orchestrator-page .cf-done-title {
+  margin-top: 30px;
+  font-size: 26px;
+  line-height: 32px;
+}
+
+#orchestrator-page .cf-done-text {
+  max-width: 340px;
+  margin: 12px 0 0;
+  color: var(--taupe-300);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+#orchestrator-page .cf-actions {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  margin-top: 38px;
+}
+
+#orchestrator-page .cf-actions .cf-btn {
+  flex: 1;
+}
+
+/* Mobile: a bottom sheet (full width, radius 20 at the top, grab handle),
+   above the on-screen keyboard (contact-form.js sets --cf-kb / --cf-vh from
+   visualViewport); it scrolls inside itself. */
+#orchestrator-page .cf-root.is-sheet .cf {
+  align-items: flex-end;
+  padding: 0;
+  bottom: var(--cf-kb, 0px);
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-panel,
+#orchestrator-page .cf-root.is-sheet .cf-panel.is-done {
+  width: 100%;
+  max-height: calc(var(--cf-vh, 100dvh) - 24px - var(--op-safe-top));
+  border-width: 1px 0 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 40px rgb(0 0 0 / 0.4);
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-grab {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 1;
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: #524A42;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-form {
+  padding: 28px 20px calc(32px + var(--op-safe-bottom));
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-title,
+#orchestrator-page .cf-root.is-sheet .cf-done-title {
+  font-size: 22px;
+  line-height: 30px;
+}
+
+/* Mobile success (Figma "Success · final (mobile sheet)"): centred, a 64px
+   badge, a full-width cream Done and a "Read the docs" text link below. */
+#orchestrator-page .cf-root.is-sheet .cf-success {
+  padding: 40px 24px calc(28px + var(--op-safe-bottom));
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-badge {
+  width: 64px;
+  height: 64px;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-badge svg {
+  width: 26px;
+  height: 26px;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-done-title {
+  margin-top: 20px;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-done-text {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-actions {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-actions .cf-btn-primary {
+  flex: none;
+  padding: 13px 16px;
+}
+
+#orchestrator-page .cf-root.is-sheet .cf-actions .cf-btn-text {
+  flex: none;
+  width: auto;
+}
+
+/* Names stack on narrow phones (the Figma 390 sheet keeps them side by
+   side; below 380px each field would be under 160px). */
+@media (max-width: 379px) {
+  #orchestrator-page .cf-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* Safe areas (notch, home bar) as lengths promo.js can read. */
+@property --op-safe-top { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --op-safe-bottom { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --op-safe-left { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --op-safe-right { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+/* ---------------------------------------------------- short landscape */
+
+/* A phone held sideways (Iteration 21): landscape and at most 500px tall,
+   at any width. Never the stacked mobile / tablet layout (their queries
+   leave it out): the desktop structure with compact values, which promo.js
+   sets (shortDims): 16px margins plus the safe areas, a 60px header, hero
+   40/44 and 14/20, chapter copy 24/28 to 30/34 and 14/20, the bottom row
+   16px from the bottom. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #orchestrator-page {
+    --op-safe-left: env(safe-area-inset-left, 0px);
+    --op-safe-right: env(safe-area-inset-right, 0px);
+    --op-safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* The scroll arrow 16px under the subtitle. */
+  #orchestrator-page .hint {
+    margin-top: 16px;
+  }
+
+  #orchestrator-page .bottom-left {
+    --track-w: min(300px, 36vw);
+  }
+
+  /* Conversation: from 12px under the header, the last two items (promo.js),
+     cards at 72% so the column ends above the bottom row. */
+  #orchestrator-page .conversation {
+    top: calc(var(--header) + 12px - 80px);
+  }
+
+  #orchestrator-page .conversation > .card {
+    align-self: flex-end;
+    zoom: 0.72;
+  }
+
+  /* Node labels a size down (the stage is small): name 10.5/14, events
+     9/12, tighter padding; the newest event plus a count (promo.js). */
+  #orchestrator-page .node-label {
+    padding: 4px 7px 5px 6px;
+  }
+
+  #orchestrator-page .nl-head {
+    gap: 5px;
+    font-size: 10.5px;
+    line-height: 14px;
+  }
+
+  #orchestrator-page .nl-ev {
+    font-size: 9px;
+    line-height: 12px;
+  }
+
+  #orchestrator-page .nl-ev:first-child {
+    margin-top: 2px;
+  }
+
+  /* 09: the trace chips a size down too. */
+  #orchestrator-page .trace-chip {
+    gap: 5px;
+    padding: 3px 6px;
+    font-size: 9.5px;
+    line-height: 12px;
+  }
+}
+
+/* ------------------------------------------------------------ tablet */
+
+/* Tablet layout ("Tablet · 834 portrait (first pass)", Iteration 17), 768 to
+   899px: the mobile structure with tablet values. 32px margins, the full
+   desktop header; the conversation top right (360px, last three items,
+   cards at 85%); the Grid between it and the copy; the copy anchored 48px
+   above the bottom row; progress (300px line) + Replay and the full Back to
+   start pill, 40px from the bottom. promo.js switches its own tablet
+   branches with the same breakpoints. */
+@media (min-width: 768px) and (max-width: 899px) and (orientation: portrait), (min-width: 768px) and (max-width: 899px) and (min-height: 501px) {
+  /* !important beats the fluid values promo.js sets on the container. */
+  #orchestrator-page {
+    --margin: 32px !important;
+    --header: 92px !important;
+    --bottom: 40px !important;
+    --copy: min(600px, calc(100vw - 64px)) !important;
+    --conv: 360px !important;
+    --h2: 44px !important;
+    --h2-lh: 48px !important;
+    --body: 17px !important;
+    --body-lh: 24px !important;
+    --body-w: 560px !important;
+    --hero-size: 72px !important;
+    --hero-lh: 78px !important;
+    --hero-sub: 17px !important;
+    --hero-sub-lh: 24px !important;
+    --hero-sub-w: 520px !important;
+    --cta-sub-w: 520px !important;
+    --hint: 32px !important;
+    --s: 1 !important;
+  }
+
+  /* The stage: the Grid emerges from under the conversation and fades into
+     the copy (promo.js eases --m-fade-top / --m-fade-bottom per chapter). */
+  #orchestrator-page .stage-shade:not(.is-centred-shade) {
+    background: linear-gradient(180deg,
+      var(--taupe-950) 0,
+      var(--taupe-950) var(--m-fade-top, 300px),
+      rgb(24 18 16 / 0) calc(var(--m-fade-top, 300px) + 90px),
+      rgb(24 18 16 / 0) calc(var(--m-fade-bottom, 800px) - 220px),
+      var(--taupe-950) calc(var(--m-fade-bottom, 800px) - 10px),
+      var(--taupe-950) 100%);
+  }
+
+  /* Hero and CTA: the Grid in the lower half, a top fade (from the copy)
+     and a 220px bottom fade. */
+  #orchestrator-page .stage-shade.is-centred-shade {
+    background:
+      linear-gradient(270deg, rgb(24 18 16 / 0.6) 0, rgb(24 18 16 / 0) 8vw),
+      linear-gradient(90deg, rgb(24 18 16 / 0.6) 0, rgb(24 18 16 / 0) 8vw),
+      linear-gradient(0deg, var(--taupe-950) 0, rgb(24 18 16 / 0) 220px);
+  }
+
+  /* Hero: 72/78 in two lines (470px), subtitle 17/24 (520px), arrow 32px
+     below. */
+  #orchestrator-page .copy.is-hero .headline {
+    max-width: 470px;
+  }
+
+  #orchestrator-page .hint {
+    margin-top: 32px;
+  }
+
+  /* CTA: 48/52 (700px, two lines), body 17/24 (520px), the two buttons
+     side by side 32px below. */
+  #orchestrator-page .copy.is-cta .headline {
+    max-width: 700px;
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  #orchestrator-page .copy.is-cta .body {
+    margin-top: 20px;
+  }
+
+  #orchestrator-page .copy.is-cta .actions {
+    margin-top: 32px;
+  }
+
+  /* Chapter copy: headline 44/48 (600px), body 17/24 (560px), 16px apart,
+     the body 48px above the bottom row (label + 8px + line). */
+  #orchestrator-page .copy:not(.is-hero):not(.is-cta) {
+    top: auto;
+    bottom: calc(var(--bottom) + var(--progress-lh) + 10px + 48px);
+    align-items: flex-end;
+  }
+
+  #orchestrator-page .copy:not(.is-hero):not(.is-cta) .body {
+    margin-top: 16px;
+  }
+
+  /* Conversation: cards at 85% (the 04 sequence graph and the 05 skill.md
+     card in full). */
+  #orchestrator-page .conversation > .card {
+    align-self: flex-end;
+    zoom: 0.85;
+  }
+
+  /* 11: the column (cards 420px) with its phase caption, centred in the
+     stage between the header and the copy (promo.js sets --m-top /
+     --m-bottom). */
+  #orchestrator-page .convos-view {
+    top: var(--m-top, 160px);
+    bottom: var(--m-bottom, 260px);
+  }
+
+  /* Bottom row: progress (a 300px line) + Replay, Back to start right. */
+  #orchestrator-page .bottom-left {
+    --track-w: 300px;
+  }
+}
+
+/* ------------------------------------------------------------ mobile */
+
+/* Mobile layout ("Mobile · 390 (first pass)"), below 768px only: 390×844
+   reference, fluid from 360 to 767px, 20px margins, safe areas. promo.js
+   switches its own mobile branches with the same breakpoint. */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 501px) {
+  /* !important beats the fluid values promo.js sets on the container. */
+  #orchestrator-page {
+    --op-safe-top: env(safe-area-inset-top, 0px);
+    --op-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --m-row-bottom: calc(27px + var(--op-safe-bottom));
+    --margin: 20px !important;
+    --copy: calc(100vw - 40px) !important;
+    --conv: calc(100vw - 40px) !important;
+    --header: 72px !important;
+    --h2: 28px !important;
+    --h2-lh: 32px !important;
+    --body: 14px !important;
+    --body-lh: 20px !important;
+    --body-w: 100% !important;
+    --hero-size: 46px !important;
+    --hero-lh: 50px !important;
+    --hero-sub: 15px !important;
+    --hero-sub-lh: 22px !important;
+    --hero-sub-w: 350px !important;
+    --cta-sub-w: 350px !important;
+    --bubble: 13px !important;
+    --bubble-lh: 19px !important;
+    --ui: 13px !important;
+    --ui-lh: 18px !important;
+    --progress: 11px !important;
+    --progress-lh: 14px !important;
+    --tag: 11px !important;
+    --node-label: 10px !important;
+    --pill: 44px !important;
+    --play: 28px !important;
+    --back: 34px !important;
+    --hint: 32px !important;
+    --s: 1 !important;
+  }
+
+  /* Header: the logo at 80% left, "Talk to an engineer" right. */
+  #orchestrator-page .site-header {
+    height: calc(72px + var(--op-safe-top));
+    padding: calc(17px + var(--op-safe-top)) 20px 0;
+  }
+
+  #orchestrator-page .brand {
+    height: 36px;
+  }
+
+  #orchestrator-page .logo {
+    width: 54.4px;
+    height: 25.6px;
+  }
+
+  #orchestrator-page .brand-name,
+  #orchestrator-page .header-actions .btn-text,
+  #orchestrator-page .se-full {
+    display: none;
+  }
+
+  #orchestrator-page .se-short {
+    display: inline;
+  }
+
+  /* The stage: the Grid emerges from under the conversation and fades into
+     the copy (promo.js eases --m-fade-top / --m-fade-bottom per chapter). */
+  #orchestrator-page .stage-shade:not(.is-centred-shade) {
+    background: linear-gradient(180deg,
+      var(--taupe-950) 0,
+      var(--taupe-950) var(--m-fade-top, 200px),
+      rgb(24 18 16 / 0) calc(var(--m-fade-top, 200px) + 70px),
+      rgb(24 18 16 / 0) calc(var(--m-fade-bottom, 620px) - 130px),
+      var(--taupe-950) calc(var(--m-fade-bottom, 620px) - 10px),
+      var(--taupe-950) 100%);
+  }
+
+  /* The labels of the chapter's path nodes, from the moment each first
+     lights (promo.js marks them .is-path); the rest stay unlabelled. Lit
+     tags Sans 11/14. */
+  #orchestrator-page.m-path-labels .grid-label:not(.is-path),
+  #orchestrator-page.m-path-labels .zone-label {
+    opacity: 0 !important;
+  }
+
+  #orchestrator-page .grid-label.is-lit,
+  #orchestrator-page .grid-label.is-focus {
+    line-height: 14px;
+  }
+
+  /* Chapter copy: anchored 24px above the bottom row. */
+  #orchestrator-page .copy:not(.is-hero):not(.is-cta) {
+    top: auto;
+    bottom: calc(var(--m-row-bottom) + var(--back) + 24px);
+    align-items: flex-end;
+  }
+
+  #orchestrator-page .body {
+    margin-top: 12px;
+  }
+
+  /* Hero: 46/50 in two lines, subtitle 15/22 (350px), arrow 24px below. */
+  #orchestrator-page .copy.is-hero .headline {
+    max-width: 300px;
+  }
+
+  #orchestrator-page .copy.is-hero .body,
+  #orchestrator-page .copy.is-cta .body {
+    max-width: min(350px, 100%);
+  }
+
+  #orchestrator-page .hint {
+    margin-top: 24px;
+  }
+
+  /* CTA: 32/36, body 15/22, full-width stacked buttons 10px apart (the
+     primary first, Read the docs as an outline button). */
+  #orchestrator-page .copy.is-cta .copy-inner {
+    width: 100%;
+  }
+
+  #orchestrator-page .copy.is-cta .headline {
+    max-width: 350px;
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  #orchestrator-page .copy.is-cta .body {
+    margin-top: 16px;
+  }
+
+  #orchestrator-page .copy.is-cta .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  #orchestrator-page .copy.is-cta .actions .btn {
+    width: 100%;
+  }
+
+  #orchestrator-page .copy.is-cta .actions .btn-text {
+    padding: calc(var(--ui) * 11 / 13 - 1px) calc(var(--ui) * 20 / 13 - 1px);
+    border: 1px solid var(--taupe-700);
+    color: var(--taupe-50);
+  }
+
+  #orchestrator-page .copy.is-cta .actions .btn-text::after {
+    display: none;
+  }
+
+  /* Conversation: from 72px, the last two messages, cards right-aligned
+     below them. */
+  #orchestrator-page .conversation {
+    top: calc(var(--header) + var(--op-safe-top) - 40px);
+    right: 20px;
+    gap: 8px;
+    padding-top: 40px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 40px);
+  }
+
+  #orchestrator-page .bubble {
+    max-width: min(280px, 88%);
+    padding: 10px 14px;
+    border-radius: 12.5px;
+  }
+
+  #orchestrator-page .bubble.is-user {
+    border-bottom-right-radius: 3px;
+  }
+
+  #orchestrator-page .bubble.is-agent {
+    border-bottom-left-radius: 3px;
+  }
+
+  #orchestrator-page .bubble-label {
+    margin-bottom: 6px;
+    font-size: 9px;
+  }
+
+  #orchestrator-page .bubble-source {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  #orchestrator-page .conversation > .card {
+    align-self: flex-end;
+  }
+
+  /* 04: the sequence graph collapses into a pill. */
+  #orchestrator-page .conversation .graph {
+    display: inline-flex;
+    padding: 6px 12px 6px 10px;
+    border-color: var(--taupe-700);
+    border-radius: 999px;
+    background: var(--taupe-900);
+  }
+
+  #orchestrator-page .conversation .graph-title,
+  #orchestrator-page .conversation .graph-nodes {
+    display: none;
+  }
+
+  #orchestrator-page .graph-pill {
+    display: flex;
+    align-items: center;
+    color: var(--taupe-50);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    white-space: pre;
+  }
+
+  #orchestrator-page .graph-dots {
+    display: flex;
+    gap: 4px;
+    margin-left: 8px;
+  }
+
+  #orchestrator-page .graph-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--taupe-600);
+  }
+
+  #orchestrator-page .graph-dot[data-state="done"] {
+    background: var(--pink-400);
+    opacity: 0.6;
+  }
+
+  #orchestrator-page .graph-dot[data-state="running"] {
+    background: var(--pink-400);
+    box-shadow: 0 0 0 2px rgb(232 90 145 / 0.35);
+  }
+
+  /* 05: the full skill.md card at about 60%. */
+  #orchestrator-page .conversation .skill-md {
+    width: 180px;
+    padding: 9.6px 10.8px;
+    border-radius: 7.2px;
+    font-size: 7.8px;
+    line-height: 10.8px;
+  }
+
+  #orchestrator-page .conversation .skill-md .file {
+    margin-bottom: 7px;
+    font-size: 7.2px;
+    line-height: 9.6px;
+  }
+
+  #orchestrator-page .conversation .skill-md .lines li {
+    font-size: 7.2px;
+    line-height: 9.6px;
+  }
+
+  #orchestrator-page .conversation .skill-md .tool {
+    margin-top: 7px;
+    font-size: 7.2px;
+    line-height: 9.6px;
+  }
+
+  /* 09: trace chips at about 80%. */
+  #orchestrator-page .trace-chip {
+    gap: 5px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-size: 9px;
+    line-height: 11px;
+  }
+
+  #orchestrator-page .trace-dot {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* 11: the column at full width (cards 330px), caption above. */
+  #orchestrator-page .convos-view {
+    top: var(--m-top, 160px);
+    bottom: var(--m-bottom, 220px);
+    gap: 10px;
+  }
+
+  #orchestrator-page .convo-caption {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  #orchestrator-page .convo-col {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  }
+
+  #orchestrator-page .convo {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  #orchestrator-page .convo-tags {
+    margin-bottom: 6px;
+  }
+
+  #orchestrator-page .convo-phase,
+  #orchestrator-page .convo-next {
+    font-size: 9px;
+    line-height: 12px;
+  }
+
+  #orchestrator-page .convo-user {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  #orchestrator-page .convo-reply {
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  #orchestrator-page .convo-mark {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Bottom row: progress (label + line, 215px), Replay, and Back to start
+     as a 34px round icon button on the right. */
+  #orchestrator-page .bottom-row {
+    right: 20px;
+    bottom: var(--m-row-bottom);
+    left: 20px;
+    align-items: center;
+  }
+
+  #orchestrator-page .bottom-left {
+    --track-w: min(215px, calc(100vw - 175px));
+  }
+
+  /* Chapter menu: a bottom sheet (full width, radius 20 at the top, grab
+     handle) over a 45% backdrop. */
+  #orchestrator-page .chapter-menu {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    padding: 10px 10px calc(18px + var(--op-safe-bottom));
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(180deg, rgb(43 37 35 / 0.94), rgb(24 18 16 / 0.97));
+    box-shadow: none;
+    touch-action: none;
+  }
+
+  #orchestrator-page .menu-grab {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 2px auto 8px;
+    border-radius: 2px;
+    background: var(--taupe-700);
+  }
+
+  #orchestrator-page .menu-item {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  #orchestrator-page .replay {
+    left: calc(var(--track-w) + 14px);
+    gap: 7px;
+    padding: 0 12px 0 11px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  #orchestrator-page .replay svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  #orchestrator-page .pill[data-mode="back"] {
+    width: var(--back);
+    padding: 0 calc((var(--back) - var(--play)) / 2);
+    gap: 0;
+    justify-content: center;
+  }
+
+  #orchestrator-page .pill[data-mode="back"] .pill-label {
+    display: none;
+  }
+
+  /* Hero: the length caption centred, the walkthrough pill centred below. */
+  #orchestrator-page .bottom-row[data-mode="hero"] {
+    bottom: calc(20px + var(--op-safe-bottom));
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+
+  #orchestrator-page .bottom-row[data-mode="hero"] .progress-head {
+    width: auto;
+    justify-content: center;
+  }
+
+  /* Touch: hovers become pressed states (the cream button dims to Taupe
+     300 while pressed). */
+  @media (hover: none) {
+    #orchestrator-page .btn-primary:hover,
+    #orchestrator-page .btn-primary:focus-visible {
+      background: var(--taupe-100);
+    }
+
+    #orchestrator-page .btn-primary:active {
+      background: var(--taupe-300);
+    }
+
+    #orchestrator-page .glass:hover {
+      border-color: rgb(255 251 245 / 0.12);
+    }
+
+    #orchestrator-page .glass:hover::after,
+    #orchestrator-page .glass:hover::before,
+    #orchestrator-page .btn-primary:hover::before {
+      opacity: 0;
+    }
+
+    #orchestrator-page .glass:active {
+      border-color: rgb(255 251 245 / 0.2);
+    }
+
+    #orchestrator-page .glass:active::after {
+      opacity: 1;
+    }
+
+    #orchestrator-page .replay:hover svg {
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #orchestrator-page .stage-intro {
+    animation-duration: 1ms;
+  }
+}
