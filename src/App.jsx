@@ -70,7 +70,7 @@ export default function App({ initialSettings, initialPosts = [] }) {
       <PageContainer key={location.pathname} className="page-live">
         <Suspense fallback={<RouteSkeleton pathname={normalizedPath} />}>
           <Routes location={location}>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<HomePage lenisRef={lenisRef} />} />
             <Route path="/work" element={<OurWorks />} />
             <Route path="/work/:projectSlug" element={<ProjectPage />} />
             <Route path="/news-events/:slug" element={<ArticlePage />} />

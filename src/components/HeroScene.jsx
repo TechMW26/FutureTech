@@ -66,6 +66,7 @@ function HeroModel({
   dragCurrentRef,
   dragTargetRef,
   scrollYRef,
+  circuitRef,
   introStartRef,
   pointerTiltRef,
   enableIntro,
@@ -196,7 +197,10 @@ function HeroModel({
     ? -bounds.centerY * scale + effectiveYOffset
     : -viewport.height / 2 - bounds.minY * scale + effectiveYOffset
 
-  useFrame((_, delta) => {
+  // Local center of the cable bundle at the cut end of the homepage GLB.
+  const neck = useMemo(() => new Vector3(0, bounds.minY, -0.049), [bounds.minY])
+
+  useFrame(({ camera }, delta) => {
     if (!groupRef.current) return
     dragCurrentRef.current += (dragTargetRef.current - dragCurrentRef.current) * Math.min(1, delta * 7)
 
@@ -258,6 +262,15 @@ function HeroModel({
     }
     groupRef.current.position.z = REST_Z
     groupRef.current.position.y = restY
+    if (circuitRef) {
+      const circuit = circuitRef.current
+      const zoom = 1 - 0.28 * circuit.pullBack
+      const group = groupRef.current
+      group.scale.setScalar(scale * zoom)
+      group.position.y = restY * zoom
+      group.updateMatrixWorld()
+      circuit.neck.copy(neck).applyMatrix4(group.matrixWorld).project(camera)
+    }
   })
 
   const initialBaseX = baseRotation?.[0] ?? END_X_ROTATION
@@ -386,7 +399,7 @@ export default function HeroScene({
   introAxis,
   introStartOffset,
   backgroundImage,
-  cloudExitViewports = 0,
+  circuitRef,
 }) {
   const localIntroStartRef = useRef(null)
   const introStartRef = externalIntroStartRef ?? (playIntro ? localIntroStartRef : null)
@@ -516,7 +529,6 @@ export default function HeroScene({
     }
   }, [activateRenderLoop])
 
-  // Keep the original cloud banks across the homepage's handoff to the journey.
   useEffect(() => {
     const node = heroSectionRef.current
     const layer = cloudRef.current
@@ -530,13 +542,12 @@ export default function HeroScene({
     }
 
     const applyFor = (fraction) => {
-      const reducedMotion = cloudExitViewports > 0 && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const exitStart = cloudExitViewports && !reducedMotion ? 1 : 0.75
-      const exitEnd = exitStart === 1 ? 1 + cloudExitViewports : 1
+      const exitStart = 0.75
+      const exitEnd = 1
       const entrance = smooth((fraction - 0.5) / 0.25)
       const exit = smooth((fraction - exitStart) / (exitEnd - exitStart))
       const progress = entrance * (1 - exit)
-      const opacity = exitStart === 1 ? (0.2 + entrance * 0.8) * (1 - exit) : 0.2 + progress * 0.8
+      const opacity = 0.2 + progress * 0.8
 
       layer.style.setProperty('--cloud-progress', progress.toFixed(4))
       layer.style.setProperty('--cloud-opacity', opacity.toFixed(4))
@@ -570,7 +581,7 @@ export default function HeroScene({
       observer?.disconnect()
       if (frameId) window.cancelAnimationFrame(frameId)
     }
-  }, [cloudExitViewports])
+  }, [])
 
   // Resolve cached model URL (for the homepage hand-off path) and
   // pre-warm drei's GLTF cache for that exact URL so subsequent mounts
@@ -654,10 +665,11 @@ export default function HeroScene({
 
   return (
     <section
-      className="hero-section"
+      className={circuitRef ? "face-intro" : "hero-section"}
       ref={heroSectionRef}
       style={backgroundImage ? { '--hero-bg-image': `url('${backgroundImage}')` } : undefined}
     >
+      {circuitRef && <div className="hero-section" aria-hidden="true" />}
       <div
         className="hero-canvas-wrap"
         onPointerDown={handlePointerDown}
@@ -714,6 +726,7 @@ export default function HeroScene({
                 dragCurrentRef={dragCurrentRef}
                 dragTargetRef={dragTargetRef}
                 scrollYRef={scrollYRef}
+                circuitRef={circuitRef}
                 introStartRef={introStartRef}
                 pointerTiltRef={pointerTiltRef}
                 enableIntro={enableIntro}
@@ -751,7 +764,7 @@ export default function HeroScene({
       {/* Scroll-driven clouds live in a document-level portal so the hero's
           `isolation` stacking context cannot clip them. Two wide banks slide in
           from opposite sides; they overlap to cover the whole viewport. */}
-      {typeof document !== 'undefined' && createPortal(
+      {!circuitRef && typeof document !== 'undefined' && createPortal(
         <div ref={cloudRef} className="hero-clouds" aria-hidden="true">
           <span className="hero-cloud hero-cloud--bank-l" />
           <span className="hero-cloud hero-cloud--bank-r" />

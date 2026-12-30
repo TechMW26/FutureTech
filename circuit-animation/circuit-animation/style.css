@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'Bureau Sans';
+  src: url('./vendor/fonts/STKBureauSans-Medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+#campus {
+  height: 320vh;
+  background: white;
+  color: #191a1c;
+}
+#campus .viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+#campus h2 {
+  position:absolute;
+  top:52%;
+  left:6%;
+  z-index:1;
+  margin:0;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(-40%);
+  font:500 clamp(34px,4.4vw,84px)/1.02 'Bureau Sans',Arial,sans-serif;
+  letter-spacing:-.055em;
+  color:#0e2749;
+  transition:opacity .3s,transform .45s;
+  paint-order:stroke fill;
+  -webkit-text-stroke:.16em white;
+  text-shadow:0 0 .18em white,0 .03em .32em #13376055;
+}
+#campus h2 strong {display:block;color:#075cc6;paint-order:stroke fill;font-weight:inherit}
+#campus.revealed h2 {opacity:var(--strength,1);transform:translateY(-50%)}
+#campus .city-view {position:absolute;inset:0}
+@media(max-width:760px){
+  #campus h2 {top:72%;left:50%;width:max-content;text-align:center;font-size:8.4vw;transform:translate(-50%,-40%)}
+  #campus.revealed h2 {transform:translate(-50%,-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  #campus h2 {transition:none}
+}
+#campus canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:pan-y;
+  cursor:grab;
+}
+#campus canvas:first-child {visibility:hidden}
+#campus canvas:active {cursor:grabbing}
+
