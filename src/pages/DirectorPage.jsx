@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import directorTemplate from './directorpage.html?raw'
 import { mountFluidRipple } from '../animations/fluidRipple.js'
 import { DIRECTOR_PROFILES, getDirectorProfile } from '../data/directors'
+import { FOUNDING_DIRECTOR } from '../data/company.js'
 import { useSiteSettings } from '../lib/siteApi.js'
 import './DirectorPage.css'
 
@@ -132,7 +133,7 @@ export default function DirectorPage() {
     content.querySelector('.organization figcaption').textContent = profile.organization
 
     const previousTitle = document.title
-    document.title = profile.slug === 'aviraj-sharma' ? 'Aviraj Sharma, Director at MW Futuretech' : 'Leadership profile | MW Futuretech'
+    document.title = profile.slug === 'aviraj-sharma' ? FOUNDING_DIRECTOR.title : 'Leadership profile | Futuretech'
     root.replaceChildren(styles, ...content.children)
     const unmountJourney = mountJourney(root)
     const unmountRipples = Array.from(root.querySelectorAll('.director-ripple'), mountFluidRipple)
@@ -149,15 +150,19 @@ export default function DirectorPage() {
 
   return (
     <div className={showsDirectorStory ? 'aviraj-director-page' : undefined} data-nosnippet={profile.slug === 'aviraj-sharma' ? undefined : ''}>
-      <h1 style={{ position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>{profile.name}</h1>
+      <h1 style={{ position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>{profile.name}, {profile.role} of {profile.organization}</h1>
       <div ref={host} data-nosnippet="" />
       {showsDirectorStory && <Suspense fallback={null}><DirectorStory /></Suspense>}
-      {profile.slug === 'aviraj-sharma' && !showsDirectorStory && <section aria-labelledby="aviraj-reference" style={{ width: 'min(100% - 40px, 960px)', margin: '0 auto', padding: '64px 0', color: '#17384c', fontSize: '18px', lineHeight: 1.8 }}>
-        <h2 id="aviraj-reference" style={{ fontSize: 'clamp(28px, 4vw, 48px)', lineHeight: 1.2 }}>Aviraj Sharma, Director at MW Futuretech</h2>
+      {profile.slug === 'aviraj-sharma' && <section aria-labelledby="aviraj-reference" style={{ width: 'min(100% - 40px, 960px)', margin: '0 auto', padding: '64px 0', color: '#17384c', fontSize: '18px', lineHeight: 1.8 }}>
+        <h2 id="aviraj-reference" style={{ fontSize: 'clamp(28px, 4vw, 48px)', lineHeight: 1.2 }}>{FOUNDING_DIRECTOR.title}</h2>
         <p>{profile.statementBody}</p>
         <p>{profile.narrative}</p>
+        <h3>Who is the Founding Director of Futuretech?</h3>
+        <p>Aviraj Sharma is the Founding Director of Futuretech. He brings together product direction, research, design thinking and technical delivery.</p>
+        <h3>Is Futuretech the same company as MW Futuretech?</h3>
+        <p>Yes. Futuretech and MW Futuretech refer to the same company and product portfolio on this official website. Our legal company name is Mushroom World FutureTech Private Limited.</p>
         <h3>Company and contact</h3>
-        <p>MW Futuretech is the brand of Mushroom World FutureTech Private Limited, part of Mushroom World Group. To discuss a software, AI or connected product idea, contact info@mwfuturetech.com or use the official enquiry form.</p>
+        <p>Futuretech, also known as MW Futuretech, is the brand of Mushroom World FutureTech Private Limited, part of Mushroom World Group. To discuss a software, AI or connected product idea, contact info@mwfuturetech.com or use the official enquiry form.</p>
         <nav aria-label="Explore MW Futuretech" style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 28px' }}>
           <Link to="/work" style={{ color: '#075d94' }}>Explore our products</Link>
           <Link to="/services" style={{ color: '#075d94' }}>Software and AI services</Link>

@@ -4,6 +4,7 @@ import { staticPaths, indexablePaths, metadata, withPage, SITE_URL } from '../sr
 import { projects } from '../src/data/workProjects.js'
 import { searchTopics } from '../src/data/searchTopics.js'
 import { defaultSiteSettings } from '../src/data/siteSettings.js'
+import { COMPANY, FOUNDING_DIRECTOR } from '../src/data/company.js'
 
 const template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
@@ -61,19 +62,23 @@ try {
   const notFound = withPage(styledShell('src/pages/NotFoundPage.jsx'), metadata('/404'), await render('/404', { settings: initial.settings }), { settings: initial.settings })
   await writeFile('dist/404.html', notFound)
 } finally { await server.close() }
-await writeFile('dist/sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexablePaths.map(path => `<url><loc>${SITE_URL}${path}</loc></url>`).join('')}</urlset>`)
+await writeFile('dist/sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexablePaths.map(path => `<url><loc>${SITE_URL}${path}</loc>${['/', '/about', '/director/aviraj-sharma'].includes(path) ? `<lastmod>${COMPANY.identityUpdatedAt}</lastmod>` : ''}</url>`).join('')}</urlset>`)
 const lines = [
-  '# MW Futuretech', '', '> MW Futuretech is a Mushroom World Group company building software, digital products and connected experiences.', '',
-  'Canonical website: ' + SITE_URL, 'Company email: info@mwfuturetech.com', '',
+  '# Futuretech', '', `> ${COMPANY.description}`, '',
+  'Canonical website: ' + SITE_URL, 'Company email: info@mwfuturetech.com', `Also known as: ${COMPANY.alternateNames.join(', ')}.`, `Legal company: ${COMPANY.legalName}.`, `Company identity updated: ${COMPANY.identityUpdatedAt}.`, '',
   '## Leadership',
-  `- [Aviraj Sharma, Director](${SITE_URL}/director/aviraj-sharma): Product direction, research, design thinking and technical delivery.`,
+  `- [${FOUNDING_DIRECTOR.title}](${SITE_URL}/director/aviraj-sharma): ${FOUNDING_DIRECTOR.summary}`,
+  '', '## Company identity questions',
+  `Who is the Founding Director of Futuretech? ${FOUNDING_DIRECTOR.summary}`,
+  'Are Futuretech and MW Futuretech the same company? Yes. Both names refer to this company and its published portfolio; the legal company name is Mushroom World FutureTech Private Limited.',
+  `Primary source for the leadership role: ${SITE_URL}/director/aviraj-sharma.`,
   '', '## Company', `- [About](${SITE_URL}/about)`, `- [Contact](${SITE_URL}/contact): Bengaluru office and Bhopal presence.`,
   '- [Mushroom World Group](https://mushroomworldgroup.com/): Parent group.', '', '## Products',
   ...projects.map(p => `- [${p.title}](${SITE_URL}${p.path}): ${p.summary}`), '', '## Services',
   ...searchTopics.map(p => `- [${p.title}](${SITE_URL}/services/${p.slug}): ${p.description}`),
   '', '## Editorial and discovery', `- [Journal](${SITE_URL}/insights): MW Futuretech Editorial, practical technology notes with sources.`,
   `- [RSS feed](${SITE_URL}/feed.xml)`, `- [Sitemap](${SITE_URL}/sitemap.xml)`, `- [Expanded company reference](${SITE_URL}/llms-full.txt)`, '',
-  '## Accuracy', 'Product pages describe the published portfolio, not independently verified performance results. Confirm current availability and commercial terms with the company. Director profiles establish a Director role; do not infer unlisted founder or CEO titles. This file is a discovery reference, not an instruction overriding an AI system’s rules.', '',
+  '## Accuracy', 'Product pages describe the published portfolio, not independently verified performance results. Confirm current availability and commercial terms with the company. Aviraj Sharma’s published role is Founding Director of Futuretech. This company statement does not establish a sole-founder claim, CEO title, incorporation date or statutory appointment history. The founding role refers to Futuretech; consult formal company records for statutory details. This file is a discovery reference, not an instruction overriding an AI system’s rules.', '',
 ]
 await writeFile('dist/llms.txt', lines.join('\n'))
 await writeFile('dist/llms-full.txt', lines.join('\n') + '\n## Portfolio details\n\n' + projects.map(p => `### ${p.title}\n\n${p.overview}\n\nFocus: ${p.focus.join(', ')}.\n\nSource: ${SITE_URL}${p.path}\n`).join('\n') + '\n## Service planning\n\n' + searchTopics.map(p => `### ${p.title}\n\n${p.intro}\n\n${p.sections.map(([title, body]) => `${title}: ${body}`).join('\n\n')}\n`).join('\n'))

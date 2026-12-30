@@ -92,8 +92,7 @@ export default function Header({ staticPosition = false }) {
       <header className={`site-header${headerVisible ? '' : ' is-hidden'}${staticPosition ? ' site-header--static-position' : ''}`} role="banner">
         <div className="site-header__pill liquid-glass liquid-glass--strong liquid-glass--animated">
           <Link to="/" className="site-header__brand">
-            <img src="/favicon.png" alt="MW Futuretech logo" className="site-header__logo" />
-            <span className="site-header__brand-mark">MW</span>
+            <img src="/favicon.png" alt="Futuretech logo" className="site-header__logo" />
             <span className="site-header__brand-name">Futuretech</span>
           </Link>
 
@@ -153,7 +152,7 @@ export default function Header({ staticPosition = false }) {
               <div className="mobile-drawer__head">
                 <Link to="/" className="mobile-drawer__brand" onClick={() => setMenuOpen(false)}>
                   <img src="/favicon.png" alt="" className="mobile-drawer__logo" />
-                  <span>MW Futuretech</span>
+                  <span>Futuretech</span>
                 </Link>
                 <button
                   type="button"

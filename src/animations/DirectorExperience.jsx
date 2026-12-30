@@ -62,7 +62,7 @@ export default function DirectorExperience({ embedded = false }) {
           <span>THE PEOPLE BEHIND THE PERSPECTIVE</span>
         </div>
         <div className="director-experience-heading">
-          <span className="director-role">DIRECTOR / MW FUTURETECH</span>
+          <span className="director-role">FOUNDING DIRECTOR / FUTURETECH</span>
           {embedded
             ? <h2 id="director-experience-name">Aviraj<br /><span>Sharma.</span></h2>
             : <h1 id="director-experience-name">Aviraj<br /><span>Sharma.</span></h1>}
@@ -70,7 +70,7 @@ export default function DirectorExperience({ embedded = false }) {
         <div className="director-orbit-group">
           <DirectorOrbits />
           <div className="director-experience-photo">
-            <img src="/images/about/aviraj-cutout.webp" alt="Aviraj Sharma, Director of MW Futuretech" width="1081" height="1455" loading={embedded ? 'lazy' : 'eager'} fetchPriority={embedded ? 'auto' : 'high'} />
+            <img src="/images/about/aviraj-cutout.webp" alt="Aviraj Sharma, Founding Director of Futuretech" width="1081" height="1455" loading={embedded ? 'lazy' : 'eager'} fetchPriority={embedded ? 'auto' : 'high'} />
           </div>
           <DirectorOrbits front />
         </div>
@@ -80,9 +80,9 @@ export default function DirectorExperience({ embedded = false }) {
           <Link to="/contact">Let’s connect <ArrowUpRight size={20} aria-hidden="true" /></Link>
         </div>
         <article className="director-biography">
-          <span className="director-role">ABOUT AVIRAJ / DIRECTOR</span>
+          <span className="director-role">ABOUT AVIRAJ / FOUNDING DIRECTOR</span>
           <h2>A human perspective.<br /><span>A forward vision.</span></h2>
-          <p>Aviraj Sharma is a director at MW Futuretech. At the heart of the organisation’s vision are people, ideas, technology and impact.</p>
+          <p>Aviraj Sharma is the Founding Director of Futuretech, also known as MW Futuretech. At the heart of the organisation’s vision are people, ideas, technology and impact.</p>
           <p>Building a brighter tomorrow starts with the conversations we have today.</p>
           <Link className="about-text-link" to="/contact">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Link>
         </article>

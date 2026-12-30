@@ -51,14 +51,14 @@ function DirectorPortrait({ shakeel = false }) {
         <div className="director-portrait">
           <img
             src={shakeel ? '/images/about/shakeel-card.png' : '/images/about/aviraj-sharma.jpeg'}
-            alt={shakeel ? 'Shakeel Jamadar, Director' : 'Aviraj Sharma, Director of MW Futuretech'}
+            alt={shakeel ? 'Shakeel Jamadar, Director' : 'Aviraj Sharma, Founding Director of Futuretech'}
             width={shakeel ? 884 : 1081}
             height={shakeel ? 1316 : 1455}
             loading="lazy"
           />
         </div>
         <div className="director-side director-side--right">
-          <span className="about-kicker">DIRECTOR / MW FUTURETECH</span>
+          <span className="about-kicker">{shakeel ? 'DIRECTOR / MW FUTURETECH' : 'FOUNDING DIRECTOR / FUTURETECH'}</span>
           <h3 id="director-name">{shakeel ? <>Shakeel<br />Jamadar</> : <>Aviraj<br />Sharma</>}</h3>
           <p>People, ideas, technology and impact. Building a brighter tomorrow, together.</p>
           <Link className="about-text-link" to="/contact">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Link>
@@ -184,7 +184,7 @@ export default function About() {
                   <div className="director-card-art" data-nosnippet={director.slug === 'aviraj-sharma' ? undefined : ''}>
                     <img
                       src={photos[director.name] || director.heroImage || director.image}
-                      alt={`${director.name} — Director. People, ideas, technology, impact. Visit page.`}
+                      alt={`${director.name}, ${director.role} at ${director.organization}`}
                       width="884"
                       height="1316"
                       loading="lazy"
@@ -193,6 +193,7 @@ export default function About() {
                   </div>
                   <span className="director-card-caption" data-nosnippet={director.slug === 'aviraj-sharma' ? undefined : ''}>
                     <strong>{director.name}</strong>
+                    {director.slug === 'aviraj-sharma' && <span>Founding Director of Futuretech</span>}
                     <span>View profile <ArrowUpRight size={12} aria-hidden="true" /></span>
                   </span>
                 </Link>

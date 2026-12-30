@@ -37,7 +37,7 @@ test('every public route has a unique title and canonical; admin is not indexed'
 test('director identity matches the public role and organization without invented titles', () => {
   const graph = metadata('/director/aviraj-sharma').schema['@graph']
   const person = graph.find(item => item['@type'] === 'Person' && item.name === 'Aviraj Sharma')
-  assert.equal(person.jobTitle, 'Director')
+  assert.equal(person.jobTitle, 'Founding Director')
   assert.equal(graph.find(item => item['@type'] === 'ProfilePage').mainEntity['@id'], person['@id'])
   assert.ok(!JSON.stringify(graph).includes('Shakeel'))
 })
@@ -140,7 +140,7 @@ test('all secondary director profiles retain noindex and are absent from discove
     assert.ok(staticPaths.includes(path))
     assert.ok(!indexablePaths.includes(path))
     const meta = metadata(path)
-    assert.equal(meta.title, 'Leadership profile | MW Futuretech')
+    assert.equal(meta.title, 'Leadership profile | Futuretech')
     assert.match(meta.robots, /noindex,follow,nosnippet,noimageindex/)
     assert.deepEqual(meta.schema['@graph'].filter(item => item['@type'] === 'Person').map(item => item.name), ['Aviraj Sharma'])
   }

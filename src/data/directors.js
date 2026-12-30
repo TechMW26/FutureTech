@@ -1,3 +1,5 @@
+import { COMPANY, FOUNDING_DIRECTOR } from './company.js'
+
 const groupNote = 'MW Futuretech is part of Mushroom World Group.'
 const companyNarrative = 'MW Futuretech brings software, design and emerging technology together to build practical products.'
 
@@ -7,17 +9,17 @@ export const DIRECTOR_PROFILES = {
     name: 'Aviraj Sharma',
     firstName: 'Aviraj',
     lastName: 'Sharma',
-    role: 'Director',
-    organization: 'MW Futuretech',
+    role: FOUNDING_DIRECTOR.role,
+    organization: COMPANY.name,
     image: '/directors/aviraj-sharma-profile.webp',
     heroImage: '/directors/aviraj-sharma-hero.webp',
-    ghostHeadline: 'About The Director',
+    ghostHeadline: 'About The Founding Director',
     statementLead:
-      'A future-facing director shaping direction with clarity, discipline, and a bias for execution.',
+      'Founding Director of Futuretech. Product vision, research and thoughtful technical delivery.',
     statementBody:
-      'Aviraj Sharma brings together research, design thinking, and technical delivery so ambitious ideas can move from concept to product with intent.',
+      FOUNDING_DIRECTOR.summary,
     narrative:
-      'At MW Futuretech, the focus stays on building systems that can adapt as the market changes: tighter feedback loops, sharper product decisions, and digital experiences that feel considered at every layer.',
+      'At Futuretech, the focus stays on building systems that can adapt as the market changes: tighter feedback loops, sharper product decisions, and digital experiences that feel considered at every layer.',
   },
   'shakeel-jamadar': {
     slug: 'shakeel-jamadar',

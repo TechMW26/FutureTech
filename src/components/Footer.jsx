@@ -32,7 +32,7 @@ export default function Footer() {
       <div className="site-footer__card">
         <div className="site-footer__top">
           <div className="site-footer__content">
-            <Link to="/" className="site-footer__brand" aria-label="MW Futuretech home">
+            <Link to="/" className="site-footer__brand" aria-label="Futuretech home">
               <img
                 src="/favicon.png"
                 alt=""
@@ -40,15 +40,17 @@ export default function Footer() {
                 decoding="async"
                 className="site-footer__logo"
               />
-              <span className="site-footer__brand-name">MWfuturetech</span>
+              <span className="site-footer__brand-name">Futuretech</span>
             </Link>
 
             <p className="site-footer__description">
               Thoughtful technology. Meaningful progress.
               <br />
-              We turn ambitious ideas into digital experiences.
+              Futuretech builds software, AI and connected products.
               <br />
               <a href={GROUP_URL}>A Mushroom World Group company</a>
+              <br />
+              <Link to="/director/aviraj-sharma">Aviraj Sharma, Founding Director</Link>
             </p>
           </div>
 
@@ -107,7 +109,7 @@ export default function Footer() {
 
         <div className="site-footer__bottom">
           <span className="site-footer__copyright">
-            {'\u00A9'} {new Date().getFullYear()} MWfuturetech. All rights reserved.
+            {'\u00A9'} {new Date().getFullYear()} Futuretech. All rights reserved.
           </span>
           <div className="site-footer__bottom-links">
             {LEGAL_LINKS.map((item) => (

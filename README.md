@@ -1,6 +1,6 @@
 # MW Futuretech Website
 
-[MW Futuretech](https://www.mwfuturetech.com/) is a Mushroom World Group company building software, AI and connected products. Explore the [product portfolio](https://www.mwfuturetech.com/work), [technology journal](https://www.mwfuturetech.com/insights) and [Aviraj Sharma’s Director profile](https://www.mwfuturetech.com/director/aviraj-sharma).
+[Futuretech](https://www.mwfuturetech.com/), also known as MW Futuretech, is a Mushroom World Group company building software, AI and connected products. Explore the [product portfolio](https://www.mwfuturetech.com/work), [technology journal](https://www.mwfuturetech.com/insights) and [Aviraj Sharma, Founding Director of Futuretech](https://www.mwfuturetech.com/director/aviraj-sharma).
 
 Search and editorial maintenance: [SEO operations](./docs/seo-operations.md).
 

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { metadata } from './metadata.js'
+import { COMPANY } from '../data/company.js'
 import { useInitialPosts } from './PostContext.js'
 export default function Seo() {
   const { pathname } = useLocation()
@@ -21,7 +22,7 @@ export default function Seo() {
         element.setAttribute(attribute, value)
       }
       for (const [name, value] of Object.entries({ description: meta.description, robots: meta.robots, 'twitter:card': 'summary_large_image' })) set(`meta[name="${name}"]`, 'content', value, 'meta', { name })
-      for (const [property, value] of Object.entries({ 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'og:type': meta.type, 'og:image': meta.image })) set(`meta[property="${property}"]`, 'content', value, 'meta', { property })
+      for (const [property, value] of Object.entries({ 'og:site_name': COMPANY.name, 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'og:type': meta.type, 'og:image': meta.image })) set(`meta[property="${property}"]`, 'content', value, 'meta', { property })
       set('link[rel="canonical"]', 'href', meta.canonical, 'link', { rel: 'canonical' })
       let schema = document.getElementById('site-schema')
       if (!schema) { schema = document.createElement('script'); schema.id = 'site-schema'; schema.type = 'application/ld+json'; document.head.appendChild(schema) }
