@@ -5,7 +5,8 @@ export const COMPANY = {
   alternateNames: ['FutureTech', 'MW Futuretech', 'MW FutureTech'],
   legalName: 'Mushroom World FutureTech Private Limited',
   description: 'Futuretech, also known as MW Futuretech, is a Mushroom World Group company building software, AI systems and connected products.',
-  identityUpdatedAt: '2026-12-30',
+  // Publication timestamp of the founding-role release, not each build's time.
+  identityUpdatedAt: '2026-12-30T21:24:19Z',
 }
 
 export const FOUNDING_DIRECTOR = {

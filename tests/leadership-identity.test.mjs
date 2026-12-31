@@ -28,6 +28,7 @@ test('Futuretech aliases resolve to one legal organization and one canonical fou
   assert.equal(meta.description, DIRECTOR_PROFILES['aviraj-sharma'].statementBody)
   assert.match(meta.robots, /^index,/)
   assert.equal(meta.schema['@graph'].find(item => item['@type'] === 'ProfilePage').dateModified, COMPANY.identityUpdatedAt)
+  assert.match(COMPANY.identityUpdatedAt, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/, 'Google ProfilePage expects a datetime with timezone')
 })
 
 test('leadership questions use the confirmed local answer while other companies are not attributed to Aviraj', () => {
