@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-31",
+  "account": "aviraj.sharma@mushroomworldgroup.com",
+  "property": "https://www.mwfuturetech.com/",
+  "performance": {
+    "period": "3 months Web",
+    "chartRange": "2026-12-07 through 2026-12-29",
+    "lastUpdate": "3 hours ago",
+    "clicks": 15,
+    "impressions": 504,
+    "ctr": "3%",
+    "averagePosition": 8.5,
+    "avirajSharmaQuery": {
+      "clicks": 1,
+      "impressions": 7
+    }
+  },
+  "overview": {
+    "indexed": 94,
+    "notIndexed": 11,
+    "fieldCoreWebVitals": "No data for mobile or desktop"
+  },
+  "foundingProfile": {
+    "indexed": true,
+    "crawlTimeDisplayed": "31 December 2026 02:55:58 AM",
+    "storedCrawledHtmlHasFoundingRole": true,
+    "storedCrawledHtmlSiteName": "Futuretech",
+    "storedCrawledHtmlJobTitle": "Founding Director",
+    "validProfileItems": 1,
+    "noncriticalIssue": "Invalid datetime value for dateModified (optional)",
+    "fix": "Actual prior role-release timestamp 2026-12-30T21:24:19Z, with regression assertion",
+    "liveValidation": {
+      "tested": "31 December 2026 09:10:45 AM",
+      "availableToGoogle": true,
+      "indexable": true,
+      "validProfileItems": 1,
+      "noncriticalDateWarningPresent": false,
+      "dateModified": "2026-12-30T21:24:19Z",
+      "jobTitle": "Founding Director"
+    },
+    "indexingRequest": "Accepted: URL added to priority crawl queue after datetime correction"
+  },
+  "limits": [
+    "Stored Google crawled HTML and a successful live test do not establish that an AI Overview changed",
+    "No new keyword page or unsupported statutory claim",
+    "Sitemap discovered counts are the last Google-processed inventory, not the freshly published count",
+    "No repeated homepage indexing submission today; yesterday submission error remains distinct from already-indexed status"
+  ],
+  "sitemaps": [
+    {
+      "path": "/sitemap-pages.xml",
+      "lastRead": "2026-12-27",
+      "status": "Success",
+      "discovered": 21
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "lastRead": "2026-12-31",
+      "status": "Success",
+      "discovered": 78
+    },
+    {
+      "path": "/sitemap.xml",
+      "lastRead": "2026-12-24",
+      "status": "Success",
+      "discovered": 99
+    }
+  ],
+  "secondaryRemoval": {
+    "url": "https://www.mwfuturetech.com/director/shakeel-jamadar",
+    "requested": "2026-12-09",
+    "status": "Temporarily removed",
+    "newRequest": false
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-31",
+  "status": "unpublished-outlines",
+  "publishedThisRun": 2,
+  "shortfall": 6,
+  "reason": "Two earlier outlines were completed. Four earlier topics and two new candidates remain unpublished outlines with no complete reviewed longform body or cover. This is an editorial shortfall, not a provider or permissions blocker.",
+  "candidates": [
+    {
+      "slug": "websocket-session-access-lifecycle",
+      "title": "A socket connection needs a current access policy",
+      "scenario": "A fictional collaborative operations board",
+      "outline": [
+        "Separate browser-origin checking from identity",
+        "Recheck authorization when membership changes",
+        "Distinguish connection restoration from authorized state synchronization"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+      "remaining": [
+        "Write and review at least2200 substantive original words",
+        "Review overlap against current published inventory",
+        "Validate factual claims and source attribution",
+        "Create individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "crawl-index-exclusion-evidence",
+      "title": "A search exclusion needs evidence from the right boundary",
+      "scenario": "A fictional retired profile and public journal",
+      "outline": [
+        "Distinguish crawl permissions, indexing signals and temporary removal",
+        "Keep a crawler able to read intended noindex",
+        "Report individual observed URLs without making universal search promises"
+      ],
+      "primaryReference": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "remaining": [
+        "Write and review at least2200 substantive original words",
+        "Review overlap against current published inventory",
+        "Validate factual claims and source attribution",
+        "Create individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "csp-report-review-before-enforcement",
+      "title": "A security policy rollout needs a useful report review",
+      "scenario": "A fictional interactive marketing site",
+      "outline": [
+        "Inventory approved resource loading before policy changes",
+        "Minimize sensitive data collected by reports",
+        "Test real feature paths before adopting an enforcement policy"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP",
+      "remaining": [
+        "Write and review at least2200 substantive original words",
+        "Review overlap against current published inventory",
+        "Validate factual claims and source attribution",
+        "Create individual themed cover",
+        "Validate actual reading time and publication inputs"
+      ]
+    },
+    {
+      "slug": "connection-pool-checkout-lifecycle",
+      "title": "A database connection needs an owner until it returns",
+      "scenario": "A fictional request handler with a bounded PostgreSQL pool",
+      "outline": [
+        "Define checkout and release ownership across failure paths",
+        "Separate a single query from transaction context",
+        "Observe waiting and shutdown with bounded local fixtures"
+      ],
+      "primaryReference": "https://node-postgres.com/features/pooling",
+      "remaining": [
+        "Full2200word original body",
+        "Final source and overlap review",
+        "Individual cover",
+        "Publication checks"
+      ]
+    },
+    {
+      "slug": "clipboard-confirmation-result-boundary",
+      "title": "A copy confirmation needs the actual clipboard result",
+      "scenario": "A fictional service-reference copy control",
+      "outline": [
+        "Identify the exact value the control promises to copy",
+        "Distinguish successful write, denied operation and safe manual fallback",
+        "Rehearse focus, repeated actions and current record identity"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText",
+      "remaining": [
+        "Original body of at least2200 substantive words",
+        "Final source and overlap review",
+        "Individual themed cover",
+        "Publication validation"
+      ]
+    },
+    {
+      "slug": "editable-note-content-contract",
+      "title": "An editable note needs a deliberate content contract",
+      "scenario": "A fictional maintenance note editor",
+      "outline": [
+        "Choose plain text or supported structured content",
+        "Preserve paste, validation and stored meaning",
+        "Review keyboard behavior and actual delivered output"
+      ],
+      "primaryReference": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable",
+      "remaining": [
+        "Original body of at least2200 substantive words",
+        "Final source and overlap review",
+        "Individual themed cover",
+        "Publication validation"
+      ]
+    }
+  ]
+}

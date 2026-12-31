@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-31T03:41:47.354Z",
+  "published": 80,
+  "minimumWords": 2201,
+  "previous78Unchanged": true,
+  "articles": [
+    {
+      "url": "https://www.mwfuturetech.com/news-events/print-report-scope-and-state",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "words": 2255,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/mixed-direction-record-labels",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "schema": true,
+      "byline": true,
+      "words": 2320,
+      "minutes": 11
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200,
+      "containsNewArticles": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "containsNewArticles": true
+    },
+    {
+      "path": "/unavailable-editorial-test-31",
+      "status": 404
+    }
+  ]
+}

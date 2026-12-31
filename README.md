@@ -210,3 +210,9 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 
 - [A media seek needs the right response boundary](https://www.mwfuturetech.com/news-events/range-media-seek-response)
 - [An asynchronous status message needs an announcement owner](https://www.mwfuturetech.com/news-events/async-status-announcement-ownership)
+
+
+### Engineering notes - 31 December 2026
+
+- [A printed report needs to say which view it captured](https://www.mwfuturetech.com/news-events/print-report-scope-and-state) - Connect report scope, snapshot state, page boundaries and approval to the document people actually receive.
+- [A mixed-direction label needs a readable boundary](https://www.mwfuturetech.com/news-events/mixed-direction-record-labels) - Preserve identity and reading order across multilingual labels, punctuation, editing and copied records.
