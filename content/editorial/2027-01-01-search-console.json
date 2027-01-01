@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-01",
+  "account": "aviraj.sharma@mushroomworldgroup.com",
+  "property": "https://www.mwfuturetech.com/",
+  "performance": {
+    "period": "3 months Web",
+    "chartRange": "2026-12-07 through 2026-12-30",
+    "lastUpdate": "3 hours ago",
+    "clicks": 16,
+    "impressions": 527,
+    "ctr": "3%",
+    "averagePosition": 8.3,
+    "avirajSharmaQuery": {
+      "clicks": 1,
+      "impressions": 8
+    }
+  },
+  "overview": {
+    "indexed": 94,
+    "notIndexed": 11,
+    "fieldCoreWebVitals": "No mobile or desktop data"
+  },
+  "foundingProfile": {
+    "indexed": true,
+    "crawlTimeDisplayed": "2026-12-31 09:14:41 AM",
+    "crawler": "Googlebot smartphone",
+    "fetch": "Successful",
+    "crawlAllowed": true,
+    "indexingAllowed": true,
+    "userCanonical": "https://www.mwfuturetech.com/director/aviraj-sharma",
+    "googleCanonical": "Inspected URL",
+    "title": "Aviraj Sharma, Founding Director of Futuretech",
+    "jobTitle": "Founding Director",
+    "siteName": "Futuretech",
+    "dateModified": "2026-12-30T21:24:19Z",
+    "validProfileItems": 1,
+    "dateWarningPresent": false,
+    "sitemapDiscoveryPanel": "Temporary processing error",
+    "newIndexingRequest": false,
+    "reason": "Current indexed identity and corrected datetime already processed; no new identity change"
+  },
+  "sitemaps": [
+    {
+      "path": "/sitemap-pages.xml",
+      "status": "Success",
+      "lastRead": "2026-12-27",
+      "discovered": 21
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": "Success",
+      "lastRead": "2027-01-01",
+      "discovered": 80
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": "Success",
+      "lastRead": "2026-12-24",
+      "discovered": 99
+    }
+  ],
+  "secondaryRemoval": {
+    "url": "https://www.mwfuturetech.com/director/shakeel-jamadar",
+    "status": "Temporarily removed",
+    "requested": "2026-12-09",
+    "newRequest": false
+  },
+  "generativeAiFeatures": {
+    "period": "3 months",
+    "chartRange": "2026-12-07 through 2026-12-30",
+    "lastUpdate": "3 hours ago",
+    "clicks": 0,
+    "impressions": 70,
+    "ctr": "0%",
+    "profileImpressions": 8,
+    "secondaryProfileHistoricalImpressions": 1,
+    "limits": "Aggregated performance data does not expose answer wording or establish that a current AI summary changed. Period ends before the founding-role correction."
+  },
+  "limits": [
+    "No new claim of Google or AI ranking improvement",
+    "No current AI Overview answer observed",
+    "No repeated unchanged indexing submission",
+    "Sitemap success and profile discovery processing message are distinct observed signals"
+  ]
+}

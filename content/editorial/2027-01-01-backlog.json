@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-01",
+  "status": "all-carried-candidates-completed",
+  "completed": [
+    {
+      "slug": "websocket-session-access-lifecycle",
+      "title": "A socket connection needs a current access policy",
+      "priorStatus": "unpublished-outline",
+      "currentSource": "articles-2027-01-01/websocket-session-access-lifecycle.md"
+    },
+    {
+      "slug": "crawl-index-exclusion-evidence",
+      "title": "A search exclusion needs evidence from the right boundary",
+      "priorStatus": "unpublished-outline",
+      "currentSource": "articles-2027-01-01/crawl-index-exclusion-evidence.md"
+    },
+    {
+      "slug": "csp-report-review-before-enforcement",
+      "title": "A security policy rollout needs a useful report review",
+      "priorStatus": "unpublished-outline",
+      "currentSource": "articles-2027-01-01/csp-report-review-before-enforcement.md"
+    },
+    {
+      "slug": "connection-pool-checkout-lifecycle",
+      "title": "A database connection needs an owner until it returns",
+      "priorStatus": "unpublished-outline",
+      "currentSource": "articles-2027-01-01/connection-pool-checkout-lifecycle.md"
+    },
+    {
+      "slug": "clipboard-confirmation-result-boundary",
+      "title": "A copy confirmation needs the actual clipboard result",
+      "priorStatus": "unpublished-outline",
+      "currentSource": "articles-2027-01-01/clipboard-confirmation-result-boundary.md"
+    },
+    {
+      "slug": "editable-note-content-contract",
+      "title": "An editable note needs a deliberate content contract",
+      "priorStatus": "unpublished-outline",
+      "currentSource": "articles-2027-01-01/editable-note-content-contract.md"
+    }
+  ],
+  "newCompleted": [
+    "activity-log-event-meaning",
+    "article-fragment-destination-layout"
+  ],
+  "remaining": [],
+  "publication": "Awaiting reviewed source release and authenticated CMS publication; verify final report"
+}

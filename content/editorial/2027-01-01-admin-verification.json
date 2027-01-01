@@ -1,0 +1,31 @@
+{
+  "date": "2027-01-01",
+  "anonymous": 401,
+  "sections": [
+    {
+      "section": "submissions",
+      "status": 200,
+      "noStore": true,
+      "count": 5
+    },
+    {
+      "section": "posts",
+      "status": 200,
+      "noStore": true,
+      "count": 81
+    },
+    {
+      "section": "traffic",
+      "status": 200,
+      "noStore": true,
+      "count": 28
+    }
+  ],
+  "login": 200,
+  "trafficTotals": {
+    "views": 200,
+    "sessions": 108,
+    "countries": 11
+  },
+  "logout": 200
+}

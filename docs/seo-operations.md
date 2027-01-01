@@ -55,7 +55,7 @@ Prioritize the factual phrase “Aviraj Sharma, Founding Director of Futuretech�
 
 ## Mandatory branch integration before publication
 
-The earlier AGENTS.md instructions were revoked. The separate user requirement remains: before every GitHub push or production deploy, fetch and inspect all canonical remote branches, merge outstanding changes, resolve conflicts without regressing user requirements, test the combined tree, and fetch again immediately before publication. Do not release from main alone without checking colleagues’ branches.
+The latest user-supplied AGENTS.md release requirements apply: before every GitHub push or production deploy, fetch and inspect all canonical remote branches, merge outstanding changes, resolve conflicts without regressing user requirements, test the combined tree, and fetch again immediately before publication. Do not release from main alone without checking colleagues’ branches.
 
 ## Long-form editorial requirement (14 December 2026)
 
