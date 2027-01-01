@@ -1,0 +1,130 @@
+{
+  "timestamp": "2027-01-01T10:08:57.900Z",
+  "ordinaryPublicCount": 88,
+  "minimumWords": 2201,
+  "previous80Unchanged": true,
+  "articles": [
+    {
+      "url": "https://www.mwfuturetech.com/news-events/connection-pool-checkout-lifecycle",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2259,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/clipboard-confirmation-result-boundary",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2212,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/editable-note-content-contract",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2282,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/websocket-session-access-lifecycle",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2236,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/csp-report-review-before-enforcement",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2233,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/crawl-index-exclusion-evidence",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2237,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/activity-log-event-meaning",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2205,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/article-fragment-destination-layout",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2294,
+      "minutes": 11
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200
+    },
+    {
+      "path": "/unavailable-editorial-review-0101",
+      "status": 404
+    }
+  ]
+}

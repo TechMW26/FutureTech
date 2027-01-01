@@ -216,3 +216,15 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 
 - [A printed report needs to say which view it captured](https://www.mwfuturetech.com/news-events/print-report-scope-and-state) - Connect report scope, snapshot state, page boundaries and approval to the document people actually receive.
 - [A mixed-direction label needs a readable boundary](https://www.mwfuturetech.com/news-events/mixed-direction-record-labels) - Preserve identity and reading order across multilingual labels, punctuation, editing and copied records.
+
+
+### Engineering notes - 1 January 2027
+
+- [A database connection needs an owner until it returns](https://www.mwfuturetech.com/news-events/connection-pool-checkout-lifecycle)
+- [A copy confirmation needs the actual clipboard result](https://www.mwfuturetech.com/news-events/clipboard-confirmation-result-boundary)
+- [An editable note needs a deliberate content contract](https://www.mwfuturetech.com/news-events/editable-note-content-contract)
+- [A socket connection needs a current access policy](https://www.mwfuturetech.com/news-events/websocket-session-access-lifecycle)
+- [A security policy rollout needs a useful report review](https://www.mwfuturetech.com/news-events/csp-report-review-before-enforcement)
+- [A search exclusion needs evidence from the right boundary](https://www.mwfuturetech.com/news-events/crawl-index-exclusion-evidence)
+- [A readable activity log needs a deliberate event vocabulary](https://www.mwfuturetech.com/news-events/activity-log-event-meaning)
+- [A section link should land at a readable heading](https://www.mwfuturetech.com/news-events/article-fragment-destination-layout)
