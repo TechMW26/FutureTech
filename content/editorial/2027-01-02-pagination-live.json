@@ -1,0 +1,14 @@
+[
+  {
+    "query": "offset=100",
+    "status": 200,
+    "count": 0,
+    "more": false,
+    "noStore": true
+  },
+  {
+    "query": "offset=NaN",
+    "status": 400,
+    "noStore": true
+  }
+]

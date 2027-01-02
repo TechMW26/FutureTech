@@ -86,5 +86,18 @@
       "edge": "MISS"
     }
   ],
-  "failures": []
+  "failures": [],
+  "finalBuiltBundles": [
+    {
+      "file": "assets/index-BrLtUzZ2.js",
+      "bytes": 238183,
+      "gzipBytes": 74776
+    },
+    {
+      "file": "assets/HomePage-Ctdp1SLL.js",
+      "bytes": 57965,
+      "gzipBytes": 22414
+    }
+  ],
+  "comparisonNote": "Baseline entry/home gzip 74781/22416 bytes; final 74776/22414. Small hash-related compressed differences do not establish a runtime improvement or cost saving."
 }

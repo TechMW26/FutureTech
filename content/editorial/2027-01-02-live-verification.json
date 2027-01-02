@@ -1,0 +1,130 @@
+{
+  "timestamp": "2027-01-02T08:39:59.528Z",
+  "ordinaryPublicCount": 96,
+  "minimumWords": 2201,
+  "previous88Unchanged": true,
+  "articles": [
+    {
+      "url": "https://www.mwfuturetech.com/news-events/preference-default-reset-migration",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2273,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/scheduled-job-missed-run-policy",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2248,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/stream-backpressure-output-owner",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2262,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/tree-selection-descendant-scope",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2217,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/combobox-query-committed-record",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2244,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/text-import-encoding-contract",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2236,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/trend-comparison-period-completeness",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2235,
+      "minutes": 11
+    },
+    {
+      "url": "https://www.mwfuturetech.com/news-events/bug-screenshot-privacy-boundary",
+      "status": 200,
+      "exactBody": true,
+      "canonical": true,
+      "byline": true,
+      "schema": true,
+      "cover": 200,
+      "words": 2341,
+      "minutes": 11
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-posts.xml",
+      "status": 200
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200
+    },
+    {
+      "path": "/unavailable-editorial-review-0102",
+      "status": 404
+    }
+  ]
+}

@@ -228,3 +228,15 @@ Practical interface and reliability guides from MW Futuretech Editorial:
 - [A search exclusion needs evidence from the right boundary](https://www.mwfuturetech.com/news-events/crawl-index-exclusion-evidence)
 - [A readable activity log needs a deliberate event vocabulary](https://www.mwfuturetech.com/news-events/activity-log-event-meaning)
 - [A section link should land at a readable heading](https://www.mwfuturetech.com/news-events/article-fragment-destination-layout)
+
+
+### Engineering notes - 2 January 2027
+
+- [A remembered preference needs a reset and migration policy](https://www.mwfuturetech.com/news-events/preference-default-reset-migration)
+- [A scheduled job needs a missed-run policy](https://www.mwfuturetech.com/news-events/scheduled-job-missed-run-policy)
+- [A streaming pipeline needs a downstream demand policy](https://www.mwfuturetech.com/news-events/stream-backpressure-output-owner)
+- [A tree selection needs an explicit descendant scope](https://www.mwfuturetech.com/news-events/tree-selection-descendant-scope)
+- [A suggestion is not a committed record selection](https://www.mwfuturetech.com/news-events/combobox-query-committed-record)
+- [A text import needs an encoding contract before its preview](https://www.mwfuturetech.com/news-events/text-import-encoding-contract)
+- [A trend comparison needs complete and comparable periods](https://www.mwfuturetech.com/news-events/trend-comparison-period-completeness)
+- [A bug screenshot needs a deliberate privacy boundary](https://www.mwfuturetech.com/news-events/bug-screenshot-privacy-boundary)
