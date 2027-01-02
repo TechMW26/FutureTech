@@ -115,8 +115,11 @@ export default async function handler(req, res) {
         return sendJson(res, 200, { enabled: process.env.FAQ_AI_ENABLED?.trim() === 'true' && settings.faqAiEnabled !== false, keyConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()), dailyRequests: rows.rows.find(row => row.id.startsWith('faq:global:day:'))?.attempts ?? 0, dailyLimit: 30, cooldownUntil: cooldown?.expires ?? null, providerStatus: cooldown?.attempts ?? null })
       }
       if (searchParams.get('section') === 'posts') {
-        const result = await db.execute('SELECT * FROM posts ORDER BY updated_at DESC LIMIT 100')
-        return sendJson(res, 200, { posts: result.rows.map(publicPost) })
+        const offset = Number(searchParams.get('offset') ?? 0)
+        if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100000) throw new HttpError(400, 'Invalid post offset.')
+        const result = await db.execute({ sql: 'SELECT * FROM posts ORDER BY updated_at DESC, id DESC LIMIT 101 OFFSET ?', args: [offset] })
+        const rows = result.rows.slice(0, 100)
+        return sendJson(res, 200, { posts: rows.map(publicPost), more: result.rows.length > 100, nextOffset: offset + rows.length })
       }
       if (searchParams.get('section') === 'traffic') {
         const days = [7, 30, 90].includes(Number(searchParams.get('days'))) ? Number(searchParams.get('days')) : 30

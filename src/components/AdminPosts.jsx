@@ -10,13 +10,26 @@ export default function AdminPosts() {
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   const [refresh, setRefresh] = useState(0)
+  const [more, setMore] = useState(false)
+  const [nextOffset, setNextOffset] = useState(0)
+  const [loadingMore, setLoadingMore] = useState(false)
   useEffect(() => {
     const controller = new AbortController()
-    siteRequest('/api/admin?section=posts', undefined, { signal: controller.signal }).then(data => setPosts(data.posts)).catch(e => { if (!controller.signal.aborted) setMessage(e.message) })
+    siteRequest('/api/admin?section=posts', undefined, { signal: controller.signal }).then(data => {
+      setPosts(data.posts); setMore(Boolean(data.more)); setNextOffset(data.nextOffset ?? data.posts.length)
+    }).catch(e => { if (!controller.signal.aborted) setMessage(e.message) })
     return () => controller.abort()
   }, [refresh])
   const update = (key, value) => setEditor(old => ({ ...old, [key]: value }))
   const open = post => { setEditor(post); setMessage('') }
+  async function loadMore() {
+    setLoadingMore(true); setMessage('')
+    try {
+      const data = await siteRequest('/api/admin?section=posts&offset=' + nextOffset)
+      setPosts(old => [...old, ...data.posts.filter(post => !old.some(item => item.id === post.id))])
+      setMore(Boolean(data.more)); setNextOffset(data.nextOffset)
+    } catch (error) { setMessage(error.message) } finally { setLoadingMore(false) }
+  }
   async function save(event) {
     event.preventDefault(); setPending(true); setMessage('')
     try {
@@ -25,10 +38,10 @@ export default function AdminPosts() {
       setMessage(post.status === 'published' ? 'Published. Your story is now available on News & Events.' : 'Saved. This story is hidden from the public website.')
     } catch (e) { setMessage(e.message) } finally { setPending(false) }
   }
-  return <section aria-label="Blog publishing"><div className="admin-page__header"><div><h2>Stories &amp; events</h2><p>Create a draft, preview it, then publish. Archived posts can be restored.</p></div><button className="site-button" disabled={pending} onClick={() => open(blank())}>New post</button></div>
+  return <section aria-label="Blog publishing"><div className="admin-page__header"><div><h2>Stories &amp; events</h2><p>Create a draft, preview it, then publish. Archived posts can be restored.</p></div><button className="site-button" disabled={pending || loadingMore} onClick={() => open(blank())}>New post</button></div>
     <p role="status">{message}</p>
     {!posts && !message && <FormSkeleton label="Loading posts…" />}
-    {editor && <form className="site-form admin-panel" onSubmit={save}><fieldset disabled={pending}>
+    {editor && <form className="site-form admin-panel" onSubmit={save}><fieldset disabled={pending || loadingMore}>
       <h3>{editor.id ? 'Edit post' : 'New draft'}</h3>
       <label>Title<input value={editor.title} maxLength={160} required onChange={e => update('title', e.target.value)} /></label>
       <label>URL slug<input value={editor.slug} maxLength={100} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="a-new-chapter" required onChange={e => update('slug', e.target.value)} /></label>
@@ -40,6 +53,7 @@ export default function AdminPosts() {
       <div className="site-page__actions"><button className="site-button" type="submit">{pending ? 'Saving…' : editor.status === 'published' ? 'Save and publish' : 'Save post'}</button><button className="site-button site-button--quiet" type="button" onClick={() => setEditor(null)}>Close editor</button>{editor.status === 'published' && editor.id && <Link className="site-button site-button--quiet" to={`/news-events/${editor.slug}`} target="_blank">View published story</Link>}</div>
     </fieldset></form>}
     {posts?.length === 0 && <p>No posts yet. Create your first story above.</p>}
-    <ul className="admin-leads">{posts?.map(post => <li key={post.id}><div className="admin-page__header"><div><h3>{post.title}</h3><p>{post.category} · {post.status} · {new Date(post.updatedAt).toLocaleDateString('en-IN')}</p></div><button className="site-button site-button--quiet" disabled={pending} onClick={() => open(post)}>Edit {post.title}</button></div><p>{post.summary}</p></li>)}</ul>
+    <ul className="admin-leads">{posts?.map(post => <li key={post.id}><div className="admin-page__header"><div><h3>{post.title}</h3><p>{post.category} · {post.status} · {new Date(post.updatedAt).toLocaleDateString('en-IN')}</p></div><button className="site-button site-button--quiet" disabled={pending || loadingMore} onClick={() => open(post)}>Edit {post.title}</button></div><p>{post.summary}</p></li>)}</ul>
+    {more && <button className="site-button site-button--quiet" disabled={pending || loadingMore} onClick={loadMore}>{loadingMore ? 'Loading older posts…' : 'Load older posts'}</button>}
   </section>
 }

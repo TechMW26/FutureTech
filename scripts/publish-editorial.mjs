@@ -20,9 +20,16 @@ if (!password || /^(?:\[|[*•])/.test(password)) throw new Error('Private admin
 const login = await fetch(base + '/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: JSON.stringify({ action: 'login', password }) })
 if (!login.ok) throw new Error(`Admin login failed (${login.status})`)
 const cookie = login.headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
-const existingResponse = await fetch(base + '/api/admin?section=posts', { headers: { Cookie: cookie } })
-if (!existingResponse.ok) throw new Error('Unable to check existing CMS posts')
-const existing = (await existingResponse.json()).posts ?? []
+const existing = []
+for (let offset = 0; ;) {
+  const response = await fetch(base + '/api/admin?section=posts&offset=' + offset, { headers: { Cookie: cookie } })
+  if (!response.ok) throw new Error('Unable to check existing CMS posts')
+  const page = await response.json()
+  existing.push(...(page.posts ?? []))
+  if (!page.more) break
+  if (!Number.isSafeInteger(page.nextOffset) || page.nextOffset <= offset || page.nextOffset > 100000) throw new Error('Invalid CMS continuation')
+  offset = page.nextOffset
+}
 for (const post of posts) {
   if (existing.some(p => p.slug === post.slug)) { console.log(`Skipped existing ${post.slug}`); continue }
   const response = await fetch(base + '/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base, Cookie: cookie }, body: JSON.stringify({ action: 'save-post', post: { ...post, status: 'published' } }) })

@@ -141,6 +141,22 @@ try {
     assert(!JSON.stringify(usage.body).includes(process.env.GEMINI_API_KEY))
     assert.equal((await call(admin, { cookie, body: { action: 'faq-reset' } })).status, 200)
   })
+  await test('admin post continuation reaches tied-date drafts and archives beyond the first hundred without exposing them publicly', async () => {
+    const now = '2027-01-02T00:00:00Z'
+    await db.batch(Array.from({ length: 105 }, (_, index) => ({
+      sql: 'INSERT INTO posts(id,slug,title,summary,body,category,image,image_alt,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+      args: ['page-' + index, 'page-' + index, 'Private fixture ' + index, 'Summary', 'Draft body', 'News', '', '', index % 2 ? 'draft' : 'archived', now, now],
+    })), 'write')
+    const first = await call(admin, { cookie, method: 'GET', url: '/?section=posts' })
+    const second = await call(admin, { cookie, method: 'GET', url: '/?section=posts&offset=' + first.body.nextOffset })
+    assert.equal(first.body.posts.length, 100); assert.equal(first.body.more, true)
+    assert.equal(second.body.posts.length, 6); assert.equal(second.body.more, false)
+    assert.equal(new Set([...first.body.posts, ...second.body.posts].map(p => p.id)).size, 106)
+    assert.match(second.headers['cache-control'], /no-store/)
+    assert.equal((await call(admin, { method: 'GET', url: '/?section=posts&offset=100' })).status, 401)
+    assert.equal((await call(admin, { cookie, method: 'GET', url: '/?section=posts&offset=NaN' })).status, 400)
+    assert.equal((await call(posts, { method: 'GET', url: '/?limit=100' })).body.posts.length, 1)
+  })
   await test('logout revokes the server-side admin session', async () => {
     assert.equal((await call(admin, { cookie, body: { action: 'logout' } })).status, 200)
     assert.equal((await call(admin, { cookie, method: 'GET' })).status, 401)

@@ -1,0 +1,90 @@
+{
+  "timestamp": "2027-01-02T08:16:17.284Z",
+  "bundles": [
+    {
+      "file": "assets/index-DcqoWkTC.js",
+      "bytes": 238183,
+      "gzipBytes": 74781
+    },
+    {
+      "file": "assets/HomePage-DRUj9bX7.js",
+      "bytes": 57965,
+      "gzipBytes": 22416
+    }
+  ],
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "headersMs": 153,
+      "totalMs": 157,
+      "bytes": 68679,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/work",
+      "status": 200,
+      "headersMs": 393,
+      "totalMs": 395,
+      "bytes": 33911,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "headersMs": 44,
+      "totalMs": 46,
+      "bytes": 12117,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "headersMs": 41,
+      "totalMs": 44,
+      "bytes": 145370,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/posts?limit=8",
+      "status": 200,
+      "headersMs": 1160,
+      "totalMs": 1533,
+      "bytes": 246282,
+      "cache": "public, max-age=30",
+      "edge": "MISS"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 345,
+      "totalMs": 410,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "MISS"
+    },
+    {
+      "path": "/directors/aviraj-sharma-hero.webp",
+      "status": 200,
+      "headersMs": 108,
+      "totalMs": 175,
+      "bytes": 248868,
+      "cache": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "edge": "HIT"
+    },
+    {
+      "path": "/api/admin",
+      "status": 401,
+      "headersMs": 2202,
+      "totalMs": 2203,
+      "bytes": 32,
+      "cache": "no-cache, no-store, must-revalidate",
+      "edge": "MISS"
+    }
+  ],
+  "failures": []
+}
